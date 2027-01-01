@@ -11,6 +11,10 @@ I design my own guitar pedal boards and make them from scratch, and I built myse
 
 <img src="./images/fork/demo.gif" width="830" alt="Loading a board folder, reordering operations and simulating the board">
 
+And here is the same wah board in real life, soldered and wired up :)
+
+<img src="./images/fork/wah-components.jpg" height="360" alt="The assembled wah board, component side"> <img src="./images/fork/wah-copper.jpg" height="360" alt="The assembled wah board, copper side">
+
 ## What is different in this version
 
 ### Drop in a board folder and everything is ready
