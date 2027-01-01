@@ -27,8 +27,6 @@ The program matches the files by name and role to the operations you saved befor
 
 Each file is a tile with its tool and its place in the order. Just drag it inside its group (Alt+Up and Alt+Down work too). Export and simulation follow the order.
 
-<img src="./images/fork/reorder-tiles.png" width="830" alt="An isolation operation being dragged above another one">
-
 ### One button to simulate the whole board
 
 The EasyView5000 simulator was already in the original, I just added a Simulate button, so you can play all operations (or one file) without exporting anything first. Click a side of the cube to look straight at it, and hide the tool if it gets in the way.
