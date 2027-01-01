@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 - **Wybór języka (PL | EN):** przełącznik na pasku każdej aplikacji i na stronie startowej zmienia język od razu, bez ponownego wczytywania. Program pamięta wybór. Pierwsze uruchomienie jest po polsku albo po angielsku, zależnie od języka przeglądarki. Menu aplikacji na Macu idzie za tym wyborem.
+- **Polskie teksty** lasera, czwartej osi, V-carvingu, szablonów i komunikatów o błędach w plikach, które dotąd były po angielsku.
 - **Polski interfejs**, start od razu w trybie CNC, punkt zerowy w prawym górnym rogu.
 - **Zapamiętany układ operacji:** upuszczenie folderu płytki dobiera pliki po nazwie i roli i odtwarza operacje.
 - **Panel Narzędzia:** własne narzędzia trzymane w przeglądarce, auto-przypisanie wierteł do otworów.

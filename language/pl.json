@@ -77,13 +77,17 @@
       }
     },
     "svg": {
-      "date": "Data: {date}"
+      "date": "Data: {date}",
+      "header": "Eksport SVG z {app}",
+      "operationCount": "Operacje: {count}"
     },
     "canvas": {
       "wireframe": "Szkielet",
       "fused": "Scalone",
       "source": "Źródło",
-      "solid": "Pełny"
+      "solid": "Pełny",
+      "header": "Eksport widoku z {app} | {date}",
+      "view": "Tryb: {mode} | Geometria: {geometry}"
     }
   },
   "categories": {
@@ -116,7 +120,8 @@
     "stencil": "Ustawienia szablonu",
     "strategy": "Strategia cięcia",
     "cutout": "Ustawienia wycinania",
-    "laser_export": "Ustawienia eksportu"
+    "laser_export": "Ustawienia eksportu",
+    "rotary": "4. oś"
   },
   "params": {
     "toolChangeZ": {
@@ -320,39 +325,72 @@
       "help": "Rysuj trójkąty materiału jako zielone linie bez wypełnienia."
     },
     "indexedAxisOvercut": {
-      "label": "Nadmiar za osią"
+      "label": "Nadmiar za osią",
+      "help": "Jak daleko za oś obrotu może ciąć każda ściana. Przeciwległe ściany, które kończą się dokładnie na osi, tylko się stykają, więc luz lub błąd zerowania zostawia na osi grzbiet. Puste oznacza jeden promień narzędzia, 0 kończy dokładnie na osi. Pogłębia to tylko odpad i nigdy nie wcina się w czop o minimalnym promieniu, więc można ustawić obie wartości.",
+      "placeholder": "Auto"
     },
     "indexedBlankWidth": {
-      "label": "Szerokość półfabrykatu (na płasko)"
+      "label": "Szerokość półfabrykatu (na płasko)",
+      "help": "Odległość między przeciwległymi ścianami surowego półfabrykatu. Zostaw puste, aby wyliczyć ją z modelu. To, co wystaje z modelu poza półfabrykat, zostanie spłaszczone, więc zwiększ wartość, jeśli część jest większa, niż podano.",
+      "placeholder": "Auto"
     },
     "indexedCollisionGuard": {
-      "label": "Ochrona kolizji"
+      "label": "Ochrona kolizji",
+      "help": "Ogranicza głębokość końcówki, aby chwyt i oprawka nie dotknęły powierzchni. Wymaga pól cuttingLength, shankDiameter, holderDiameter i holderStickout w opisie narzędzia. Bez nich jest pomijane bez komunikatu."
     },
     "indexedCrossFinish": {
-      "label": "Krzyżowe wykończenie"
+      "label": "Krzyżowe wykończenie",
+      "help": "Dodaje drugie przejście wykończeniowe pod kątem 90 stopni do pierwszego. Mniej więcej podwaja czas wykończenia i wyraźnie poprawia powierzchnię na krzywiznach."
     },
     "indexedDepth": {
-      "label": "Głębokość rzeźbienia"
+      "label": "Głębokość rzeźbienia",
+      "help": "Jak głęboko poniżej płaszczyzny ściany może ciąć każda ściana. Zostaw puste, aby sięgnąć tuż za oś obrotu. Głębiej jedna ściana nie musi sięgać, bo resztę obrabia ściana przeciwległa. Ustaw wartość tylko wtedy, gdy chcesz ciąć płycej.",
+      "placeholder": "Auto"
     },
     "indexedFaceCount": {
-      "label": "Ściany"
+      "label": "Ściany",
+      "help": "Ile płaskich ścian wyfrezować wokół części. Więcej ścian lepiej przybliża okrągłą powierzchnię, ale wydłuża obróbkę. Cztery pasują do kwadratowego półfabrykatu, sześć lub osiem do wstępnie obtoczonego.",
+      "options": {
+        "2": "2 (przód / tył)",
+        "3": "3 (graniastosłup trójkątny)",
+        "4": "4 (półfabrykat kwadratowy)",
+        "6": "6 (półfabrykat sześciokątny)",
+        "8": "8 (półfabrykat ośmiokątny)"
+      }
     },
     "indexedRasterAxis": {
-      "label": "Kierunek rastra"
+      "label": "Kierunek rastra",
+      "help": "Kierunek linii wykończeniowych na każdej ścianie. Wzdłuż osi obrotowej daje długie przejścia bez przerw. W poprzek ściany pasuje do części, których szczegóły biegną dookoła, a nie wzdłuż.",
+      "options": {
+        "axial": "Wzdłuż osi obrotowej",
+        "cross": "W poprzek ściany"
+      }
     },
     "indexedRoughStepdown": {
-      "label": "Zagłębienie zgrubne"
+      "label": "Zagłębienie zgrubne",
+      "help": "Ile głębokości zdejmuje każda warstwa zgrubna na ścianie. Mniejsza wartość oszczędza narzędzie, ale trwa dłużej. Bezpieczny początek to około jedna trzecia średnicy narzędzia."
     },
     "indexedStartAngle": {
-      "label": "Kąt startu"
+      "label": "Kąt startu",
+      "help": "Obraca cały zestaw ścian. Użyj, aby ustawić pierwszą ścianę według elementu modelu albo przenieść linię podziału w miejsce, gdzie nie będzie przeszkadzać."
     },
     "laserClearStrategy": {
       "label": "Strategia czyszczenia",
-      "help": "Sposób wypełniania obszarów do usunięcia miedzi: wielokąt, offsety koncentryczne lub kreskowanie."
+      "help": "Sposób wypełniania obszarów do usunięcia miedzi: wielokąt, offsety koncentryczne lub kreskowanie.",
+      "options": {
+        "filled": "Wypełniony wielokąt: wypełnieniem steruje program lasera",
+        "offset": "Ścieżki offsetowe: koncentryczne, bez smug",
+        "hatch": "Kreskowanie: pokrycie liniami w jednym kierunku"
+      }
     },
     "laserCutSide": {
       "label": "Strona cięcia",
-      "help": "Położenie szczeliny lasera względem obrysu płytki: na zewnątrz, wewnątrz lub na linii."
+      "help": "Położenie szczeliny lasera względem obrysu płytki: na zewnątrz, wewnątrz lub na linii.",
+      "options": {
+        "outside": "Na zewnątrz (szczelina poza obrysem)",
+        "inside": "Wewnątrz (szczelina w obrysie)",
+        "on": "Na linii (bez kompensacji)"
+      }
     },
     "exportDPI": {
       "help": "Rozdzielczość eksportowanego PNG. 1000 DPI sprawdza się przy większości PCB.",
@@ -375,10 +413,12 @@
       "help": "Całkowita szerokość miedzi do usunięcia wokół ścieżek, mierzona od krawędzi na zewnątrz."
     },
     "laserSpotSize": {
-      "label": "Rozmiar plamki lasera"
+      "label": "Rozmiar plamki lasera",
+      "help": "Rozmiar plamki z Ustawień maszyny, tylko do odczytu. Tam można go zmienić. Strategie offsetu i kreskowania liczą od niego odstępy przejść."
     },
     "spotSize": {
-      "label": "Rozmiar plamki lasera"
+      "label": "Rozmiar plamki lasera",
+      "help": "Rzeczywista szerokość cięcia wiązki lasera. Producent powinien podać ją w specyfikacji. Typowe wartości: laser UV 0,02-0,08 mm, laser światłowodowy 0,03-0,15 mm."
     },
     "laserStepOver": {
       "label": "Nachodzenie",
@@ -572,73 +612,148 @@
       "help": "Wysokość wycofania między otworami. Powinna omijać płytkę, ale nie przedłużać przejazdów."
     },
     "rolandZMode": {
-      "help": "Tryb 3D używa interpolacji XYZ. Tryb 2.5D używa PU/PD na stałej głębokości."
+      "help": "Tryb 3D używa interpolacji XYZ. Tryb 2.5D używa PU/PD na stałej głębokości.",
+      "label": "Tryb poleceń Z",
+      "options": {
+        "3d": "3D: Z x,y,z (jednocześnie XYZ)",
+        "2.5d": "2.5D: PU/PD (tylko góra/dół)"
+      }
     },
     "rotaryAxis": {
-      "label": "Oś obrotowa maszyny"
+      "label": "Oś obrotowa maszyny",
+      "help": "Wokół której osi maszyny obraca się oś obrotowa: X daje słowo A, Y słowo B. Zależy to od jej zamocowania, więc używa tego każda operacja z 4. osią, a zmiana oznacza je do ponownego wygenerowania. Wyeksportować można tylko słowa, które ma postprocesor.",
+      "options": {
+        "x": "A: wzdłuż X obszaru roboczego",
+        "y": "B: wzdłuż Y obszaru roboczego"
+      }
     },
     "rotaryBlankDiameter": {
-      "label": "Średnica półfabrykatu"
+      "label": "Średnica półfabrykatu",
+      "help": "Zewnętrzna średnica surowego materiału. Zostaw puste, aby dopasować półfabrykat do modelu. Wartość mniejsza od modelu spłaszcza wszystko, co wystaje, więc zmniejszaj ją tylko wtedy, gdy materiał naprawdę jest mniejszy.",
+      "placeholder": "Auto"
     },
     "rotaryCellSize": {
-      "label": "Rozmiar komórki siatki"
+      "label": "Rozmiar komórki siatki",
+      "help": "Rozmiar jednej komórki próbkowania na powierzchni modelu. Zostaw puste, aby wyliczyć go z rozdzielczości poniżej. Ręczna wartość ma pierwszeństwo i przy dużych częściach może bardzo spowolnić generowanie.",
+      "placeholder": "Auto"
     },
     "rotaryChuckEndMm": {
-      "label": "Offset od strony uchwytu"
+      "label": "Offset od strony uchwytu",
+      "help": "Przesuwa wzdłuż osi miejsce, w którym kończy się model od strony uchwytu. Wartość ujemna zatrzymuje obróbkę przed krawędzią: użyj jej przy skośnej podstawie lub pochyleniu, w które narzędzie nie wejdzie czysto. Dodatnia obrabia dalej za krawędź i toczy odpad do minimalnego promienia. Zbyt duża ujemna nie zostawi nic do obróbki i pojawi się ostrzeżenie. Przy opcjach Zawinięcie i Stożek jest to głębokość krawędzi lub długość stożka, zawsze dodatnia."
     },
     "rotaryChuckEndMode": {
-      "label": "Granica od strony uchwytu"
+      "label": "Granica od strony uchwytu",
+      "help": "Co się dzieje tam, gdzie model kończy się przy uchwycie. Zatrzymanie na geometrii to domyślny i pewny wybór: odpad jest toczony do minimalnego promienia, a narzędzie zatrzymuje się przy części. Zawinięcie zostawia małą krawędź, ale działa tylko na końcu płaskim i prawie prostopadłym do osi. Na skośnym, wypukłym lub niecentrycznym końcu powstanie falisty pierścień i pojawi się ostrzeżenie. Stożek schodzi do czopa skosem zamiast stopniem.",
+      "options": {
+        "stop": "Zatrzymaj na geometrii (toczone do rdzenia)",
+        "rollover": "Zawinięcie: krawędź (wymaga płaskiego końca)",
+        "taper": "Stożek: skos do czopa"
+      }
     },
     "rotaryCornerRadius": {
-      "label": "Promień naroża"
+      "label": "Promień naroża",
+      "help": "Promień naroża freza z promieniem. Używany tylko przy takim kształcie ostrza. Musi być mniejszy niż połowa średnicy narzędzia."
     },
     "rotaryDepth": {
-      "label": "Głębokość rzeźbienia"
+      "label": "Głębokość rzeźbienia",
+      "help": "Jak głęboko ciąć poniżej powierzchni półfabrykatu, mierzone po promieniu. Zostaw puste, aby sięgnąć do najcieńszego miejsca modelu. Automatyczna głębokość blisko osi obrotu bardzo spowalnia generowanie, więc przy wysokich modelach podaj wartość.",
+      "placeholder": "Auto"
     },
     "rotaryFinishPattern": {
-      "label": "Wzorzec wykończenia"
+      "label": "Wzorzec wykończenia",
+      "help": "Spirala to jedna ciągła linia śrubowa z jednym wejściem i bez śladów przejść, najlepszy wybór domyślny. Wzdłuż osi pasuje do części z elementami wzdłużnymi. Dookoła tnie zamknięte pierścienie i pasuje do części ze szczegółami obrotowymi.",
+      "options": {
+        "spiral": "Spirala (ciągła linia śrubowa)",
+        "along": "Wzdłuż osi",
+        "around": "Dookoła (pierścienie)"
+      }
     },
     "rotaryFinishStepoverPct": {
-      "label": "Nachodzenie wykończeniowe"
+      "label": "Nachodzenie wykończeniowe",
+      "help": "Odległość między przejściami wykończeniowymi jako procent średnicy narzędzia. 10% daje gładką powierzchnię. Większe wartości są szybsze, ale zostawiają widoczne fale."
     },
     "rotaryGridMaxDim": {
-      "label": "Auto. rozdzielczość siatki"
+      "label": "Auto. rozdzielczość siatki",
+      "help": "Rozdzielczość próbkowania wzdłuż najdłuższego wymiaru modelu, używana przy automatycznym rozmiarze komórki. Wyższa oddaje drobniejsze szczegóły, ale trwa dłużej. 1024 wystarcza do większości prac."
     },
     "rotaryHoldingMode": {
-      "label": "Mocowanie"
+      "label": "Mocowanie",
+      "help": "W kłach zakłada, że konik podpiera drugi koniec, więc materiał za nim jest chroniony. Tylko uchwyt zakłada, że część wystaje swobodnie i za drugim końcem jest puste miejsce.",
+      "options": {
+        "between_centers": "W kłach (podparcie konikiem)",
+        "chuck_only": "Tylko uchwyt (wolny koniec)"
+      }
     },
     "rotaryKinematics": {
-      "label": "Kinematyka obrotowa"
+      "label": "Kinematyka obrotowa",
+      "help": "Radialna obraca część ciągle pod narzędziem i daje gładkie okrągłe powierzchnie. Indeksowana 3+1 obraca o stały kąt, frezuje płaską ścianę i obraca dalej. Indeksowana wymaga postprocesora ze słowem A lub B, a radialna działa też na maszynie z osią obrotową podłączoną do sterownika Y.",
+      "options": {
+        "radial": "Radialna (ciągła powierzchnia)",
+        "indexed": "Indeksowana 3+1 (płaskie ściany pod stałymi kątami)"
+      }
     },
     "rotaryMinRadius": {
-      "label": "Minimalny promień"
+      "label": "Minimalny promień",
+      "help": "Promień czopa, w który narzędzie nigdy się nie wcina: trzyma go uchwyt i opiera się na nim kieł konika. Do tego promienia schodzi też Stożek. Przy obróbce indeksowanej 3+1 działa jak walec wokół osi, więc wyznacza twardą granicę głębokości każdej ściany. Domyślne 2 mm zostawia rdzeń 2 mm, którego żadna ściana nie przetnie. Ustaw 0 dla wolnego końca, który chcesz odciąć."
     },
     "rotaryMode": {
-      "label": "Przejście"
+      "label": "Przejście",
+      "help": "Które przejścia wygenerować. Zgrubne usuwa większość materiału warstwami o stałym promieniu. Wykończeniowe podąża za powierzchnią. Oba wykonuje je po kolei jednym narzędziem.",
+      "options": {
+        "roughing": "Zgrubne",
+        "finishing": "Wykończeniowe",
+        "both": "Oba (jedno narzędzie)"
+      }
     },
     "rotaryRoughAxis": {
-      "label": "Kierunek zgrubny"
+      "label": "Kierunek zgrubny",
+      "help": "Kierunek linii obróbki zgrubnej. Wzdłuż osi pasuje do długich, smukłych części. Po obwodzie pasuje do krótkich i grubych, i równiej obciąża narzędzie.",
+      "options": {
+        "x": "Wzdłuż osi",
+        "y": "Po obwodzie"
+      }
     },
     "rotaryRoughStepdown": {
-      "label": "Zagłębienie zgrubne"
+      "label": "Zagłębienie zgrubne",
+      "help": "Ile promienia zdejmuje każda warstwa zgrubna. Mniejsza wartość oszczędza narzędzie, ale trwa dłużej. Bezpieczny początek to około jedna trzecia średnicy narzędzia."
     },
     "rotaryRoughStepoverPct": {
-      "label": "Nachodzenie zgrubne"
+      "label": "Nachodzenie zgrubne",
+      "help": "Odległość między liniami obróbki zgrubnej jako procent średnicy narzędzia. 45% to dobry domyślny wybór."
     },
     "rotaryRoughStock": {
-      "label": "Naddatek na wykończenie"
+      "label": "Naddatek na wykończenie",
+      "help": "Materiał, który obróbka zgrubna zostawia dla wykończeniowej. 0,3 mm to dobry domyślny wybór. Przy zbyt małym widać ślady obróbki zgrubnej, przy zbyt dużym wykończenie jest mocno obciążone."
     },
     "rotaryStockShape": {
-      "label": "Przekrój materiału"
+      "label": "Przekrój materiału",
+      "help": "Przekrój surowego półfabrykatu. Okrągły zaczyna ciąć na średnicy półfabrykatu. Kwadratowy zaczyna na promieniu narożnika i po drodze zaokrągla materiał. Wydłuża to obróbkę zgrubną, ale oszczędza wcześniejszego toczenia.",
+      "options": {
+        "round": "Okrągły (średnica półfabrykatu)",
+        "square": "Kwadratowy (bok = średnica półfabrykatu)"
+      }
     },
     "rotaryTailEndMm": {
-      "label": "Offset od strony konika"
+      "label": "Offset od strony konika",
+      "help": "Przesuwa wzdłuż osi miejsce, w którym kończy się model od strony konika. Wartość ujemna zatrzymuje obróbkę przed krawędzią: użyj jej przy skośnym wierzchu lub pochyleniu, w które narzędzie nie wejdzie czysto. Dodatnia obrabia dalej za krawędź i toczy odpad do minimalnego promienia. Zbyt duża ujemna nie zostawi nic do obróbki i pojawi się ostrzeżenie. Przy opcjach Zawinięcie i Stożek jest to głębokość krawędzi lub długość stożka, zawsze dodatnia."
     },
     "rotaryTailEndMode": {
-      "label": "Granica od strony konika"
+      "label": "Granica od strony konika",
+      "help": "Co się dzieje tam, gdzie model kończy się przy koniku. Zatrzymanie na geometrii to domyślny i pewny wybór: odpad jest toczony do minimalnego promienia, a narzędzie zatrzymuje się przy części. Zawinięcie zostawia małą krawędź, ale działa tylko na końcu płaskim i prawie prostopadłym do osi. Na skośnym, wypukłym lub niecentrycznym końcu powstanie falisty pierścień i pojawi się ostrzeżenie. Stożek schodzi do czopa skosem zamiast stopniem.",
+      "options": {
+        "stop": "Zatrzymaj na geometrii (toczone do rdzenia)",
+        "rollover": "Zawinięcie: krawędź (wymaga płaskiego końca)",
+        "taper": "Stożek: skos do czopa"
+      }
     },
     "rotaryToolShape": {
-      "label": "Kształt ostrza"
+      "label": "Kształt ostrza",
+      "help": "Kształt końcówki tnącej. Frez kulowy daje najgładsze krzywizny. Płaski zostawia na krzywiznach fale, ale czysto tnie płaszczyzny. Frez z promieniem to frez płaski z zaokrągloną krawędzią.",
+      "options": {
+        "ball": "Frez kulowy",
+        "flat": "Frez płaski",
+        "bull": "Frez z promieniem"
+      }
     },
     "rulers": {
       "label": "Linijki",
@@ -665,25 +780,32 @@
       "label": "Nawiercanie"
     },
     "stencilAddRegHoles": {
-      "help": "Generuje 4 otwory pozycjonujące poza obrysem płytki."
+      "help": "Generuje 4 otwory pozycjonujące poza obrysem płytki.",
+      "label": "Otwory pozycjonujące"
     },
     "stencilExcludeDrillPads": {
-      "help": "Usuwa apertury szablonu nad otworami przelotowymi, żeby pasta nie wpadała do otworów."
+      "help": "Usuwa apertury szablonu nad otworami przelotowymi, żeby pasta nie wpadała do otworów.",
+      "label": "Pomiń pady z otworami"
     },
     "stencilExportPadding": {
-      "help": "Fizyczny margines (mm) wokół geometrii szablonu w eksportowanym SVG."
+      "help": "Fizyczny margines (mm) wokół geometrii szablonu w eksportowanym SVG.",
+      "label": "Margines eksportu"
     },
     "stencilIgnoreRegions": {
-      "help": "Ignoruje duże wylewki i ścieżki, zostawiając apertury tylko dla padów elementów."
+      "help": "Ignoruje duże wylewki i ścieżki, zostawiając apertury tylko dla padów elementów.",
+      "label": "Ignoruj regiony"
     },
     "stencilOffset": {
-      "help": "Kurczy (ujemne) lub powiększa (dodatnie) apertury szablonu. -0,05 mm to częsta wartość zapobiegająca mostkom pasty."
+      "help": "Kurczy (ujemne) lub powiększa (dodatnie) apertury szablonu. -0,05 mm to częsta wartość zapobiegająca mostkom pasty.",
+      "label": "Offset apertur"
     },
     "stencilRegDiameter": {
-      "help": "Fizyczna średnica kołków pozycjonujących."
+      "help": "Fizyczna średnica kołków pozycjonujących.",
+      "label": "Średnica otworów pozycjonujących"
     },
     "stencilRegMargin": {
-      "help": "Odległość otworów pozycjonujących od obrysu płytki."
+      "help": "Odległość otworów pozycjonujących od obrysu płytki.",
+      "label": "Odstęp otworów pozycjonujących"
     },
     "stepOver": {
       "label": "Nachodzenie",
@@ -721,10 +843,12 @@
       "label": "Kąt V-bitu"
     },
     "vcarveCornerAngle": {
-      "label": "Próg naroża"
+      "label": "Próg naroża",
+      "help": "Kąt, poniżej którego gałąź osi środkowej jest uznawana za pomocniczą i odrzucana. Zwiększ go, aby pominąć więcej szczegółów na zaokrąglonych obrysach."
     },
     "vcarveMinChainLength": {
-      "label": "Min. długość ścieżki"
+      "label": "Min. długość ścieżki",
+      "help": "Pomija ścieżki rzeźbienia krótsze niż ta wartość. Usuwa drobinki z niedokładnych obrysów."
     },
     "vcarveStartDepth": {
       "help": "Offset głębokości startowej. Użyj, aby grawerować poniżej dna istniejącej kieszeni.",
@@ -757,7 +881,8 @@
         "layer": "Warstwa",
         "color": "Kolor"
       },
-      "label": "Grupowanie SVG"
+      "label": "Grupowanie SVG",
+      "help": "Jak ścieżki są grupowane w pliku. To, co da się odczytać, zależy od programu lasera: niektóre wczytują warstwy, inne grupy, a inne tylko kolor."
     },
     "coolant": {
       "options": {
@@ -842,13 +967,17 @@
     "activeProfile": {
       "options": {
         "generic": "Ogólny"
-      }
+      },
+      "label": "Program lasera",
+      "help": "Program, w którym otworzysz wyeksportowany plik. Od niego zależy grupowanie warstw, to, czy kolory oznaczają przejścia, i używana paleta."
     },
     "reverseCutOrder": {
-      "label": "Odwróć kolejność cięcia"
+      "label": "Odwróć kolejność cięcia",
+      "help": "Zapisuje warstwy od ostatniej do pierwszej. Potrzebne, gdy program lasera czyta plik od dołu, aby pierwsze cięcie pozostało pierwsze."
     },
     "layerColors": {
-      "label": "Kolory warstw"
+      "label": "Kolory warstw",
+      "help": "Kolor przypisany do każdego typu operacji w eksportowanym pliku. Większość programów lasera łączy kolor z ustawieniami cięcia."
     },
     "lineNumbers": {
       "label": "Numery linii (N)",
@@ -935,7 +1064,8 @@
       "help": "Promień na samym czubku narzędzia. 0 to idealne ostrze; prawdziwe ma zwykle mały promień lub spłaszczenie."
     },
     "synthetosWorkOffset": {
-      "label": "Układ współrzędnych"
+      "label": "Układ współrzędnych",
+      "help": "Układ współrzędnych, który program wybiera przed blokiem startowym. Maszyny Bantam Tools rezerwują G54, więc użyj G55."
     },
     "fanucWorkOffset": {
       "label": "Układ współrzędnych"
@@ -947,7 +1077,12 @@
       "label": "Nazwa programu (komentarz w linii O)"
     },
     "fanucRotaryUnwind": {
-      "label": "Pozycja osi obrotowej na końcu"
+      "label": "Pozycja osi obrotowej na końcu",
+      "options": {
+        "none": "Zostaw tam, gdzie się zatrzyma (bez ruchu)",
+        "g92": "Wyzeruj w miejscu (G92), bez ruchu",
+        "g28": "Bazuj oś obrotową (G28), odwija do końca"
+      }
     },
     "winpcProgramName": {
       "label": "Nazwa programu (linia %)"
@@ -958,7 +1093,11 @@
     "winpcAuxOutput": {
       "label": "Odkurzacz / wyjście pomocnicze",
       "options": {
-        "none": "Niepodłączone"
+        "none": "Niepodłączone",
+        "70": "Wyjście 100 (M70 / M-70)",
+        "71": "Wyjście 101 (M71 / M-71)",
+        "72": "Wyjście 102 (M72 / M-72)",
+        "73": "Wyjście 103 (M73 / M-73)"
       }
     },
     "patternType": {
@@ -1074,6 +1213,128 @@
     "hideTool": {
       "label": "Ukryj narzędzie",
       "help": "Pokazuj materiał i ścieżki bez narzędzia."
+    },
+    "indexDwell": {
+      "help": "Przerwa po każdym obrocie indeksowanym, zanim narzędzie wróci w materiał. Oś obrotowa na pasku ma wtedy czas się uspokoić. Na początku ma wartość z postprocesora. Osie z serwem lub przekładnią zwykle jej nie potrzebują.",
+      "label": "Postój po obrocie"
+    },
+    "rotaryAxisHeight": {
+      "label": "Wysokość osi obrotowej",
+      "help": "Jak wysoko nad maszynowym Z0 leży oś obrotu. Każde Z programu z 4. osią jest mierzone od tej linii, więc ta wartość przenosi je do układu maszyny. Gdy pole jest puste, eksport 4. osi z bezwzględnym Z0 jest blokowany.",
+      "placeholder": "Nie ustawiono"
+    },
+    "laserClearingPadding": {
+      "label": "Margines czyszczenia",
+      "help": "Dodatkowy margines usuwany wokół obszaru miedzi, poza jego obrysem. Daje wiązce miejsce na krawędziach wylewki."
+    },
+    "laserHatchPasses": {
+      "label": "Przejścia kreskowania",
+      "help": "Ile przejść kreskowania wykonać. Każde kolejne jest obrócone względem kąta bazowego, więc pokrycie się wyrównuje i nie tworzy smug w jednym kierunku."
+    },
+    "laserExportPadding": {
+      "label": "Margines eksportu",
+      "help": "Margines w mm dodawany wokół eksportowanej geometrii. Ułatwia ustawienie w programie lasera."
+    },
+    "laserLinesPerCm": {
+      "help": "Liczba przejść lasera na centymetr. Wyższa wartość daje gęstsze pokrycie.",
+      "label": "Linie na cm"
+    },
+    "laserLinesPerInch": {
+      "help": "Liczba przejść lasera na cal. Wyższa wartość daje gęstsze pokrycie.",
+      "label": "Linie na cal"
+    },
+    "laserSpacingMode": {
+      "help": "Sposób określania odległości między kolejnymi przejściami lasera. Nachodzenie to procent średnicy plamki. Linie na cm i na cal ustawiają gęstość bezpośrednio.",
+      "label": "Sposób odstępu przejść",
+      "options": {
+        "stepover": "Nachodzenie %",
+        "lpcm": "Linie na cm",
+        "lpi": "Linie na cal"
+      }
+    },
+    "rolandModel": {
+      "help": "Wybierz swoją maszynę Roland. Kroki na mm, limity posuwu, sterowanie wrzecionem oraz sekwencje startu i końca pochodzą z tabeli modeli w ustawieniach postprocesora. Maszyna spoza tabeli wymaga własnych ustawień z własnym modelem.",
+      "label": "Model maszyny",
+      "options": {
+        "custom": "Własna maszyna"
+      },
+      "notes": {
+        "mdx15": "Port szeregowy wymaga sprzętowej kontroli przepływu (RTS/CTS). Użyj przejściówki USB na port szeregowy z układem FTDI, aby komunikacja była pewna.",
+        "mdx20": "Port szeregowy wymaga sprzętowej kontroli przepływu (RTS/CTS).",
+        "imodela": "Mała sztywność: przy PCB używaj ostrożnych posuwów.",
+        "srm20": "VPanel odrzuca RML z błędami składni. Tryb RML ma rozdzielczość 0,01 mm, a tryb NC Code 0,001 mm do bardzo dokładnych prac.",
+        "egx350": "Wysokie obroty wrzeciona: świetne do izolacji PCB frezem V-bit.",
+        "custom": "Własna konfiguracja: sprawdź każdy parametr w instrukcji maszyny."
+      }
+    },
+    "rotaryChuckSide": {
+      "label": "Strona uchwytu",
+      "help": "Który koniec osi obrotowej trzyma uchwyt. Ustawienia granicy od strony uchwytu działają na tym końcu, a od strony konika na drugim.",
+      "options": {
+        "low": "Dolny koniec (w stronę -X / -Y)",
+        "high": "Górny koniec (w stronę +X / +Y)"
+      }
+    },
+    "rotaryGrid": {
+      "label": "Siatka w widoku 4. osi",
+      "help": "Rysuje siatkę podłoża w widoku 3D z 4. osią na poziomie Z0 programu: to oś obrotu, przy bezwzględnym Z0 stół (o wysokość osi obrotowej poniżej osi), a przy zastąpieniu osi wierzch półfabrykatu. Tylko do podglądu."
+    },
+    "rotaryWorkholding": {
+      "label": "Uchwyt i konik",
+      "help": "Rysuje w widoku 3D z 4. osią uproszczony uchwyt na trzymanym końcu części i konik na drugim, gdy operacja mocuje część w kłach. Tylko do podglądu."
+    },
+    "rotaryRoute": {
+      "help": "Jak 4. oś trafia do maszyny. „Słowo osi obrotowej” wysyła A lub B i pomija Y, a nawijanie liczy CAM, w stopniach albo w milimetrach łuku dla osi skalibrowanej liniowo. „Zastąpienie osi” zostawia w Y milimetry łuku na promieniu odniesienia, dla osi obrotowej podłączonej do sterownika Y ze skalibrowanymi krokami/mm. Widać tylko drogi, które ma postprocesor.",
+      "label": "Droga 4. osi",
+      "options": {
+        "a-word": "Słowo osi obrotowej (A/B w stopniach)",
+        "a-linear": "Słowo osi obrotowej (A/B w mm łuku)",
+        "wrapped-linear": "Zastąpienie osi (Y podaje długość łuku)",
+        "off": "Rysowane po rozwinięciu"
+      }
+    },
+    "stencilMachine": {
+      "label": "Wykonanie szablonu",
+      "help": "Na czym powstaje szablon. Frezarka wycina apertury i eksportuje G-code. Nóż tnie po linii z przesunięciem ostrza i eksportuje plik wektorowy. Ta zmiana wpływa na parametry i etapy operacji.",
+      "options": {
+        "router": "Frezowanie CNC (G-code)",
+        "knife": "Ploter tnący / laser CO2 (SVG)"
+      }
+    },
+    "stencilCornerRadius": {
+      "label": "Promień naroża apertury",
+      "help": "Zaokrągla naroża apertur, aby nóż wleczony lub ploter mógł je wyciąć. Promień mniejszy niż kompensacja narzędzia daje ostre naroże w pliku, bo okrągły frez nie wytnie naroża ciaśniejszego niż on sam."
+    },
+    "absoluteZ": {
+      "label": "Bezwzględne Z0",
+      "help": "Z0 jest stałym punktem maszyny, czyli stołem, a nie punktem zerowanym na materiale. Nic nie może zejść poniżej niego, więc ustaw zero Z materiału na stół. Programy z 4. osią są podnoszone o wysokość osi obrotowej. Na razie blokowane są programy łączące operacje płaskie z 4. osią oraz droga z zastąpieniem osi."
+    },
+    "vcarveSampleSpacing": {
+      "label": "Odstęp próbkowania obrysu",
+      "help": "Krok próbkowania obrysów przed wyznaczeniem osi środkowej. Zmniejsz go przy bardzo małym tekście. Musi być mniejszy niż najcieńsza kreska."
+    },
+    "vcarveNoiseThreshold": {
+      "label": "Próg szumu",
+      "help": "Odrzuca gałęzie osi środkowej, których odległość od krawędzi zmienia się mniej niż o tę wartość. 0 wyłącza odrzucanie."
+    },
+    "vcarveMaxDepth": {
+      "help": "Maksymalna głębokość V-carvingu. 0 oznacza naturalną głębokość bez limitu (bez płaskiego dna). Wartość większa od 0 ogranicza głębokość i tworzy ścieżki płaskiego dna w szerokich miejscach.",
+      "label": "Maks. głębokość rzeźbienia"
+    },
+    "makeraToolChangeMode": {
+      "label": "Tryb wymiany narzędzi",
+      "options": {
+        "atc": "Automatyczna (ATC)",
+        "manual": "Ręczna (MTC)"
+      }
+    },
+    "rotaryAxisZ": {
+      "label": "Pozycja osi w Z",
+      "help": "Gdzie w Z programu leży oś obrotu: 0, gdy Z jest mierzone od osi, albo minus promień półfabrykatu, gdy jest mierzone od jego wierzchu."
+    },
+    "rotaryAxisOffset": {
+      "label": "Przesunięcie osi",
+      "help": "Gdzie leży oś obrotu w poprzek swojej długości: jej Y dla osi A, jej X dla osi B."
     }
   },
   "messages": {
@@ -1318,7 +1579,25 @@
       },
       "winpcFeedUnit": "Posuwu w mm/s nie można łączyć z calami. Ustaw posuw na mm/min lub jednostki G-code na mm.",
       "reasonNoGeometry": "brak wygenerowanej geometrii",
-      "reasonNoData": "brak danych z podglądu"
+      "reasonNoData": "brak danych z podglądu",
+      "routeIsReplacement": "Droga osi obrotowej maszyny jest ustawiona na zastąpienie osi, które podaje długość łuku w słowie Y.",
+      "noRotaryWord": "{post} nie ma słowa {word} dla osi obrotowej wokół {axis}, więc nie można zapisać obróbki indeksowanej 3+1.",
+      "rotaryTravel": "Ten program obraca 4. oś {turns} razy, ale {post} ma ograniczony zakres obrotu (jeden obrót). Tnij wzdłuż osi (wzorzec wykończenia Wzdłuż osi, obróbka zgrubna wzdłuż osi), użyj kinematyki indeksowanej albo wybierz postprocesor z ciągłym obrotem.",
+      "rotaryNeedsMetric": "Eksport z 4. osią wymaga jednostek metrycznych. Przełącz jednostki G-code na mm.",
+      "rotaryNotContinuous": "{post} ma ograniczony zakres obrotu, a ten wzorzec cały czas obraca 4. oś.",
+      "absoluteZFrames": "Przy bezwzględnym Z0 nie można jeszcze połączyć operacji płaskich i z 4. osią w jednym programie. Wyeksportuj je jako osobne pliki.",
+      "absoluteZWrapped": "Bezwzględne Z0 nie obsługuje jeszcze drogi 4. osi z zastąpieniem osi. Wybierz słowo osi obrotowej w Ustawieniach maszyny.",
+      "absoluteZHeight": "Ustaw wysokość osi obrotowej w Ustawieniach maszyny: bezwzględne Z0 potrzebuje jej do umieszczenia programu z 4. osią.",
+      "inverseTimeOverMax": {
+        "one": "Posuw w czasie odwrotnym F{feed} przekracza maksimum postprocesora F{max}.",
+        "few": "{count} ruchy w czasie odwrotnym przekraczają maksimum postprocesora F{max}, pierwszy przy F{feed}.",
+        "many": "{count} ruchów w czasie odwrotnym przekracza maksimum postprocesora F{max}, pierwszy przy F{feed}.",
+        "other": "{count} ruchów w czasie odwrotnym przekracza maksimum postprocesora F{max}, pierwszy przy F{feed}."
+      },
+      "laserProfileMissing": "Profil lasera „{id}” nie jest zarejestrowany",
+      "pngUnavailable": "Eksport PNG wymaga OffscreenCanvas albo zwykłego obszaru rysowania, a ta przeglądarka nie udostępnia żadnego z nich. Wyeksportuj SVG.",
+      "pngTooLarge": "Nie udało się utworzyć obrazu {width} x {height}. Zmniejsz DPI eksportu.",
+      "pngEmpty": "Kodowanie PNG nie zwróciło danych."
     },
     "isolation": {
       "toolBlocked": {
@@ -1410,7 +1689,22 @@
       "noProfile": "Nie wygenerowano profilu: narzędzie może być za duże",
       "profileGenerated": "Wygenerowano profil (cięcie: {side})",
       "noRelief": "Nie wygenerowano reliefu: model może być płaski lub poniżej rozdzielczości",
-      "noReliefSource": "Brak źródła reliefu: zaimportuj model STL"
+      "noReliefSource": "Brak źródła reliefu: zaimportuj model STL",
+      "fieldGenerated": {
+        "one": "Wygenerowano {count} ścieżkę: {kind} [{passes}]",
+        "few": "Wygenerowano {count} ścieżki: {kind} [{passes}]",
+        "many": "Wygenerowano {count} ścieżek: {kind} [{passes}]",
+        "other": "Wygenerowano {count} ścieżek: {kind} [{passes}]"
+      },
+      "fieldKinds": {
+        "relief": "relief",
+        "rotary": "obróbka obrotowa",
+        "indexed": "obróbka indeksowana"
+      },
+      "noRotary": "Nie wygenerowano ścieżek obrotowych. Model może już być okrągły jak materiał albo jest poniżej rozdzielczości.",
+      "noRotarySource": "Brak modelu do obróbki obrotowej. Zaimportuj model STL dla tej operacji.",
+      "noIndexed": "Nie wygenerowano ścieżek indeksowanych. Model może być płaski, poniżej rozdzielczości albo całkiem poza obszarem ścian.",
+      "noIndexedSource": "Brak modelu do obróbki indeksowanej. Zaimportuj model STL dla tej operacji."
     },
     "history": {
       "undone": "Cofnij: {action}",
@@ -1489,7 +1783,8 @@
     "stock": {
       "noOriginTarget": "Nie ma na czym ustawić punktu zerowego",
       "nothingToFit": "Nie ma do czego dopasować materiału",
-      "removalFailed": "Symulacja materiału nie powiodła się: {error}"
+      "removalFailed": "Symulacja materiału nie powiodła się: {error}",
+      "carverStalls": "Symulacja materiału, wątek {index}: dwa zatrzymania przy ruchu {move}. Jego wiersze pozostają bez zmian."
     },
     "cutout": {
       "closed": "Automatycznie zamknięto obrys.",
@@ -1519,7 +1814,14 @@
       "slotTooShort": "Pominięto szczelinę: ścieżka ma mniej niż dwa punkty.",
       "slotNoExit": "Pominięto szczelinę: nie znaleziono punktu wyjścia.",
       "tabsSkipped": "Pominięto mostki na zbyt krótkich obrysach.",
-      "orderNotRefined": "Kolejność ścieżek nie w pełni zoptymalizowana: {count} przekracza limit {max}."
+      "orderNotRefined": "Kolejność ścieżek nie w pełni zoptymalizowana: {count} przekracza limit {max}.",
+      "droppedRotary": {
+        "one": "{op}: pominięto {count} ścieżkę obrotową, bo wybrany postprocesor nie obsługuje drogi osi obrotowej tej operacji.",
+        "few": "{op}: pominięto {count} ścieżki obrotowe, bo wybrany postprocesor nie obsługuje drogi osi obrotowej tej operacji.",
+        "many": "{op}: pominięto {count} ścieżek obrotowych, bo wybrany postprocesor nie obsługuje drogi osi obrotowej tej operacji.",
+        "other": "{op}: pominięto {count} ścieżek obrotowych, bo wybrany postprocesor nie obsługuje drogi osi obrotowej tej operacji."
+      },
+      "droppedIndexed": "{op}: pominięto ścieżki indeksowane 3+1. Wybrany postprocesor nie ma słowa osi obrotowej A/B albo droga osi obrotowej maszyny to zastąpienie osi, które nie pozycjonuje osi obrotowej. Wybierz zgodny postprocesor i ustaw {param} na {route}."
     },
     "parser": {
       "excellon": {
@@ -1532,14 +1834,341 @@
         "toolUndefined": "Linia {line}: narzędzie {tool} nie jest zdefiniowane",
         "noToolSelected": "Linia {line}: współrzędne bez wybranego narzędzia, pominięto.",
         "slotNoTool": "Linia {line}: brak narzędzia dla szczeliny.",
-        "noTools": "Znaleziono otwory, ale brak definicji narzędzi"
+        "noTools": "Znaleziono otwory, ale brak definicji narzędzi",
+        "m16Orphan": "Wiersz {line}: M16 bez aktywnej szczeliny lub narzędzia.",
+        "slotCoordinates": "Wiersz {line}: błąd odczytu współrzędnych szczeliny: {error}",
+        "malformedG85": "Wiersz {line}: błędne polecenie szczeliny G85: „{text}”"
       },
       "atLine": "Linia {line}: {error}",
       "largeBoard": "Duża płytka: {width} x {height:mm}",
       "nonFiniteBounds": "Nieprawidłowe granice geometrii: plik zawiera współrzędne, które nie są liczbami.",
       "parseError": "Błąd odczytu: {error}",
       "noParser": "Brak obsługi pliku {file}",
-      "failed": "Odczyt nie powiódł się"
+      "failed": "Odczyt nie powiódł się",
+      "invalidDecimal": "Nieprawidłowa współrzędna dziesiętna: {value}",
+      "invalidFormatted": "Nieprawidłowa współrzędna w zadanym formacie: {value}",
+      "fatal": "Błąd krytyczny: {error}",
+      "gerber": {
+        "invalidAperture": "Wiersz {line}: nieprawidłowa definicja apertury: {block}",
+        "undefinedMacroIn": "Wiersz {line}: niezdefiniowane makro „{macro}” w aperturze {code}",
+        "unparsedAperture": "Wiersz {line}: nie udało się odczytać definicji apertury: {block}",
+        "macroEmpty": "Makro {macro} nie ma prawidłowych elementów",
+        "unclosedRegion": "Plik kończy się niezamkniętym regionem",
+        "regionTooSmall": {
+          "one": "Odrzucono region, który ma tylko {count} punkt",
+          "few": "Odrzucono region, który ma tylko {count} punkty",
+          "many": "Odrzucono region, który ma tylko {count} punktów",
+          "other": "Odrzucono region, który ma tylko {count} punktów"
+        },
+        "regionDeduped": "Po usunięciu powtórzeń w regionie zostało punktów: {count} (z {from})",
+        "regionDespiked": "Po usunięciu ostrych wypustek w regionie zostało punktów: {count} (z {from})",
+        "regionSimplified": "Po uproszczeniu RDP w regionie zostało punktów: {count}",
+        "drawNoAperture": "Rysowanie bez apertury w ({x}, {y})",
+        "undefinedAperture": "Niezdefiniowana apertura {aperture}",
+        "flashNoAperture": "Naświetlenie bez apertury w ({x}, {y})",
+        "undefinedMacro": "Niezdefiniowane makro: {macro}",
+        "macroNoGeometry": "Makro {macro} nie utworzyło geometrii",
+        "macroConvertFailed": "Nie udało się zamienić makra {macro} na geometrię",
+        "unsupportedFlash": "Nieobsługiwany kształt naświetlenia: {shape}"
+      },
+      "invalidData": "Nieprawidłowy format danych parsera",
+      "stl": {
+        "noTriangles": "Nie znaleziono trójkątów w pliku STL",
+        "trailingBytes": {
+          "one": "STL ma na końcu {count} zbędny bajt (pominięty)",
+          "few": "STL ma na końcu {count} zbędne bajty (pominięte)",
+          "many": "STL ma na końcu {count} zbędnych bajtów (pominięte)",
+          "other": "STL ma na końcu {count} zbędnych bajtów (pominięte)"
+        },
+        "partialFacet": "Liczba wierzchołków w tekstowym STL nie dzieli się przez 3, więc niepełny trójkąt został pominięty"
+      },
+      "svg": {
+        "invalid": "Nieprawidłowy plik SVG",
+        "invalidDetail": "Nieprawidłowy plik SVG: {detail}",
+        "parseError": "Błąd odczytu SVG: {error}",
+        "nonUniformScale": "SVG ma nierównomierną skalę viewBox. Geometria może być zniekształcona.",
+        "viewBoxUnits": "SVG nie podaje wymiarów. Przyjęto, że jednostki viewBox to mm.",
+        "assumed96dpi": "SVG nie ma wymiarów ani viewBox. Przyjęto standardową skalę 96 DPI.",
+        "textElements": {
+          "one": "Znaleziono {count} element tekstowy. Zamień tekst na ścieżki w edytorze, aby był poprawnie odczytany.",
+          "few": "Znaleziono {count} elementy tekstowe. Zamień tekst na ścieżki w edytorze, aby był poprawnie odczytany.",
+          "many": "Znaleziono {count} elementów tekstowych. Zamień tekst na ścieżki w edytorze, aby był poprawnie odczytany.",
+          "other": "Znaleziono {count} elementów tekstowych. Zamień tekst na ścieżki w edytorze, aby był poprawnie odczytany."
+        },
+        "fillRule": {
+          "one": "Znaleziono atrybut fill-rule w {count} elemencie. Nakładające się kształty mogą wyglądać inaczej, niż oczekujesz.",
+          "few": "Znaleziono atrybut fill-rule w {count} elementach. Nakładające się kształty mogą wyglądać inaczej, niż oczekujesz.",
+          "many": "Znaleziono atrybut fill-rule w {count} elementach. Nakładające się kształty mogą wyglądać inaczej, niż oczekujesz.",
+          "other": "Znaleziono atrybut fill-rule w {count} elementach. Nakładające się kształty mogą wyglądać inaczej, niż oczekujesz."
+        },
+        "stylesheets": "SVG zawiera osadzone arkusze stylów. Style oparte na klasach nie są w pełni obsługiwane.",
+        "useElements": {
+          "one": "Znaleziono {count} element „use”. Klonowanie symboli nie jest jeszcze obsługiwane.",
+          "few": "Znaleziono {count} elementy „use”. Klonowanie symboli nie jest jeszcze obsługiwane.",
+          "many": "Znaleziono {count} elementów „use”. Klonowanie symboli nie jest jeszcze obsługiwane.",
+          "other": "Znaleziono {count} elementów „use”. Klonowanie symboli nie jest jeszcze obsługiwane."
+        },
+        "clipPaths": "SVG zawiera ścieżki przycinające lub maski, które nie są obsługiwane."
+      },
+      "gcode": {
+        "noMotion": "Nie znaleziono ruchów: plik nie zawiera ruchów G-code.",
+        "unknownG": "Pominięto nieznane kody G: {codes}",
+        "unknownM": "Pominięto nieznane kody M: {codes}",
+        "severalWcs": "Liczba układów współrzędnych w programie: {count} (G54-G59.3). Wszystkie są rysowane od jednego punktu zerowego.",
+        "blockDelete": {
+          "one": "1 wiersz z pomijaniem bloku (/) wykonany tak, jak zapisano, wiersz {line}",
+          "few": "{count} wiersze z pomijaniem bloku (/) wykonane tak, jak zapisano, pierwszy to wiersz {line}",
+          "many": "{count} wierszy z pomijaniem bloku (/) wykonanych tak, jak zapisano, pierwszy to wiersz {line}",
+          "other": "{count} wierszy z pomijaniem bloku (/) wykonanych tak, jak zapisano, pierwszy to wiersz {line}"
+        },
+        "systemCommand": {
+          "one": "Pominięto 1 polecenie sterownika ($), wiersz {line}",
+          "few": "Pominięto {count} polecenia sterownika ($), pierwsze w wierszu {line}",
+          "many": "Pominięto {count} poleceń sterownika ($), pierwsze w wierszu {line}",
+          "other": "Pominięto {count} poleceń sterownika ($), pierwsze w wierszu {line}"
+        },
+        "unsupportedSyntax": {
+          "one": "Pominięto 1 wiersz z parametrami lub wyrażeniami, wiersz {line}",
+          "few": "Pominięto {count} wiersze z parametrami lub wyrażeniami, pierwszy to wiersz {line}",
+          "many": "Pominięto {count} wierszy z parametrami lub wyrażeniami, pierwszy to wiersz {line}",
+          "other": "Pominięto {count} wierszy z parametrami lub wyrażeniami, pierwszy to wiersz {line}"
+        },
+        "probe": {
+          "one": "1 ruch sondy (G38) narysowany do celu, wiersz {line}: prawdziwy ruch zatrzyma się przy styku",
+          "few": "{count} ruchy sondy (G38) narysowane do celu, pierwszy w wierszu {line}: prawdziwe ruchy zatrzymają się przy styku",
+          "many": "{count} ruchów sondy (G38) narysowanych do celu, pierwszy w wierszu {line}: prawdziwe ruchy zatrzymają się przy styku",
+          "other": "{count} ruchów sondy (G38) narysowanych do celu, pierwszy w wierszu {line}: prawdziwe ruchy zatrzymają się przy styku"
+        },
+        "splineAsLine": {
+          "one": "1 krzywa (G5) narysowana prosto do końca, wiersz {line}",
+          "few": "{count} krzywe (G5) narysowane prosto do końca, pierwsza w wierszu {line}",
+          "many": "{count} krzywych (G5) narysowanych prosto do końca, pierwsza w wierszu {line}",
+          "other": "{count} krzywych (G5) narysowanych prosto do końca, pierwsza w wierszu {line}"
+        },
+        "cutterCompensation": {
+          "one": "Kompensacja promienia (G41/G42) w wierszu {line}: ścieżka jest rysowana tak, jak zapisano, bez przesunięcia o promień narzędzia",
+          "few": "Kompensacja promienia (G41/G42) włączona {count} razy, pierwszy raz w wierszu {line}: ścieżki są rysowane tak, jak zapisano, bez przesunięcia o promień narzędzia",
+          "many": "Kompensacja promienia (G41/G42) włączona {count} razy, pierwszy raz w wierszu {line}: ścieżki są rysowane tak, jak zapisano, bez przesunięcia o promień narzędzia",
+          "other": "Kompensacja promienia (G41/G42) włączona {count} razy, pierwszy raz w wierszu {line}: ścieżki są rysowane tak, jak zapisano, bez przesunięcia o promień narzędzia"
+        },
+        "cycleApproximate": {
+          "one": "1 cykl wytaczania wstecznego lub z ręcznym wycofaniem (G87/G88), wiersz {line}: otwór jest dokładny, a droga wyjścia przybliżona",
+          "few": "{count} cykle wytaczania wstecznego lub z ręcznym wycofaniem (G87/G88), pierwszy w wierszu {line}: otwory są dokładne, a drogi wyjścia przybliżone",
+          "many": "{count} cykli wytaczania wstecznego lub z ręcznym wycofaniem (G87/G88), pierwszy w wierszu {line}: otwory są dokładne, a drogi wyjścia przybliżone",
+          "other": "{count} cykli wytaczania wstecznego lub z ręcznym wycofaniem (G87/G88), pierwszy w wierszu {line}: otwory są dokładne, a drogi wyjścia przybliżone"
+        },
+        "cycleNoDepth": {
+          "one": "Pominięto 1 cykl stały bez głębokości, wiersz {line}",
+          "few": "Pominięto {count} cykle stałe bez głębokości, pierwszy w wierszu {line}",
+          "many": "Pominięto {count} cykli stałych bez głębokości, pierwszy w wierszu {line}",
+          "other": "Pominięto {count} cykli stałych bez głębokości, pierwszy w wierszu {line}"
+        },
+        "subprogram": {
+          "one": "Nie wykonano 1 wywołania podprogramu (M98/M99), wiersz {line}",
+          "few": "Nie wykonano {count} wywołań podprogramów (M98/M99), pierwsze w wierszu {line}",
+          "many": "Nie wykonano {count} wywołań podprogramów (M98/M99), pierwsze w wierszu {line}",
+          "other": "Nie wykonano {count} wywołań podprogramów (M98/M99), pierwsze w wierszu {line}"
+        },
+        "offsetTable": {
+          "one": "Pominięto 1 zapis do tabeli korekcji (G10), wiersz {line}",
+          "few": "Pominięto {count} zapisy do tabeli korekcji (G10), pierwszy w wierszu {line}",
+          "many": "Pominięto {count} zapisów do tabeli korekcji (G10), pierwszy w wierszu {line}",
+          "other": "Pominięto {count} zapisów do tabeli korekcji (G10), pierwszy w wierszu {line}"
+        },
+        "secondRotary": {
+          "one": "1 blok podaje drugą oś obrotową, która została pominięta, wiersz {line}",
+          "few": "{count} bloki podają drugą oś obrotową, która została pominięta, pierwszy w wierszu {line}",
+          "many": "{count} bloków podaje drugą oś obrotową, która została pominięta, pierwszy w wierszu {line}",
+          "other": "{count} bloków podaje drugą oś obrotową, która została pominięta, pierwszy w wierszu {line}"
+        },
+        "machineMove": {
+          "one": "1 ruch w układzie maszyny (G53, G28, G30), wiersz {line}: jego Z jest rysowane w najwyższym punkcie programu, dopóki kolejny ruch nie poda Z",
+          "few": "{count} ruchy w układzie maszyny (G53, G28, G30), pierwszy w wierszu {line}: Z jest rysowane w najwyższym punkcie programu, dopóki kolejny ruch go nie poda",
+          "many": "{count} ruchów w układzie maszyny (G53, G28, G30), pierwszy w wierszu {line}: Z jest rysowane w najwyższym punkcie programu, dopóki kolejny ruch go nie poda",
+          "other": "{count} ruchów w układzie maszyny (G53, G28, G30), pierwszy w wierszu {line}: Z jest rysowane w najwyższym punkcie programu, dopóki kolejny ruch go nie poda"
+        },
+        "machineXY": {
+          "one": "1 ruch w układzie maszyny w X lub Y, wiersz {line}: jego koniec zależy od przesunięć ustawionych w maszynie",
+          "few": "{count} ruchy w układzie maszyny w X lub Y, pierwszy w wierszu {line}: ich końce zależą od przesunięć ustawionych w maszynie",
+          "many": "{count} ruchów w układzie maszyny w X lub Y, pierwszy w wierszu {line}: ich końce zależą od przesunięć ustawionych w maszynie",
+          "other": "{count} ruchów w układzie maszyny w X lub Y, pierwszy w wierszu {line}: ich końce zależą od przesunięć ustawionych w maszynie"
+        },
+        "relativeAfterMachine": {
+          "one": "Ruch względny (G91) następuje po ruchu w układzie maszyny w wierszu {line}: dalsze pozycje są przybliżone",
+          "few": "Ruchy względne (G91) następują po ruchach w układzie maszyny {count} razy, pierwszy raz w wierszu {line}: dalsze pozycje są przybliżone",
+          "many": "Ruchy względne (G91) następują po ruchach w układzie maszyny {count} razy, pierwszy raz w wierszu {line}: dalsze pozycje są przybliżone",
+          "other": "Ruchy względne (G91) następują po ruchach w układzie maszyny {count} razy, pierwszy raz w wierszu {line}: dalsze pozycje są przybliżone"
+        },
+        "noMotionMode": {
+          "one": "Współrzędne przed pierwszym kodem ruchu w wierszu {line}: narysowane jako szybki przejazd",
+          "few": "Współrzędne przed pierwszym kodem ruchu, {count} bloki od wiersza {line}: narysowane jako szybkie przejazdy",
+          "many": "Współrzędne przed pierwszym kodem ruchu, {count} bloków od wiersza {line}: narysowane jako szybkie przejazdy",
+          "other": "Współrzędne przed pierwszym kodem ruchu, {count} bloków od wiersza {line}: narysowane jako szybkie przejazdy"
+        },
+        "motionAfterCancel": {
+          "one": "1 blok wykonuje ruch po G80 bez kodu ruchu, wiersz {line}: to błąd w sterownikach LinuxCNC i Grbl",
+          "few": "{count} bloki wykonują ruch po G80 bez kodu ruchu, pierwszy w wierszu {line}: to błąd w sterownikach LinuxCNC i Grbl",
+          "many": "{count} bloków wykonuje ruch po G80 bez kodu ruchu, pierwszy w wierszu {line}: to błąd w sterownikach LinuxCNC i Grbl",
+          "other": "{count} bloków wykonuje ruch po G80 bez kodu ruchu, pierwszy w wierszu {line}: to błąd w sterownikach LinuxCNC i Grbl"
+        },
+        "badArc": {
+          "one": "1 łuk bez rozwiązania narysowany jako prosta, wiersz {line}",
+          "few": "{count} łuki bez rozwiązania narysowane jako proste, pierwszy w wierszu {line}",
+          "many": "{count} łuków bez rozwiązania narysowanych jako proste, pierwszy w wierszu {line}",
+          "other": "{count} łuków bez rozwiązania narysowanych jako proste, pierwszy w wierszu {line}"
+        },
+        "arcRadiusMismatch": {
+          "one": "1 łuk kończy się na innym promieniu, niż się zaczyna, wiersz {line}: narysowany jako spirala",
+          "few": "{count} łuki kończą się na innym promieniu, niż się zaczynają, pierwszy w wierszu {line}: narysowane jako spirale",
+          "many": "{count} łuków kończy się na innym promieniu, niż się zaczyna, pierwszy w wierszu {line}: narysowane jako spirale",
+          "other": "{count} łuków kończy się na innym promieniu, niż się zaczyna, pierwszy w wierszu {line}: narysowane jako spirale"
+        },
+        "arcCenterAbsolute": "Od wiersza {line} środki łuków pasują tylko jako bezwzględne (G90.1) i tak są odczytane",
+        "arcCenterRelative": "Od wiersza {line} środki łuków pasują tylko jako względne (G91.1) i tak są odczytane",
+        "recordIgnored": {
+          "one": "Nie udało się odczytać 1 zapisu EasyCAM, wiersz {line}: jego treść jest odgadywana",
+          "few": "Nie udało się odczytać {count} zapisów EasyCAM, pierwszy w wierszu {line}: ich treść jest odgadywana",
+          "many": "Nie udało się odczytać {count} zapisów EasyCAM, pierwszy w wierszu {line}: ich treść jest odgadywana",
+          "other": "Nie udało się odczytać {count} zapisów EasyCAM, pierwszy w wierszu {line}: ich treść jest odgadywana"
+        },
+        "interpret": {
+          "spiralPass": {
+            "one": "1 przejście opada w trakcie okrążenia: odczytane na najniższej głębokości",
+            "few": "{count} przejścia opadają w trakcie okrążenia: odczytane na najniższych głębokościach",
+            "many": "{count} przejść opada w trakcie okrążenia: odczytane na najniższych głębokościach",
+            "other": "{count} przejść opada w trakcie okrążenia: odczytane na najniższych głębokościach"
+          },
+          "rotaryCuts": {
+            "one": "1 cięcie obraca oś obrotową: zachowane jako powierzchnia 3D, a nie kontur",
+            "few": "{count} cięcia obracają oś obrotową: zachowane jako powierzchnie 3D, a nie kontury",
+            "many": "{count} cięć obraca oś obrotową: zachowane jako powierzchnie 3D, a nie kontury",
+            "other": "{count} cięć obraca oś obrotową: zachowane jako powierzchnie 3D, a nie kontury"
+          }
+        },
+        "toolByNote": {
+          "one": "Program nie zmienia narzędzi, ale opis operacji podaje inne: narysowano nim, przy założeniu ręcznej wymiany (wiersz {line})",
+          "few": "Program nie zmienia narzędzi, ale {count} opisy operacji podają inne: każdą narysowano jej narzędziem, przy założeniu ręcznej wymiany (pierwszy w wierszu {line})",
+          "many": "Program nie zmienia narzędzi, ale {count} opisów operacji podaje inne: każdą narysowano jej narzędziem, przy założeniu ręcznej wymiany (pierwszy w wierszu {line})",
+          "other": "Program nie zmienia narzędzi, ale {count} opisów operacji podaje inne: każdą narysowano jej narzędziem, przy założeniu ręcznej wymiany (pierwszy w wierszu {line})"
+        }
+      }
+    },
+    "rotary": {
+      "radial": {
+        "depthPastModel": "Głębokość rzeźbienia {depth:mm} przekracza najmniejszy promień modelu ({minRadius:mm}): wszystko poniżej {floor:mm} stanie się prętem o stałym promieniu. Ustaw głębokość na 0 (auto), aby podążać za modelem.",
+        "uncovered": "{percent:%} siatki walcowej nie ma pokrycia. Te obszary mają promień otoczenia zamiast modelu. Sprawdź oś obrotu, ustawienie modelu i to, czy siatka jest zamknięta.",
+        "stubUnderTool": "Promień czopa {stub:mm} jest mniejszy niż zasięg narzędzia {tool:mm}. Czop powstaje jako odsunięcie narzędzia od walca rdzenia (bezpiecznie, ale szerzej, niż ustawiono).",
+        "nearCenterline": "Automatyczna głębokość sięga prawie do osi (promień dna {floor:mm} przy promieniu półfabrykatu {radius:mm}). Ustaw głębokość ręcznie: blisko osi generowanie mocno zwalnia, a siatka może nie być wokół niej okrągła."
+      },
+      "indexed": {
+        "blankDerived": "{param}: nie ustawiono. Z modelu wyliczono szerokość {width:mm} między ścianami. Półfabrykat musi być co najmniej tak szeroki, a Z0 to wierzch jego ściany.",
+        "modelTruncated": "Model sięga {reach:mm} od osi na ścianie {angle:°}, poza półfabrykat ({apothem:mm}). Ten materiał zostanie OBCIĘTY do płaszczyzny ściany. Ustaw {param} na co najmniej {width:mm}.",
+        "stubUnderTool": "Promień czopa {stub:mm} jest mniejszy niż promień narzędzia {tool:mm}. Czop powstaje jako odsunięcie narzędzia od walca rdzenia (bezpiecznie, ale szerzej, niż ustawiono).",
+        "depthClamped": "{param}: ograniczono do {depth:mm} poniżej płaszczyzny ściany.",
+        "depthWindowShort": "Zakres głębokości {window:mm} kończy się {short:mm} przed głębokością odcięcia. Każda powierzchnia poniżej maszynowego Z {z} zostanie OBCIĘTA do płaszczyzny. Zostaw {param} na 0 (auto), chyba że celowo ograniczasz zagłębienie.",
+        "noRoutes": "{post} nie ma żadnej drogi 4. osi, więc eksport G-code pominie tę operację.",
+        "needsAWord": "Obróbka indeksowana 3+1 wymaga drogi {route} (stopnie bezwzględne w {word}), a {post} ma tylko {routes}. Eksport pominie tę operację.",
+        "needsWord": "Oś obrotowa {axis} wymaga słowa „{word}”, a {post} ma [{words}]. Eksport pominie tę operację.",
+        "fluteShort": "Część robocza {flute:mm} nie sięga do osi obrotu ({depth:mm} poniżej płaszczyzny ściany). Oprawka ogranicza narzędzie w każdym punkcie, więc blisko osi zostanie niewycięty materiał.",
+        "axialMismatch": "Ściany widzą różne długości modelu wzdłuż osi (różnica na dolnym końcu {low:mm}, na górnym {high:mm}), więc ścianki końcowe nie zejdą się wokół części. Sprawdź oś obrotu i ustawienie modelu."
+      }
+    },
+    "vcarve": {
+      "openPaths": {
+        "one": "V-carving wymaga zamkniętych ścieżek. W zaznaczeniu jest {count} otwarta ścieżka.",
+        "few": "V-carving wymaga zamkniętych ścieżek. W zaznaczeniu są {count} otwarte ścieżki.",
+        "many": "V-carving wymaga zamkniętych ścieżek. W zaznaczeniu jest {count} otwartych ścieżek.",
+        "other": "V-carving wymaga zamkniętych ścieżek. W zaznaczeniu jest {count} otwartych ścieżek."
+      },
+      "none": "Nie wygenerowano ścieżek V-carvingu. Kształty mogą być błędne albo za małe.",
+      "skippedShapes": {
+        "one": "{message}. Nie udało się wykonać {count} kształtu, patrz dziennik",
+        "few": "{message}. Nie udało się wykonać {count} kształtów, patrz dziennik",
+        "many": "{message}. Nie udało się wykonać {count} kształtów, patrz dziennik",
+        "other": "{message}. Nie udało się wykonać {count} kształtów, patrz dziennik"
+      },
+      "failedHint": "Najczęstsze przyczyny to przecinanie się linii, wąskie skrawki i prawie pokrywające się punkty. Można je poprawić w rysunku. Jeśli kształt wygląda dobrze, zgłoś problem i dołącz plik.",
+      "generated": {
+        "one": "Wygenerowano {count} ścieżkę V-carvingu",
+        "few": "Wygenerowano {count} ścieżki V-carvingu",
+        "many": "Wygenerowano {count} ścieżek V-carvingu",
+        "other": "Wygenerowano {count} ścieżek V-carvingu"
+      },
+      "floors": {
+        "depthLimit": {
+          "one": "{message}. {count} obrys płaskiego obszaru doszedł do limitu głębokości",
+          "few": "{message}. {count} obrysy płaskich obszarów doszły do limitu głębokości",
+          "many": "{message}. {count} obrysów płaskich obszarów doszło do limitu głębokości",
+          "other": "{message}. {count} obrysów płaskich obszarów doszło do limitu głębokości"
+        },
+        "bitReach": {
+          "one": "{message}. {count} obrys płaskiego obszaru doszedł do granicy zasięgu freza",
+          "few": "{message}. {count} obrysy płaskich obszarów doszły do granicy zasięgu freza",
+          "many": "{message}. {count} obrysów płaskich obszarów doszło do granicy zasięgu freza",
+          "other": "{message}. {count} obrysów płaskich obszarów doszło do granicy zasięgu freza"
+        }
+      },
+      "floorsRidges": {
+        "depthLimit": {
+          "one": "{message}. {count} obrys płaskiego obszaru doszedł do limitu głębokości (szerszy niż frez: na środku zostaną grzbiety, bo czyszczenie płaskich den nie jest jeszcze dostępne)",
+          "few": "{message}. {count} obrysy płaskich obszarów doszły do limitu głębokości (szersze niż frez: na środku zostaną grzbiety, bo czyszczenie płaskich den nie jest jeszcze dostępne)",
+          "many": "{message}. {count} obrysów płaskich obszarów doszło do limitu głębokości (szersze niż frez: na środku zostaną grzbiety, bo czyszczenie płaskich den nie jest jeszcze dostępne)",
+          "other": "{message}. {count} obrysów płaskich obszarów doszło do limitu głębokości (szersze niż frez: na środku zostaną grzbiety, bo czyszczenie płaskich den nie jest jeszcze dostępne)"
+        },
+        "bitReach": {
+          "one": "{message}. {count} obrys płaskiego obszaru doszedł do granicy zasięgu freza (szerszy niż frez: na środku zostaną grzbiety, bo czyszczenie płaskich den nie jest jeszcze dostępne)",
+          "few": "{message}. {count} obrysy płaskich obszarów doszły do granicy zasięgu freza (szersze niż frez: na środku zostaną grzbiety, bo czyszczenie płaskich den nie jest jeszcze dostępne)",
+          "many": "{message}. {count} obrysów płaskich obszarów doszło do granicy zasięgu freza (szersze niż frez: na środku zostaną grzbiety, bo czyszczenie płaskich den nie jest jeszcze dostępne)",
+          "other": "{message}. {count} obrysów płaskich obszarów doszło do granicy zasięgu freza (szersze niż frez: na środku zostaną grzbiety, bo czyszczenie płaskich den nie jest jeszcze dostępne)"
+        }
+      }
+    },
+    "stencil": {
+      "regHolesSkipped": "Pominięto otwory pozycjonujące, bo nie ma obrysu płytki.",
+      "cornersSquare": {
+        "one": "{count} apertura jest za mała na promień naroża {radius:mm}, więc ma ostre naroża.",
+        "few": "{count} apertury są za małe na promień naroża {radius:mm}, więc mają ostre naroża.",
+        "many": "{count} apertur jest za małych na promień naroża {radius:mm}, więc mają ostre naroża.",
+        "other": "{count} apertur jest za małych na promień naroża {radius:mm}, więc mają ostre naroża."
+      },
+      "padsExcluded": {
+        "one": "Pominięto {count} pad szablonu, bo nachodził na otwory przelotowe.",
+        "few": "Pominięto {count} pady szablonu, bo nachodziły na otwory przelotowe.",
+        "many": "Pominięto {count} padów szablonu, bo nachodziły na otwory przelotowe.",
+        "other": "Pominięto {count} padów szablonu, bo nachodziły na otwory przelotowe."
+      },
+      "cornerBelowCutter": "Promień naroża {radius:mm} jest mniejszy niż promień freza {cutter:mm}, więc apertury będą miały naroża {cutter:mm}.",
+      "needsTool": "Frezowanie szablonu wymaga prawidłowej średnicy narzędzia. Wybierz narzędzie na etapie Geometria.",
+      "none": "Nie wygenerowano apertur (wszystkie odfiltrowane)",
+      "noneSkipped": "Nie wygenerowano apertur (pominięto: {skipped})",
+      "generated": {
+        "one": "Wygenerowano {count} aperturę szablonu",
+        "few": "Wygenerowano {count} apertury szablonu",
+        "many": "Wygenerowano {count} apertur szablonu",
+        "other": "Wygenerowano {count} apertur szablonu"
+      },
+      "generatedSkipped": {
+        "one": "Wygenerowano {count} aperturę szablonu (pominięto: {skipped})",
+        "few": "Wygenerowano {count} apertury szablonu (pominięto: {skipped})",
+        "many": "Wygenerowano {count} apertur szablonu (pominięto: {skipped})",
+        "other": "Wygenerowano {count} apertur szablonu (pominięto: {skipped})"
+      },
+      "skippedPads": {
+        "one": "{count} nachodzący pad",
+        "few": "{count} nachodzące pady",
+        "many": "{count} nachodzących padów",
+        "other": "{count} nachodzących padów"
+      }
+    },
+    "mesh": {
+      "degenerateAxial": "Siatka nie ma długości wzdłuż osi",
+      "degenerateAxis": "Siatka nie ma objętości wokół osi obrotu",
+      "ambiguousWinding": "Kierunek ścian siatki jest niejednoznaczny (objętość bliska zeru), więc usuwanie ukrytych ścian może być dla tego modelu niepewne.",
+      "outsideBlank": "{percent:%} powierzchni modelu wystaje poza promień półfabrykatu ({radius:mm}) i zostało spłaszczone do jego powierzchni. Ten materiał nie będzie obrabiany. Zwiększ {param} albo ustaw 0 (auto).",
+      "degenerateXY": "Siatka nie ma wymiarów w XY",
+      "depthFlattened": "{percent:%} siatki leży głębiej niż zakres {depth:mm} i zostało spłaszczone do płaszczyzny {z:mm}. Zwiększ głębokość albo ustaw 0 (auto).",
+      "noCoverage": "Model nie pokrywa siatki przekrojów, więc nie ma czego obrabiać. Sprawdź oś obrotu, ustawienie modelu i to, czy siatka jest zamknięta.",
+      "noLength": "Offsety od strony uchwytu i konika nie zostawiają długości do obróbki (zakres [{from}..{to}] z {total} przekrojów). Ujemny offset skraca obróbkę od danego końca: zmniejsz go albo ustaw 0. Nic nie wygenerowano."
     }
   },
   "modals": {
@@ -1795,7 +2424,8 @@
         "slotAria": "Wolne miejsce dla sponsora",
         "yourLogo": "Twoje logo",
         "cta": "Jak zostać sponsorem",
-        "ctaAria": "Otwiera okno wsparcia projektu"
+        "ctaAria": "Otwiera okno wsparcia projektu",
+        "fabAcademyAria": "Strona Fab Academy w Fab Lab Benfica."
       }
     },
     "quickstart": {
@@ -1827,7 +2457,8 @@
         "features": "Elementy",
         "tool": "Narzędzie ⌀ (mm)",
         "feed": "Posuw",
-        "rpm": "Obr./min"
+        "rpm": "Obr./min",
+        "peck": "Zagłębienie"
       },
       "holes": {
         "one": "{count} otwór",
@@ -1873,7 +2504,8 @@
       "peckDepthAria": "Głębokość zagłębienia: {holes}",
       "strategies": {
         "mill": "Frezuj",
-        "skip": "Pomiń"
+        "skip": "Pomiń",
+        "peck": "Wiercenie"
       },
       "presets": {
         "flatten": "Przywróć domyślne",
@@ -1883,7 +2515,8 @@
         "geometry": "Otwory i szczeliny jednego rozmiaru mają osobne wiersze. Nadaj każdemu strategię, narzędzie i numer T; pominięty wiersz ich nie potrzebuje. Zmiana strategii lub narzędzia usuwa wygenerowane ścieżki, zmiana numeru T nie.",
         "strategy": "Głębokość zagłębienia dla wiersza. Puste używa wartości z operacji. Strategię, narzędzie i numer T ustawisz na etapie geometrii XY.",
         "machine": "Posuwy i obroty dla wiersza. Puste pole używa wartości z operacji. Strategię, narzędzie i numer T ustawisz na etapie geometrii XY."
-      }
+      },
+      "inherit": "z op."
     },
     "toolDetails": {
       "columns": {
@@ -1918,7 +2551,8 @@
       "donate": {
         "title": "Wesprzyj projekt",
         "kofi": "Wesprzyj na Ko-fi",
-        "kofiAria": "Wesprzyj na Ko-fi (otwiera się w nowej karcie)"
+        "kofiAria": "Wesprzyj na Ko-fi (otwiera się w nowej karcie)",
+        "text": "Wpłaty bezpośrednio finansują infrastrukturę projektu i czas pracy nad nim. Pomaga każda kwota."
       },
       "title": "Wesprzyj {app}",
       "intro": "Projekt jest darmowy i otwarty. Wsparcie pokrywa czas pracy, hosting i sprzęt testowy.",
@@ -1926,7 +2560,8 @@
         "title": "Zostań sponsorem",
         "copyHint": "Kliknij, aby skopiować adres e-mail",
         "copyAria": "Kopiuj adres e-mail sponsora do schowka",
-        "copied": "Skopiowano do schowka!"
+        "copied": "Skopiowano do schowka!",
+        "text": "Twoje logo będzie widoczne na ekranie powitalnym, w dokumentacji i w repozytorium. Szukam też partnerów, którzy udostępnią sprzęt."
       }
     },
     "narrow": {
@@ -1942,6 +2577,25 @@
       "empty": "Nie zawiera plików",
       "encrypted": "Zabezpieczone hasłem",
       "unsupportedMethod": "Skompresowane metodą {method}; obsługiwane są tylko stored i deflate"
+    },
+    "laserConfig": {
+      "title": "Wybierz typ lasera",
+      "intro": "Wybierz typ swojego lasera. Pliki PCB są te same, zmienia się tylko format wyjściowy.",
+      "types": {
+        "uv": {
+          "title": "Laser UV",
+          "badge": "Przetestowany",
+          "text": "Wszystkie operacje laserem: izolacja miedzi, czyszczenie, wiercenie i wycinanie płytki.",
+          "action": "Wybierz UV"
+        },
+        "fiber": {
+          "title": "Laser światłowodowy",
+          "badge": "Częściowo przetestowany",
+          "text": "Laser do izolacji i czyszczenia. G-code CNC do wiercenia i wycinania.",
+          "action": "Użyj lasera i CNC"
+        }
+      },
+      "diodeNote": "<strong>Lasery diodowe i sterowane G-code:</strong> jeśli Twój laser używa zwykłego G-code (np. GRBL-LPC, Marlin), wybierz tryb CNC z postprocesorem zgodnym z laserem. Tryb lasera tworzy pliki wektorowe i rastrowe do osobnych programów (LightBurn, RDWorks, LaserGRBL)."
     }
   },
   "panels": {
@@ -2211,7 +2865,8 @@
           "many": "{count} ostrzeżeń",
           "other": "{count} ostrzeżeń"
         }
-      }
+      },
+      "rotary": "Słowo osi obrotowej"
     },
     "commands": {
       "goTo": "Linia",
@@ -2552,6 +3207,16 @@
     "unassigned": {
       "label": "Nieprzypisane kształty",
       "short": "Nieprzypisane kształty"
+    },
+    "vcarve": {
+      "label": "V-carving",
+      "short": "V-carving",
+      "generate": "Generuj ścieżki V-carvingu"
+    },
+    "rotary": {
+      "label": "Obróbka obrotowa / 4. oś",
+      "short": "Obrotowa",
+      "generate": "Generuj ścieżki obrotowe"
     }
   },
   "artifacts": {
@@ -2587,6 +3252,22 @@
           "subtitle": "Wczytaj pliki produkcyjne PCB",
           "dropIntro": "Albo upuść pliki do poszczególnych operacji:",
           "hint": "Uwaga: pliki lub cały folder możesz też przeciągnąć na obszar roboczy albo użyć przycisków + w lewym panelu. Typ operacji zostanie rozpoznany."
+        },
+        "welcome": {
+          "tagline": "CAM do płytek PCB, frezowanych na CNC lub wykonywanych laserem.",
+          "sibling": "W pakiecie EasyCAM5000 jest też <link/>, do ogólnego frezowania CNC.",
+          "pipelines": {
+            "cnc": {
+              "title": "Frezowanie CNC",
+              "text": "Izolacja ścieżek, czyszczenie miedzi, wiercenie i wycinanie.",
+              "action": "Zacznij z CNC"
+            },
+            "laser": {
+              "title": "Obróbka laserem",
+              "text": "Pliki wektorowe lub rastrowe do usuwania miedzi, szablonów i wycinania.",
+              "action": "Zacznij z laserem"
+            }
+          }
         }
       }
     },
@@ -2627,6 +3308,17 @@
         "stock": {
           "fit": "Dopasuj do programu",
           "fitTip": "Dopasuj materiał do cięć i najszerszego narzędzia."
+        }
+      },
+      "params": {
+        "rotaryRoute": {
+          "help": "Jak ten program steruje 4. osią: słowem A lub B w stopniach albo w milimetrach łuku, albo przez Y z długością łuku, dla osi obrotowej podłączonej do sterownika Y. Opcja „Rysowane po rozwinięciu” pokazuje ruchy na płasko, tak jak w pliku."
+        },
+        "rotaryAxis": {
+          "help": "Wokół której osi maszyny obraca się część: X dla słowa A, Y dla słowa B."
+        },
+        "rotaryBlankDiameter": {
+          "help": "Zewnętrzna średnica półfabrykatu wokół osi obrotowej. Zostaw puste, aby dopasować ją do najszerszego cięcia w programie."
         }
       }
     },
@@ -2725,7 +3417,17 @@
     "upsampling": "Zagęszczanie",
     "emitRoughing": "Zapis obróbki zgrubnej",
     "emitFinishing": "Zapis wykończenia",
-    "emitSpiral": "Zapis spirali"
+    "emitSpiral": "Zapis spirali",
+    "vcarveShapes": {
+      "one": "V-carving: kształt {done}/{count}",
+      "few": "V-carving: kształt {done}/{count}",
+      "many": "V-carving: kształt {done}/{count}",
+      "other": "V-carving: kształt {done}/{count}"
+    },
+    "vcarveFloors": "Przygotowanie den {done}/{total}",
+    "vcarveContours": "V-carving: kontury",
+    "vcarveMedial": "V-carving: oś środkowa",
+    "vcarveChains": "V-carving: zapis ścieżek"
   },
   "stages": {
     "output": {
@@ -2943,7 +3645,14 @@
       "vbitAngle": "geometry.angle musi być mniejszy niż 180",
       "missingCutting": "brak sekcji cutting",
       "toolNumber": "toolNumber musi być dodatnią liczbą całkowitą",
-      "toolNumberTaken": "toolNumber {number} jest już używany przez '{id}'"
+      "toolNumberTaken": "toolNumber {number} jest już używany przez '{id}'",
+      "name": "pole name, jeśli jest podane, musi być niepustym tekstem",
+      "halfAngle": "geometry.halfAngle musi być mniejsze niż 90",
+      "tipWider": "geometry.tipDiameter jest większe niż geometry.diameter",
+      "effectiveWider": "geometry.effectiveDiameter jest większe niż geometry.diameter",
+      "holderPair": "geometry.holderDiameter i geometry.holderStickout muszą być podane razem",
+      "holderNeeds": "Oprawka wymaga geometry.shankDiameter i geometry.cuttingLength",
+      "operations": "pole operations musi być listą"
     }
   },
   "customFiles": {
@@ -2962,8 +3671,13 @@
       "importFailed": "Nie udało się sprawdzić własnych plików: {error}",
       "where": {
         "setup": "Na liście Ustawienia maszyny > Postprocesor.",
-        "toolLibrary": "Używana teraz zamiast wbudowanych narzędzi."
-      }
+        "toolLibrary": "Używana teraz zamiast wbudowanych narzędzi.",
+        "theme": "Używany teraz i widoczny na liście motywów na ekranie powitalnym. Zostaje, dopóki jest wybrany: po wybraniu innego motywu zostanie usunięty przy następnym wczytaniu strony.",
+        "language": "Używany teraz i widoczny na liście języków na ekranie powitalnym. Zostaje, dopóki jest wybrany: po wybraniu innego języka zostanie usunięty przy następnym wczytaniu strony.",
+        "laserProfile": "Na liście w Ustawienia maszyny > Program lasera."
+      },
+      "itemReplacing": "{kind} {name} (zastępuje {previous})",
+      "itemReplaced": "{kind} {name} (zaktualizowano)"
     },
     "remove": {
       "tip": "{device}: kliknij, aby usunąć ten własny plik",
@@ -2971,6 +3685,136 @@
       "message": "Przestać używać {file}? Zniknie z tej przeglądarki, a zastąpi go wersja wbudowana. Plik na dysku pozostanie bez zmian.",
       "done": "Usunięto {file}, używana jest wersja wbudowana.",
       "failed": "Nie udało się usunąć {file}: {error}"
+    },
+    "types": {
+      "string": "tekstem",
+      "number": "liczbą",
+      "integer": "liczbą całkowitą",
+      "boolean": "wartością true lub false",
+      "object": "obiektem",
+      "array": "listą",
+      "null": "wartością null"
+    },
+    "restore": {
+      "noRules": "Nie wczytano zapisanych własnych plików, bo brakuje reguł plików.",
+      "superseded": "Usunięto zapisany w tej przeglądarce plik ({kind} {id}), bo tego id używa teraz plik wbudowany.",
+      "refused": {
+        "one": "Usunięto zapisany w tej przeglądarce plik ({kind} {id}): {reason}",
+        "few": "Usunięto zapisany w tej przeglądarce plik ({kind} {id}): {reason} ({count} problemy)",
+        "many": "Usunięto zapisany w tej przeglądarce plik ({kind} {id}): {reason} ({count} problemów)",
+        "other": "Usunięto zapisany w tej przeglądarce plik ({kind} {id}): {reason} ({count} problemów)"
+      },
+      "failed": "Nie wczytano zapisanego w tej przeglądarce pliku ({kind} {id}), ale zostaje on do następnego uruchomienia: {reason}",
+      "fallback": "{kind} {id}: niedostępne. W tej sesji używane jest {fallback}."
+    },
+    "problems": {
+      "tooLarge": "Plik ma {size} KiB, a własne pliki mogą mieć najwyżej {max} KiB.",
+      "json": "To nie jest prawidłowy plik JSON: {error}",
+      "kindMissing": "Plik nie podaje, co zawiera: brakuje meta.kind (oczekiwano jednego z: {kinds}).",
+      "kind": "meta.kind „{kind}” nie jest rodzajem pliku, który ta aplikacja czyta (oczekiwano jednego z: {kinds}).",
+      "logic": "{path} („{value}”) nie jest logiką postprocesora dostępną w tej aplikacji ({expected}).",
+      "builtIn": "{kind} „{id}” jest już wbudowane w aplikację. Nadaj własnemu plikowi inne id.",
+      "labelTaken": "{path}: „{label}” to już nazwa ustawień {id}. Nadaj tym własną nazwę.",
+      "registerFailed": "Nie udało się użyć pliku: {error}",
+      "checkFailed": "Nie udało się sprawdzić pliku: {error}",
+      "noTools": "Żadne narzędzie z biblioteki nie przeszło kontroli.",
+      "notInApp": "{kind}: takie pliki nie są używane w tej aplikacji.",
+      "tools": "To nie jest biblioteka narzędzi, którą ta aplikacja czyta: {reason}",
+      "const": "{path} musi mieć wartość {expected}.",
+      "enum": "{path} musi być jednym z: {expected}.",
+      "type": "{path} musi być {expected}.",
+      "minLength": "{path}: za krótkie, minimalna liczba znaków to {limit}.",
+      "maxLength": "{path}: za długie, maksymalna liczba znaków to {limit}.",
+      "pattern": {
+        "default": "{path} („{value}”) nie ma oczekiwanej postaci.",
+        "id": "{path} („{value}”) musi mieć od 2 do 32 małych liter, cyfr lub myślników i zaczynać się od litery.",
+        "hex": "{path} („{value}”) musi być 6-cyfrowym kolorem hex, np. #1a2b3c.",
+        "gcode": "{path} może zawierać tylko drukowalne znaki ASCII i podziały wierszy.",
+        "fileExtension": "{path} („{value}”) musi być kropką i najwyżej 5 literami lub cyframi, np. .nc.",
+        "mWord": "{path} („{value}”) musi być słowem M, np. M3."
+      },
+      "placeholder": "{path} używa {name}, czego nic tu nie wypełnia (można użyć: {expected}).",
+      "minimum": "{path} musi wynosić co najmniej {limit}.",
+      "maximum": "{path} może wynosić najwyżej {limit}.",
+      "exclusiveMinimum": "{path} musi być większe niż {limit}.",
+      "minItems": "{path}: minimalna liczba pozycji to {limit}.",
+      "maxItems": "{path}: maksymalna liczba pozycji to {limit}.",
+      "uniqueItems": "{path} zawiera tę samą pozycję dwa razy.",
+      "minProperties": "{path}: minimalna liczba pozycji to {limit}.",
+      "required": "Brakuje {path}.",
+      "unknown": "{path} nie jest kluczem tego rodzaju pliku.",
+      "unused": "{path}: ten postprocesor nie używa tego ustawienia, więc nie może go ustawić ani zablokować.",
+      "byName": {
+        "unknown": "{path} nie jest jednym z parametrów: {expected}.",
+        "duplicate": "{path} deklaruje {name} po raz drugi."
+      },
+      "format": {
+        "color": "{path} („{value}”) nie jest kolorem CSS.",
+        "cssValue": "{path} nie może niczego wczytywać: bez url(), image-set(), image(), element(), @import i expression().",
+        "declaredProperty": "{path}: css/base.css nie deklaruje zmiennej „{value}”.",
+        "locale": "{path} („{value}”) nie jest znacznikiem języka. Użyj np. pt-BR albo de-x-test.",
+        "localeForm": "{path} („{value}”) musi być zapisane jako {canonical}.",
+        "shippedLocale": "{path}: pakiet „{value}” jest już w aplikacji. Aby wypróbować zmiany, użyj prywatnego znacznika, np. {value}-x-test.",
+        "listedLocale": "{path}: „{value}” nie jest pakietem językowym z aplikacji."
+      },
+      "reference": {
+        "unavailable": "Nie udało się wczytać wbudowanego motywu do porównania: {error}",
+        "missing": {
+          "one": "{path}: brakuje {count} koloru z wbudowanych motywów: {keys}",
+          "few": "{path}: brakuje {count} kolorów z wbudowanych motywów: {keys}",
+          "many": "{path}: brakuje {count} kolorów z wbudowanych motywów: {keys}",
+          "other": "{path}: brakuje {count} kolorów z wbudowanych motywów: {keys}"
+        },
+        "extra": {
+          "one": "{path} deklaruje {count} kolor, którego nie ma we wbudowanych motywach: {keys}",
+          "few": "{path} deklaruje {count} kolory, których nie ma we wbudowanych motywach: {keys}",
+          "many": "{path} deklaruje {count} kolorów, których nie ma we wbudowanych motywach: {keys}",
+          "other": "{path} deklaruje {count} kolorów, których nie ma we wbudowanych motywach: {keys}"
+        },
+        "hex": "{path} („{value}”) musi być 6-cyfrowym kolorem hex, jak we wbudowanych motywach.",
+        "colorFunction": "{path} („{value}”) musi być kolorem rgb() lub hsl(), jak we wbudowanych motywach."
+      },
+      "language": {
+        "plural": "{path} musi być tekstem albo formami liczby mnogiej (zero, one, two, few, many, other), w tym other.",
+        "notText": "{path} musi być tekstem.",
+        "pluralNoCount": "{path} nie może mieć form liczby mnogiej, bo tekst angielski nie dostaje liczby.",
+        "tokens": "{path} musi zachować angielskie znaczniki {expected} i nie dodawać innych.",
+        "slots": "{path} musi zachować angielskie tagi {expected}.",
+        "empty": "{path} jest puste: pomiń ten klucz, a pokaże się tekst angielski."
+      }
+    },
+    "notes": {
+      "toolLeftOut": "Pominięto narzędzie {id}: {reason}",
+      "notStored": "Przeglądarka nie zapisała pliku ({error}), więc działa on tylko do zamknięcia strony.",
+      "missingKeys": {
+        "one": "Brakuje {count} klucza z en.json, który pokaże się po angielsku: {keys}",
+        "few": "Brakuje {count} kluczy z en.json, które pokażą się po angielsku: {keys}",
+        "many": "Brakuje {count} kluczy z en.json, które pokażą się po angielsku: {keys}",
+        "other": "Brakuje {count} kluczy z en.json, które pokażą się po angielsku: {keys}"
+      },
+      "extraKeys": {
+        "one": "{count} klucza nie ma w en.json i jest pomijany: {keys}",
+        "few": "{count} kluczy nie ma w en.json i są pomijane: {keys}",
+        "many": "{count} kluczy nie ma w en.json i są pomijane: {keys}",
+        "other": "{count} kluczy nie ma w en.json i są pomijane: {keys}"
+      },
+      "pluralForms": {
+        "one": "W {count} tekście z liczbą mnogą brakuje form tego języka ({forms}), więc używana jest forma other: {keys}",
+        "few": "W {count} tekstach z liczbą mnogą brakuje form tego języka ({forms}), więc używana jest forma other: {keys}",
+        "many": "W {count} tekstach z liczbą mnogą brakuje form tego języka ({forms}), więc używana jest forma other: {keys}",
+        "other": "W {count} tekstach z liczbą mnogą brakuje form tego języka ({forms}), więc używana jest forma other: {keys}"
+      }
+    },
+    "rules": {
+      "toolChangeSwap": "{path}: supportsToolChange wymaga useM6 lub pauseAfterToolChange, inaczej wymiana narzędzia nie zapisze niczego.",
+      "useM6NeedsToolChange": "{path}: useM6 działa tylko z supportsToolChange. Jeśli M6 ma być tylko przy pierwszym narzędziu, użyj initialToolUsesM6.",
+      "pauseNeedsToolChange": "{path}: pauseAfterToolChange działa tylko z supportsToolChange.",
+      "lengthCompNeedsSwap": "{path}: tryby długości narzędzia inne niż none wymagają supportsToolChange i useM6. Pierwsze narzędzie dostaje G43 przy wymianie M6, a probe korzysta z makra M6 sterownika.",
+      "rotaryWords": "{path}: drogi a-word i a-linear wymagają co najmniej jednej pozycji w rotary.axisWords.",
+      "rotaryRouteDefault": "{path}: ustawienia z drogami osi obrotowej wymagają defaults.rotaryRoute, które jest jedną z nich.",
+      "lineNumberRange": "{path}: defaults.lineNumberStep musi być mniejsze niż flags.lineNumberMax.",
+      "lumpingNeedsPalette": "{path}: paletteLumping wymaga palety.",
+      "defaultInOptions": "{path}: default musi być jedną z opcji."
     }
   },
   "devices": {
@@ -2978,6 +3822,28 @@
       "library": "{kind}: wbudowana",
       "customLibrary": "{kind}: z pliku {file}",
       "customDevice": "{kind}: {name}, z pliku {file}"
+    },
+    "maturity": {
+      "less-experimental": {
+        "label": "{name} (mniej eksperymentalny)",
+        "note": "Przetestowany, ale jeszcze bez pełnej pewności. Sprawdź wynik przed pierwszym uruchomieniem."
+      },
+      "experimental": {
+        "label": "{name} (eksperymentalny)",
+        "note": "Częściowo przetestowany na kilku maszynach, z dobrymi opiniami. Sprawdź wynik dwa razy, zanim go uruchomisz."
+      },
+      "very-experimental": {
+        "label": "{name} (bardzo eksperymentalny)",
+        "note": "Ledwo przetestowany, na niewielu maszynach. Spodziewaj się problemów i sprawdź wynik przed uruchomieniem."
+      },
+      "radioactive": {
+        "label": "{name} (radioaktywny)",
+        "note": "Prawie lub wcale nietestowany. Najpierw uruchom program na sucho i zachowaj szczególną ostrożność."
+      },
+      "custom": {
+        "label": "{name} (własny)",
+        "note": "Wczytany z własnego pliku. Sprawdź jego wynik przed pierwszym uruchomieniem."
+      }
     }
   },
   "examples": {
@@ -2986,7 +3852,9 @@
     "line": "Test linii",
     "calibration": "Kwadrat 100 mm (kroki/mm)",
     "mesa": "Składany stolik kawowy",
-    "relief-tile": "Płaski relief: półwysep Setúbal"
+    "relief-tile": "Płaski relief: półwysep Setúbal",
+    "vcarve-sign": "V-carving: serce z liści",
+    "rotary-pawn": "Relief obrotowy: wiking, autor Printical (mod.)"
   },
   "simulation": {
     "title": "Symulacja obróbki",
