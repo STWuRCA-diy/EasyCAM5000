@@ -5,48 +5,54 @@
 >
 > The changes were tested in a browser only, **not on a machine**. Check every G-code file before you run it.
 
-## What is different in this version
+## Hi everyone! :)
+
+I design my own guitar pedal boards and make them from scratch, and I built myself a CNC machine for milling them (the board you see here is for a wah). EasyCAM5000 by Ricardo Marques is free, runs in the browser and looks really friendly, so I went with it. There were just a few things I wanted to change.. and this is what came out of it.
 
 <img src="./images/fork/demo.gif" width="830" alt="Loading a board folder, reordering operations and simulating the board">
 
-### Drop a board folder, get all operations ready
+## What is different in this version
 
-The files are matched by name and role to your saved set of operations. Isolation, drilling and cutout are generated in one go.
+### Drop in a board folder and everything is ready
+
+The program matches the files by name and role to the operations you saved before, then generates isolation, drilling and cutout in one go. No more setting up the same thing for every board ;)
 
 <img src="./images/fork/saved-layout.png" width="830" alt="A board loaded from a folder, with isolation, drilling and cutout operations generated">
 
-### Drag tiles to change the machining order
+### Drag things around to change the milling order
 
-Each file is a tile with its tool and its place in the order. Drag it inside its group, or use Alt+Up and Alt+Down. Export and simulation follow the order.
+Each file is a tile with its tool and its place in the order. Just drag it inside its group (Alt+Up and Alt+Down work too). Export and simulation follow the order.
 
 <img src="./images/fork/reorder-tiles.png" width="300" alt="An isolation operation being dragged above another one">
 
-### Simulate the whole board without exporting
+### One button to simulate the whole board
 
-The original already has the EasyView5000 simulator. This version adds a Simulate button that plays all operations, or one file, in it without leaving the workspace. Click a side of the cube to look straight at it, and hide the tool to see only the material.
+The EasyView5000 simulator was already in the original, I just added a Simulate button, so you can play all operations (or one file) without exporting anything first. Click a side of the cube to look straight at it, and hide the tool if it gets in the way.
 
 <img src="./images/fork/simulation.png" width="830" alt="The finished board in the simulation">
 
-Through holes are open from below, so you can see whether the drill really went through:
+You can also flip the board over and check if the holes really go all the way through:
 
 <img src="./images/fork/simulation-bottom.png" width="560" alt="The board seen from below, with open drill holes">
 
-### Also changed
+### And a few smaller things
 
-- **Isolation fixes:** rounded ends on arcs and a 0.02 mm allowance so passes do not cut into copper, plus a check for gaps that are too narrow for the tool.
-- **Drilling goes deeper by default:** the drill tip cone is added to the depth so holes come out at full diameter underneath. Put a spoilboard under the board, or turn the option off in the drilling settings.
-- **Tools and export:** your own tools, one G-code file per operation in a ZIP, a G-code check before saving, and a PDF tool list.
-- **Polish and English interface:** switch with PL | EN in the top right corner. A first visit follows the browser's language. The documentation pages are in English only.
+- **Isolation:** passes have rounded ends on arcs and a 0.02 mm allowance, so they don't eat into the copper. The program also checks for gaps that are too narrow for your tool.
+- **Drilling goes deeper by default:** the length of the drill tip is added to the depth, so the holes come out at full diameter underneath. Put some scrap under the board, your table will thank you ;) You can also turn it off in the drilling settings.
+- **Tools and export:** your own tool list, one G-code file per operation in a ZIP, a G-code check before saving, and a PDF tool list.
+- **Polish and English interface:** switch with PL | EN in the top right corner. On the first visit it follows your browser's language. The documentation pages are in English only.
 - **Different defaults:** it starts in CNC mode, with the origin at the top right.
 - **macOS desktop wrapper** (Electron) in [`desktop/`](./desktop/README.md).
 
-Every changed line: [comparison with the original](https://github.com/RicardoJCMarques/EasyCAM5000/compare/main...STWuRCA-diy:EasyCAM5000:main).
+If you want to see every changed line, here is the [comparison with the original](https://github.com/RicardoJCMarques/EasyCAM5000/compare/main...STWuRCA-diy:EasyCAM5000:main).
 
 ## Why I made this
 
-I would like to be able to program, but it is not my strong side and I do not want to go deep into it. I am glad that tools like Claude exist: in my hobby I can be a bit like Rick Rubin, who is known for his taste and not for playing instruments. I know what I want the tool to do, and Claude writes the code. That is how I made a tool for myself, and I want to share it with others.
+I'd love to be able to program, but it's not my strong side and I don't really want to get into it (I know, I know ;D). So I did it like Rick Rubin, who is known for his taste and not for playing instruments: I said what I wanted and how it should work, and Claude (yes, AI) wrote the code. I'm really glad that's possible now, because I could make a tool for myself and share it with you.
 
-Ricardo Marques did an incredibly good job with the original program. Without it, this version would not exist.
+And Ricardo did a really amazing job with the original! Without it, this version wouldn't exist.
+
+Constructive criticism is very welcome :)
 
 ## Running this version
 
