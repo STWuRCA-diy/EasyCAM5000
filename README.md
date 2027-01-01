@@ -36,7 +36,8 @@ Through holes are open from below, so you can see whether the drill really went 
 - **Isolation fixes:** rounded ends on arcs and a 0.02 mm allowance so passes do not cut into copper, plus a check for gaps that are too narrow for the tool.
 - **Drilling goes deeper by default:** the drill tip cone is added to the depth so holes come out at full diameter underneath. Put a spoilboard under the board, or turn the option off in the drilling settings.
 - **Tools and export:** your own tools, one G-code file per operation in a ZIP, a G-code check before saving, and a PDF tool list.
-- **Polish interface:** it starts in Polish, CNC mode, with the origin at the top right.
+- **Polish and English interface:** switch with PL | EN in the top right corner. A first visit follows the browser's language. The documentation pages are in English only.
+- **Different defaults:** it starts in CNC mode, with the origin at the top right.
 - **macOS desktop wrapper** (Electron) in [`desktop/`](./desktop/README.md).
 
 Every changed line: [comparison with the original](https://github.com/RicardoJCMarques/EasyCAM5000/compare/main...STWuRCA-diy:EasyCAM5000:main).
