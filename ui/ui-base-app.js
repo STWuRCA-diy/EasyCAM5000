@@ -37,6 +37,7 @@
       );
       this.controls = new UIControls(this);
       UIControls.setupVizPanelButton();
+      UIControls.bindLanguageSwitch(this);
       this.controls.bindDebugToggle();
       this.renderMachineSettings();
       this.initViews();

@@ -422,6 +422,32 @@
     }
 
     /**
+     * The PL | EN buttons in the toolbar. They follow a change made in the
+     * welcome screen's picker too; with another language in use neither is on.
+     * @param {BaseAppUI} ui - reports a failed load
+     */
+    static bindLanguageSwitch(ui) {
+      const buttons = [...document.querySelectorAll('.language-switch [data-locale]')];
+      const sync = () => {
+        for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.locale === i18n.locale));
+      };
+      for (const button of buttons) {
+        button.addEventListener('click', async () => {
+          const { locale } = button.dataset;
+          if (locale === i18n.locale) return;
+          try {
+            await i18n.setLocale(locale);
+          } catch (error) {
+            console.error('[UIControls] Language change failed:', error);
+            ui.setStatus(i18n.t('messages.language.loadFailed', { error }), 'error');
+          }
+        });
+      }
+      window.addEventListener('localechange', sync);
+      sync();
+    }
+
+    /**
      * The language and theme pickers. Choices from custom files come first,
      * each marked Custom, then the shipped ones. A choice that loads a file
      * holds its picker until the file lands; a failure is reported and the

@@ -271,8 +271,10 @@ globalThis.CAMConfig = {
     // Language packs offered to users, as locale -> name in that language,
     // for the picker. Only listed locales are fetched, so each needs a
     // language/<locale>.json. en stays: it is every pack's fallback.
-    // The one a first visit starts in.
-    defaultLanguage: 'pl',
+    // A first visit starts in the browser's language when it is offered here, else in English.
+    // before: what the program spoke until the PL | EN switch, kept for those who used it then.
+    // language/home-page.js applies the same rule to the start page.
+    firstVisitLanguages: { offered: ['pl', 'en'], before: 'pl' },
     languages: {
       pl: 'Polski',
       en: 'English',

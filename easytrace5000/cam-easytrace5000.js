@@ -204,7 +204,7 @@
         });
         this.ui.traceOperationPanel.clearProperties();
         const container = document.getElementById('property-form');
-        if (container) container.innerHTML = `<div class="property-empty">${i18n.html('panels.inspector.empty')}</div>`;
+        if (container) container.innerHTML = `<div class="property-empty" data-i18n="panels.inspector.empty">${i18n.html('panels.inspector.empty')}</div>`;
         const titleEl = document.getElementById('inspector-title');
         if (titleEl) titleEl.textContent = i18n.t('panels.inspector.title');
       }

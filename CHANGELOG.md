@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased] - wersja własna na bazie 1.7.9
 
 ### Added
+- **Wybór języka (PL | EN):** przełącznik na pasku każdej aplikacji i na stronie startowej zmienia język od razu, bez ponownego wczytywania. Program pamięta wybór. Pierwsze uruchomienie jest po polsku albo po angielsku, zależnie od języka przeglądarki. Menu aplikacji na Macu idzie za tym wyborem.
 - **Polski interfejs**, start od razu w trybie CNC, punkt zerowy w prawym górnym rogu.
 - **Zapamiętany układ operacji:** upuszczenie folderu płytki dobiera pliki po nazwie i roli i odtwarza operacje.
 - **Panel Narzędzia:** własne narzędzia trzymane w przeglądarce, auto-przypisanie wierteł do otworów.
@@ -16,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Eksport:** jeden plik na operację w ZIP, kontrola G-code przed zapisem, PDF ze spisem narzędzi.
 
 ### Fixed
+- **Zmiana języka w trakcie pracy:** nazwy pól z ikoną pomocy też się zmieniają, wcześniej zostawały w poprzednim języku.
 - **Otwory na wylot w symulacji:** spód materiału był rysowany jako pełna płyta i zasłaniał otwory. Teraz jest otwarty dokładnie tam, gdzie narzędzie przeszło na wylot.
 - **Kompensacja końcówki** jest znów widoczna przy wierceniu wieloma narzędziami, pod nazwą Wierć głębiej o stożek wiertła, i domyślnie włączona. Frez płaski nie schodzi głębiej.
 - **Izolacja łuków:** okrągłe zakończenia łuków i zapas 0,02 mm, aby przejścia nie wcinały się w miedź.

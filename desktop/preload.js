@@ -8,5 +8,8 @@ contextBridge.exposeInMainWorld('easycamDesktop', {
             ? Array.from(new Uint8Array(arrayBuffer))
             : Array.from(arrayBuffer);
         return ipcRenderer.invoke('easycam:save-to-desktop', { filename, bytes });
+    },
+    setLanguage(locale) {
+        ipcRenderer.send('easycam:set-language', String(locale));
     }
 });

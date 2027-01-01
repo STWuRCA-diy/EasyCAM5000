@@ -28,6 +28,35 @@ const MIME = {
     '.txt': 'text/plain; charset=utf-8',
 };
 
+// Menu bar text. The page reports the language chosen in it (preload.js, setLanguage).
+const MENU_TEXT = {
+    pl: {
+        app: 'Aplikacja',
+        start: 'Start (suite)',
+        viewer: 'EasyView5000 (podgląd G-code)',
+        reload: 'Odśwież',
+        edit: 'Edycja',
+        view: 'Widok',
+        devTools: 'Narzędzia deweloperskie',
+        window: 'Okno',
+        filesMissing: 'Nie znaleziono plików aplikacji w:',
+    },
+    en: {
+        app: 'App',
+        start: 'Start (suite)',
+        viewer: 'EasyView5000 (G-code viewer)',
+        reload: 'Reload',
+        edit: 'Edit',
+        view: 'View',
+        devTools: 'Developer Tools',
+        window: 'Window',
+        filesMissing: 'The application files were not found in:',
+    },
+};
+let menuText = MENU_TEXT.en;
+
+const menuTextFor = (locale) => (String(locale).split('-')[0] === 'pl' ? MENU_TEXT.pl : MENU_TEXT.en);
+
 let mainWindow = null;
 let staticServer = null;
 let serverPort = null;
@@ -127,10 +156,10 @@ function buildMenu() {
             ],
         },
         {
-            label: 'Aplikacja',
+            label: menuText.app,
             submenu: [
                 {
-                    label: 'Start (suite)',
+                    label: menuText.start,
                     accelerator: 'CmdOrCtrl+1',
                     click: () => navigate('/index.html'),
                 },
@@ -145,20 +174,20 @@ function buildMenu() {
                     click: () => navigate('/easyshape5000/'),
                 },
                 {
-                    label: 'EasyView5000 (podgląd G-code)',
+                    label: menuText.viewer,
                     accelerator: 'CmdOrCtrl+4',
                     click: () => navigate('/easyview5000/'),
                 },
                 { type: 'separator' },
                 {
-                    label: 'Odśwież',
+                    label: menuText.reload,
                     accelerator: 'CmdOrCtrl+R',
                     click: () => mainWindow && mainWindow.reload(),
                 },
             ],
         },
         {
-            label: 'Edycja',
+            label: menuText.edit,
             submenu: [
                 { role: 'undo' },
                 { role: 'redo' },
@@ -170,7 +199,7 @@ function buildMenu() {
             ],
         },
         {
-            label: 'Widok',
+            label: menuText.view,
             submenu: [
                 { role: 'togglefullscreen' },
                 { type: 'separator' },
@@ -179,14 +208,14 @@ function buildMenu() {
                 { role: 'zoomOut' },
                 { type: 'separator' },
                 {
-                    label: 'Narzędzia deweloperskie',
+                    label: menuText.devTools,
                     accelerator: 'Alt+CmdOrCtrl+I',
                     click: () => mainWindow && mainWindow.webContents.toggleDevTools(),
                 },
             ],
         },
         {
-            label: 'Okno',
+            label: menuText.window,
             submenu: [{ role: 'minimize' }, { role: 'zoom' }, { type: 'separator' }, { role: 'front' }],
         },
     ];
@@ -198,7 +227,7 @@ async function createWindow() {
     if (!fs.existsSync(path.join(root, 'easytrace5000', 'index.html'))) {
         dialog.showErrorBox(
             'EasyCAM5000',
-            `Nie znaleziono plików aplikacji w:\n${root}`
+            `${menuText.filesMissing}\n${root}`
         );
         app.quit();
         return;
@@ -268,6 +297,15 @@ app.whenReady().then(async () => {
         return { path: dest };
     });
 
+    ipcMain.on('easycam:set-language', (_event, locale) => {
+        const text = menuTextFor(locale);
+        if (text === menuText) return;
+        menuText = text;
+        buildMenu();
+    });
+
+    // Until the page has loaded and says otherwise
+    menuText = menuTextFor(app.getPreferredSystemLanguages()[0] ?? app.getLocale());
     buildMenu();
     try {
         await createWindow();

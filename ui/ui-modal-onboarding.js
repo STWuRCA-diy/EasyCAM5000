@@ -20,6 +20,8 @@
     constructor(host, modal, name) {
       super(host, modal, name);
       this.pipeline = 'cnc';
+      // The language picker sits in this modal: its own labels follow it
+      window.addEventListener('localechange', () => this.renderDevices());
       for (const card of modal.querySelectorAll('.pipeline-card[data-pipeline]')) {
         // The controller does the app's side of the choice and returns the
         // modal to go on to, or null to land straight in the workspace.

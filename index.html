@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <!--!
@@ -152,24 +152,28 @@
   </script>
 </head>
 <body>
-  <a href="#doc-content" class="skip-link">Przejdź do treści</a>
+  <a href="#doc-content" class="skip-link">Skip to Main Content</a>
   <header class="doc-header">
     <div class="doc-brand"><a href="/" aria-label="EasyCAM5000 Homepage">EasyCAM5000</a></div>
-    <button class="doc-menu-toggle" aria-label="Pokaż/ukryj menu" aria-expanded="false">
+    <button class="doc-menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
       <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
       <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
     </button>
     <nav class="doc-nav" aria-label="Main Navigation">
       <a href="easytrace5000/" draggable="false">EasyTrace5000</a>
-      <a href="easytrace5000/doc/" draggable="false" aria-label="EasyTrace5000 Docs">Dokumentacja</a>
+      <a href="easytrace5000/doc/" draggable="false" aria-label="EasyTrace5000 Docs">Docs</a>
       <span class="separator" aria-hidden="true"></span>
       <a href="easyshape5000/" draggable="false">EasyShape5000</a>
-      <a href="easyshape5000/doc/" draggable="false" aria-label="EasyShape5000 Docs">Dokumentacja</a>
+      <a href="easyshape5000/doc/" draggable="false" aria-label="EasyShape5000 Docs">Docs</a>
       <span class="separator" aria-hidden="true"></span>
       <a href="easyview5000/" draggable="false">EasyView5000</a>
       <span class="separator" aria-hidden="true"></span>
       <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub Repository (opens in a new tab)">GitHub</a>
-      <button id="theme-toggle" class="btn btn--icon" title="Przełącz motyw" aria-label="Przełącz motyw">
+      <div class="language-switch" role="group" aria-label="Language">
+        <button type="button" class="btn" data-locale="pl" lang="pl" title="Polski" aria-label="Polski" aria-pressed="false">PL</button>
+        <button type="button" class="btn" data-locale="en" lang="en" title="English" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <button id="theme-toggle" class="btn btn--icon" title="Toggle Theme" aria-label="Toggle Theme">
         <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
       </button>
     </nav>
@@ -178,12 +182,12 @@
   <div class="doc-wrapper">
     <main id="doc-content" class="doc-main doc-main--wide">
       <section class="hero">
-        <h1>EasyCAM5000 - narzędzia CAM w przeglądarce</h1>
-        <p class="tagline">Darmowe, otwarte oprogramowanie produkcyjne: od frezowania PCB po obróbkę z czwartą osią. Bez kont i bez chmury.</p>
+        <h1>EasyCAM5000 - Browser-Based CAM Tools for Makers</h1>
+        <p class="tagline">Free, open-source manufacturing software that runs entirely in your browser. From PCB isolation routing to 4th-axis woodworking. Zero installations, definitely no accounts or cloud.</p>
       </section>
       <section id="suite-tools">
         <div class="pipeline-grid" style="margin-top: -2rem; margin-bottom: var(--spacing-xl);">
-          <a href="easytrace5000/" class="pipeline-card pipeline-card--stable" draggable="false" aria-label="Otwórz EasyTrace5000">
+          <a href="easytrace5000/" class="pipeline-card pipeline-card--stable" draggable="false" aria-label="Launch EasyTrace5000 Workspace">
             <h2>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
@@ -194,10 +198,10 @@
               EasyTrace5000
               <span class="doc-badge doc-badge--stable">Live</span>
             </h2>
-            <p>CAM dla PCB. Zamienia pliki Gerber, Excellon i SVG na G-code dla frezarki CNC.</p>
-            <span class="btn btn--primary btn--block" aria-hidden="true">Otwórz EasyTrace5000</span>
+            <p>A PCB CAM tool. Converts Gerber, Excellon and SVG into CNC G-code, or into laser-ready SVG/PNG for copper ablation and paste stencils. Client-side replacement for FlatCAM.</p>
+            <span class="btn btn--primary btn--block" aria-hidden="true">Launch EasyTrace5000 Workspace</span>
           </a>
-          <a href="easyshape5000/" class="pipeline-card pipeline-card--stable" draggable="false" aria-label="Otwórz EasyShape5000">
+          <a href="easyshape5000/" class="pipeline-card pipeline-card--stable" draggable="false" aria-label="Launch EasyShape5000 Workspace">
             <h2>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"></path>
@@ -206,13 +210,13 @@
               EasyShape5000
               <span class="doc-badge doc-badge--stable">Live</span>
             </h2>
-            <p>CAM dla frezarki CNC z plików SVG i STL: profile, kieszenie, wiercenie, grawerowanie, V-carving, relief 3D i czwarta oś.</p>
-            <span class="btn btn--primary btn--block" aria-hidden="true">Otwórz EasyShape5000</span>
+            <p>A CNC router CAM tool for SVG and STL. Profile, pocket, drill and engrave, plus V-carving, 3D relief and 4th-axis rotary with a 3D toolpath view. An Alternative for Easel.</p>
+            <span class="btn btn--primary btn--block" aria-hidden="true">Launch EasyShape5000 Workspace</span>
           </a>
         </div>
 
         <div class="pipeline-grid" style="margin-bottom: 4rem;">
-          <a href="easyview5000/" class="pipeline-card pipeline-card--dev" draggable="false" aria-label="Otwórz EasyView5000">
+          <a href="easyview5000/" class="pipeline-card pipeline-card--dev" draggable="false" aria-label="Launch EasyView5000 Workspace">
             <h2>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
@@ -223,8 +227,8 @@
               EasyView5000
               <span class="doc-badge doc-badge--dev">Beta</span>
             </h2>
-            <p>Podgląd i symulator G-code. Odtwarza program ruch po ruchu w 3D i pokazuje materiał usuwany przez każde narzędzie.</p>
-            <span class="btn btn--primary btn--block" aria-hidden="true">Otwórz EasyView5000</span>
+            <p>A G-code viewer and simulator. Plays a CNC program from any CAM back move by move in 3D, with arcs, canned cycles and rotary moves, and shows the material each tool removes.</p>
+            <span class="btn btn--primary btn--block" aria-hidden="true">Launch EasyView5000 Workspace</span>
           </a>
           <div class="pipeline-card pipeline-card--dev" style="pointer-events: none;">
             <h2>
@@ -234,9 +238,9 @@
                 <rect x="9.5" y="9.5" width="5" height="5" rx="1" ry="1"></rect>
               </svg>
               EasyReverse5000
-              <span class="doc-badge">Wkrótce</span>
+              <span class="doc-badge">Coming Soon</span>
             </h2>
-            <p>Odtwarzanie przybliżonej geometrii z G-code.</p>
+            <p>A reverse-engineering tool to get rough geometry back for G-code.</p>
           </div>
         </div>
       </section>
@@ -273,30 +277,30 @@
         <p><a href="easyview5000/" draggable="false">Open EasyView5000</a></p>
       </section>
       <section id="features">
-        <h2>Co dają obie aplikacje CAM</h2>
+        <h2>What Both CAM Apps Give You</h2>
         <div class="feature-grid">
           <div class="feature-card">
-            <h3>Praca etapami</h3>
+            <h3>A staged workflow</h3>
             <p>Set parameters, generate, look at the result, move on. Each step keeps its own layer you can show, hide and redo on its own - so changing a feed rate never costs you the geometry you already generated.</p>
           </div>
           <div class="feature-card">
-            <h3>Prawdziwe łuki w G-code</h3>
+            <h3>Real arcs in the output</h3>
             <p>Curves are exported as <code>G2</code> and <code>G3</code> arc commands rather than hundreds of tiny line segments. Smaller files, smoother motion, and no stuttering where your machine has to chew through a polygon approximation.</p>
           </div>
           <div class="feature-card">
-            <h3>Wymiana i długość narzędzi</h3>
+            <h3>Tool changes and length offsets</h3>
             <p>Automatic tool changes on posts that support them, with explicit, implicit or probe-based tool length compensation. Drill operations can assign a different bit and tool number to every hole size.</p>
           </div>
           <div class="feature-card">
-            <h3>Ścieżki 3D i czwarta oś</h3>
+            <h3>3D and 4th-axis toolpaths</h3>
             <p>V-carving with true variable depth, relief surfacing from a mesh with the tool's real tip shape accounted for, and rotary machining in continuous or indexed 3+1 - previewed in 3D before you commit.</p>
           </div>
           <div class="feature-card">
-            <h3>Obsługa z klawiatury</h3>
+            <h3>Keyboard operable</h3>
             <p>Full keyboard navigation with focus zones, a navigable tree, focus-trapped dialogs and screen-reader announcements. Accessibility target is WCAG 2.1 Level AA.</p>
           </div>
           <div class="feature-card">
-            <h3>Nic nie opuszcza komputera</h3>
+            <h3>Nothing leaves your machine</h3>
             <p>Every file you open is processed in browser memory. No upload, no cloud processing, no account. Close the tab and nothing is left anywhere.</p>
           </div>
         </div>
@@ -367,18 +371,18 @@
       <section id="support" class="sponsors-section">
         <h2>Support EasyCAM5000</h2>
         <p>Support covers development time, hosting, and the test hardware needed to cover more machines directly instead of relying on user reports.</p>
-        <p><a href="https://ko-fi.com/eltryus" target="_blank" class="btn btn--primary" draggable="false">Wesprzyj na Ko-fi</a></p>
+        <p><a href="https://ko-fi.com/eltryus" target="_blank" class="btn btn--primary" draggable="false">Support on Ko-fi</a></p>
         <div class="sponsor-grid">
           <a href="https://fablabbenfica.pt/fabacademyLisboa/" class="sponsor-slot sponsor-slot--filled" target="_blank" rel="noopener noreferrer" title="Fab Academy @ Fab Lab Benfica" draggable="false" aria-label="Visit Fab Lab Benfica's Fab Academy Page.">
             <img src="images/sponsors/sponsor-FabAcademy@FabLabBenfica.webp" alt="Sponsor - Fab Academy @ Fab Lab Benfica" width="376" height="180" loading="lazy" decoding="async">
           </a>
-          <a href="mailto:sponsor@eltryus.design" class="sponsor-slot sponsor-slot--empty" title="Zostań sponsorem" draggable="false" aria-label="Available Sponsor Slot 2. Contact us about sponsorship.">
+          <a href="mailto:sponsor@eltryus.design" class="sponsor-slot sponsor-slot--empty" title="Become a Sponsor" draggable="false" aria-label="Available Sponsor Slot 2. Contact us about sponsorship.">
             <div class="slot-content" aria-hidden="true">
               <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"></use></svg>
               <span>Your Logo</span>
             </div>
           </a>
-          <a href="mailto:sponsor@eltryus.design" class="sponsor-slot sponsor-slot--empty" title="Zostań sponsorem" draggable="false" aria-label="Available Sponsor Slot 3. Contact us about sponsorship.">
+          <a href="mailto:sponsor@eltryus.design" class="sponsor-slot sponsor-slot--empty" title="Become a Sponsor" draggable="false" aria-label="Available Sponsor Slot 3. Contact us about sponsorship.">
             <div class="slot-content" aria-hidden="true">
               <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"></use></svg>
               <span>Your Logo</span>
@@ -404,6 +408,7 @@
   </div>
 
   <!-- Scripts -->
+  <script defer src="language/home-page.js"></script>
   <script defer src="themes/theme-loader.js"></script>
   <script defer src="images/figures.js"></script>
   <script>

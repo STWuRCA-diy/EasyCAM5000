@@ -104,19 +104,21 @@
       // Right-to-left is out of scope until a pack needs it: dir is
       // stamped, but no stylesheet has direction-aware rules yet.
       document.documentElement.dir = this.packs.get(this.locale).meta.dir;
+      // The desktop app words its menu bar in the same language.
+      ROOT.easycamDesktop?.setLanguage?.(this.locale);
       this.debug(`Locale '${this.locale}', chain ${chain.join(' > ')}`);
     }
 
     /**
      * ?lang= wins and is remembered, then removed from the address bar;
-     * otherwise the saved choice; otherwise English.
+     * otherwise the saved choice; otherwise firstVisitLocale().
      */
     requestedLocale() {
       const url = new URL(location.href);
       const wanted = url.searchParams.get('lang');
       const fromUrl = wanted === null ? null : this.match(wanted);
       if (wanted !== null && !fromUrl) console.warn(`[Lang] '${wanted}' is not in CAMConfig.constants.languages`);
-      if (!fromUrl) return this.match(this.saved()) || this.match(C.defaultLanguage) || BASE_LOCALE;
+      if (!fromUrl) return this.match(this.saved()) || this.firstVisitLocale();
       // The pseudo-locale is a per-visit test mode: never saved, and it
       // stays in the address bar.
       if (fromUrl !== PSEUDO_LOCALE) {
@@ -125,6 +127,24 @@
         history.replaceState(history.state, '', url);
       }
       return fromUrl;
+    }
+
+    /**
+     * No choice yet: the first of the browser's languages that
+     * CAMConfig.constants.firstVisitLanguages offers, else English. Someone who used the program before it asked keeps the language it
+     * had then. The result is saved, so later visits do not count as that.
+     */
+    firstVisitLocale() {
+      const { offered, before } = C.firstVisitLanguages;
+      let locale = null;
+      try {
+        if (Object.keys(localStorage).some(key => /^easy\w+5000-settings$/.test(key))) locale = before;
+      } catch {
+        // Storage blocked: nothing to go by but the browser's languages.
+      }
+      locale ??= (navigator.languages ?? [navigator.language]).map(tag => tag.split('-')[0]).find(tag => offered.includes(tag)) ?? BASE_LOCALE;
+      this.save(locale);
+      return locale;
     }
 
     saved() {
@@ -488,8 +508,12 @@
      */
     applyStaticText(root = document) {
       for (const el of root.querySelectorAll('[data-i18n]')) {
+        // The help icon TooltipManager put in a label is no part of its text
+        const help = el.querySelector(':scope > .tooltip-trigger');
+        help?.remove();
         if (el.firstElementChild) this.fillSlots(el, el.dataset.i18n);
         else el.textContent = this.t(el.dataset.i18n);
+        if (help) el.append(help);
       }
       for (const el of root.querySelectorAll('[data-i18n-attr]')) {
         for (const pair of el.dataset.i18nAttr.split(';')) {
