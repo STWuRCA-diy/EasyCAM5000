@@ -7,13 +7,47 @@
 
 ## What is different in this version
 
-- **Isolation fixes:** rounded ends on arcs and a 0.02 mm allowance so passes do not cut into copper, plus a check for gaps between copper areas that are too narrow for the tool.
-- **Saved operation layout:** drop a board folder and its files are matched by name and role to the saved operations.
-- **Operation tiles:** drag files inside a group to change the machining order. Export and simulation follow it.
-- **Simulation:** a Simulate button plays the whole board, or one file, in EasyView5000 without exporting first. Through holes are visible from below, the orientation cube snaps to its sides, and the tool can be hidden.
+<img src="./images/fork/demo.gif" width="830" alt="Loading a board folder, reordering operations and simulating the board">
+
+### Drop a board folder, get all operations ready
+
+The files are matched by name and role to your saved set of operations. Isolation, drilling and cutout are generated in one go.
+
+<img src="./images/fork/saved-layout.png" width="830" alt="A board loaded from a folder, with isolation, drilling and cutout operations generated">
+
+### Drag tiles to change the machining order
+
+Each file is a tile with its tool and its place in the order. Drag it inside its group, or use Alt+Up and Alt+Down. Export and simulation follow the order.
+
+<img src="./images/fork/reorder-tiles.png" width="300" alt="An isolation operation being dragged above another one">
+
+### Simulate the whole board without exporting
+
+The original already has the EasyView5000 simulator. This version adds a Simulate button that plays all operations, or one file, in it without leaving the workspace. Click a side of the cube to look straight at it, and hide the tool to see only the material.
+
+<img src="./images/fork/simulation.png" width="830" alt="The finished board in the simulation">
+
+Through holes are open from below, so you can see whether the drill really went through:
+
+<img src="./images/fork/simulation-bottom.png" width="560" alt="The board seen from below, with open drill holes">
+
+### Also changed
+
+- **Isolation fixes:** rounded ends on arcs and a 0.02 mm allowance so passes do not cut into copper, plus a check for gaps that are too narrow for the tool.
 - **Drilling goes deeper by default:** the drill tip cone is added to the depth so holes come out at full diameter underneath. Put a spoilboard under the board, or turn the option off in the drilling settings.
-- **Tools panel, ZIP export and PDF tool list:** your own tools, one G-code file per operation, and a G-code check before saving.
-- **Polish interface** and an Electron wrapper for macOS in [`desktop/`](./desktop/README.md). The interface starts in Polish, CNC mode, with the origin at the top right.
+- **Tools and export:** your own tools, one G-code file per operation in a ZIP, a G-code check before saving, and a PDF tool list.
+- **Polish interface:** it starts in Polish, CNC mode, with the origin at the top right.
+- **macOS desktop wrapper** (Electron) in [`desktop/`](./desktop/README.md).
+
+Every changed line: [comparison with the original](https://github.com/RicardoJCMarques/EasyCAM5000/compare/main...STWuRCA-diy:EasyCAM5000:main).
+
+## Why I made this
+
+I would like to be able to program, but it is not my strong side and I do not want to go deep into it. I am glad that tools like Claude exist: in my hobby I can be a bit like Rick Rubin, who is known for his taste and not for playing instruments. I know what I want the tool to do, and Claude writes the code. That is how I made a tool for myself, and I want to share it with others.
+
+Ricardo Marques did an incredibly good job with the original program. Without it, this version would not exist.
+
+## Running this version
 
 The live links below open the original app, not this version. To run this one, use `python3 serve.py` and open `http://127.0.0.1:8000/easytrace5000/`.
 

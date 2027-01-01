@@ -118,6 +118,7 @@ export class ProgramLayer3D {
     this.marker = null;
     this.markerMaterial = null;
     this.markerTool = -1;
+    this.markerShown = false; // a position is shown: stopped, the whole program has no tool
     this.markerHeight = 0;
     this.headClass = null;
     this.raycaster = null;
@@ -198,7 +199,8 @@ export class ProgramLayer3D {
     }
     this.setMarker(position.tool);
     this.marker?.position.set(...position.machine);
-    if (this.marker) this.marker.visible = true;
+    this.markerShown = true;
+    if (this.marker) this.marker.visible = this.core.options.hideTool !== true;
     const count = this.session.program.count;
     this.complete = position.move >= count - 1 && position.f >= 1;
     let head = null;
@@ -281,7 +283,7 @@ export class ProgramLayer3D {
       }
     }
     if (this.headClass && !this.visible[this.headClass.name]) this.head.visible = false;
-    if (this.marker) this.marker.visible = options.hideTool !== true;
+    if (this.marker) this.marker.visible = this.markerShown && options.hideTool !== true;
     this.stock?.setWireframe(options.stockWireframe === true);
   }
 
@@ -636,6 +638,7 @@ export class ProgramLayer3D {
       }
     }
     this.head.visible = false;
+    this.markerShown = false;
     if (this.marker) this.marker.visible = false;
     // A program not played yet shows no stock; once played, the stock stays, as Stop leaves it
     const started = this.session !== null && this.startedFor === this.session.program;
