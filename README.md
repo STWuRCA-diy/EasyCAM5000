@@ -23,17 +23,25 @@ The program matches the files by name and role to the operations you saved befor
 
 Each file is a tile with its tool and its place in the order. Just drag it inside its group (Alt+Up and Alt+Down work too). Export and simulation follow the order.
 
-<img src="./images/fork/reorder-tiles.png" width="300" alt="An isolation operation being dragged above another one">
+<img src="./images/fork/reorder-tiles.png" width="830" alt="An isolation operation being dragged above another one">
 
 ### One button to simulate the whole board
 
 The EasyView5000 simulator was already in the original, I just added a Simulate button, so you can play all operations (or one file) without exporting anything first. Click a side of the cube to look straight at it, and hide the tool if it gets in the way.
 
-<img src="./images/fork/simulation.png" width="830" alt="The finished board in the simulation">
+<img src="./images/fork/simulation.png" width="830" alt="The simulation in the middle of milling, with the tool and the toolpaths">
+
+Here is the finished board, still in the stock, with the outline cut out around it:
+
+<img src="./images/fork/board.png" width="830" alt="The finished board from above, with the cut-out outline around it">
+
+You can also turn the material off and look at the toolpaths alone:
+
+<img src="./images/fork/toolpaths.png" width="830" alt="Only the toolpaths of the whole board, without the material">
 
 You can also flip the board over and check if the holes really go all the way through:
 
-<img src="./images/fork/simulation-bottom.png" width="560" alt="The board seen from below, with open drill holes">
+<img src="./images/fork/simulation-bottom.png" width="830" alt="The board seen from below, with open drill holes">
 
 ### And a few smaller things
 
