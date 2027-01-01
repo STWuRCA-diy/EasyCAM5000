@@ -80,7 +80,7 @@
         this.debug(`Stroke collapsed or invalid: width=${width?.toFixed(4)}`);
         return null;
       }
-      if (primitive.type === 'arc') return GeometryUtils.arcToPolygon(primitive, width);
+      if (primitive.type === 'arc') return GeometryUtils.arcStrokeToPolygons(primitive, width);
       if (primitive.type === 'path' && primitive.contours?.[0]) {
         if (primitive.contours.length > 1) {
           // traceToPolygon is single-contour. A compound path

@@ -561,7 +561,7 @@
           message: skipped.length ? i18n.t('messages.export.nothingExported', { files: skipped }) : i18n.t('messages.export.noFiles')
         };
       }
-      const archiveName = intent.zip && files.length > 1 ? `${plan.baseName}.zip` : null;
+      const archiveName = intent.zip ? `${plan.baseName}.zip` : null;
       await this.deliverFiles(files, archiveName);
       const written = archiveName
         ? i18n.t('messages.export.archive', { name: archiveName, count: files.length })
@@ -654,7 +654,10 @@
     /** The shared events, and the CAM toolbar's 2D/3D switch and exports. */
     bindSharedEvents() {
       super.bindSharedEvents();
-      window.addEventListener('settingschange', () => this.refresh3D());
+      window.addEventListener('settingschange', () => {
+        for (const op of this.core.operations) this.parameterStore.followSettings(op);
+        this.refresh3D();
+      });
       this.core.scene.addTransformListener(() => this.refresh3D());
       const onClick = (id, handler) => document.getElementById(id)?.addEventListener('click', handler);
       onClick('btn-toggle-3d', () => this.toggle3DMode());

@@ -229,3 +229,12 @@
   white-space: nowrap;
   color: var(--color-text-secondary);
 }
+
+/* EMBEDDED - EasyTrace5000's simulation supplies the programs, the theme and the way out */
+[data-embed] :is(#cam-toolbar, #status-right) {
+  display: none;
+}
+
+:root[data-embed] {
+  --header-layout-height: 0px;
+}

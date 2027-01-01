@@ -29,6 +29,9 @@
       this.askedTools = new WeakSet();
       this._stockFrame = 0; // the frame a stock patch waits for
       this._contextSeq = 0; // the latest context edit sent
+      // Opened by EasyTrace5000's simulation (?embed): it hands over the programs
+      this.embedded = new URLSearchParams(window.location.search).has('embed');
+      if (this.embedded) document.documentElement.dataset.embed = '';
     }
 
     /** The open program, as the session holds it; null with none. */
@@ -135,7 +138,7 @@
         this.ui.setStatus(i18n.t('messages.view.view3dFailed', { error }), 'error');
         this.ui.playbackBar.bind(this.session, null);
       }
-      this.modalManager.showStartupModal();
+      if (!this.embedded) this.modalManager.showStartupModal();
       this.whenSettled(() => window.SimulationWorkerClient.warmUp());
     }
 
@@ -179,6 +182,23 @@
         [file],
         async (pasted) => (await this.routeFile(pasted)) ?? 'program',
       );
+    }
+
+    /**
+     * Programs from the page this one is embedded in: the first opens, the rest wait in the list.
+     * @param {Array<{name: string, text: string}>} programs
+     */
+    async openPrograms(programs) {
+      await this.ingestFiles(programs.map(({ name, text }) => new File([text], name, { type: 'text/plain' })), () => 'program');
+      if (!this.program) throw new Error(document.getElementById('status-text').textContent);
+    }
+
+    /** Embedded, the slowest speed that plays the program in about a minute; the saved speed stays. */
+    fitSpeed() {
+      const { speeds } = window.CAMConfig.constants.simulation;
+      const speed = speeds.find(s => this.session.timing.total / s <= 75) ?? speeds[speeds.length - 1];
+      this.ui.playbackBar.setSpeeds(speeds, speed);
+      this.session.setSpeed(speed);
     }
 
     /** A paste outside every field, the listing and its empty state included, opens as a program. */
@@ -269,6 +289,7 @@
       this.ui.playbackBar.reset();
       this.ui.playbackBar.show();
       this.ui.zoomFit();
+      if (this.embedded) this.fitSpeed();
       const moves = { key: 'status.moveCount', values: { count: this.program.count } };
       const message = { key: 'messages.files.programLoaded', values: { file: entry.name, moves } };
       this.ui.reportFileLoaded(entry.name, message, parsed.warnings);

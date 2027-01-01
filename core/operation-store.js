@@ -126,6 +126,22 @@
       return true;
     }
 
+    /**
+     * Puts the operations of one type in the given order. They trade places among themselves, so
+     * the other types keep theirs. List order is cut order.
+     * @param {string} type
+     * @param {string[]} operationIds - every operation of the type, once
+     * @returns {boolean} false, and nothing moved, when the ids are not exactly those
+     */
+    reorderType(type, operationIds) {
+      const slots = [];
+      this.operations.forEach((op, index) => { if (op.type === type) slots.push(index); });
+      const ordered = [...new Set(operationIds)].map(id => this.getOperation(id));
+      if (ordered.length !== slots.length || ordered.some(op => op?.type !== type)) return false;
+      slots.forEach((slot, i) => { this.operations[slot] = ordered[i]; });
+      return true;
+    }
+
     resetOperationState(operationId) {
       const operation = this.getOperation(operationId);
       if (!operation) return false;

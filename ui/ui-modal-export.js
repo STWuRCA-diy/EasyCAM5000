@@ -23,6 +23,9 @@
     toolChanges: 'exporter-tool-changes',
     groupByTool: 'exporter-group-by-tool'
   };
+  // Fixed in this build: every operation is a file of its own, tool changes stay in it, and the
+  // files always leave in one .zip. The options are in the page but hidden.
+  const FIXED = { singleFile: false, splitDrills: false, zip: true, toolChanges: true, groupByTool: false };
   const byId = id => document.getElementById(id);
 
   /**
@@ -37,6 +40,7 @@
       this.settled = null; // the last settleExportIntent answer
       byId('exporter-calculate-btn').addEventListener('click', () => this.calculate());
       byId('exporter-execute-btn').addEventListener('click', () => this.runExport());
+      byId('exporter-pdf-tools-btn')?.addEventListener('click', () => ToolListPdf.openReport(this));
       // A tick is recorded as data-wanted before anything reads it: a gate
       // may untick an option that cannot apply, and refresh gives the
       // choice back once it can.
@@ -232,7 +236,7 @@
         // The user's choice, from the markup default until they make one: not
         // whatever state the browser restored on reload.
         toggle.dataset.wanted ??= String(toggle.defaultChecked);
-        wanted[field] = toggle.dataset.wanted === 'true';
+        wanted[field] = FIXED[field] ?? toggle.dataset.wanted === 'true';
       }
       // The padding fields are EasyTrace's only
       const number = id => {
@@ -253,7 +257,7 @@
      */
     refresh() {
       this.settled = this.settle();
-      const { intent, reasons, plan, tooling, support } = this.settled;
+      const { intent, reasons, plan, support } = this.settled;
       for (const [field, id] of Object.entries(TOGGLES)) {
         const toggle = byId(id);
         toggle.disabled = reasons[field] !== null;
@@ -262,8 +266,8 @@
         const note = toggle.closest('label').querySelector('.option-reason');
         if (note) note.textContent = reasons[field] ? i18n.format(reasons[field]) : '';
       }
-      // A shared T number only matters where a T word picks the cutter.
-      this.renderToolNotice(support.hint, intent.toolChanges ? tooling.shared : []);
+      // Files are cut one at a time, so a number two files share is not a clash.
+      this.renderToolNotice(support.hint, []);
       // Order only matters inside a file that holds several operations.
       byId('exporter-operation-order').classList.toggle(
         'is-orderable',
@@ -293,8 +297,8 @@
       const line = byId('exporter-summary');
       const { files } = plan;
       line.title = files.map(file => file.filename).join('\n');
-      if (files.length < 2) {
-        line.textContent = files[0]?.filename || i18n.t('modals.exporter.summary.none');
+      if (files.length === 0) {
+        line.textContent = i18n.t('modals.exporter.summary.none');
         return;
       }
       const counts = new Map();
@@ -384,8 +388,18 @@
       // otherwise look like a clean export.
       const warnings = byId('exporter-warnings');
       const list = result.warnings || [];
-      warnings.style.display = list.length ? '' : 'none';
+      const check = result.validation;
+      warnings.style.display = list.length || check ? '' : 'none';
+      const verdict = check
+        ? [
+            Object.assign(document.createElement('div'), {
+              className: !check.ok ? 'preview-validation-error' : check.fixCount || check.warningCount ? 'preview-warning' : 'preview-validation-ok',
+              textContent: `${!check.ok ? '✕' : check.fixCount || check.warningCount ? '⚠' : '✓'} ${i18n.format(check.summary)}`
+            })
+          ]
+        : [];
       warnings.replaceChildren(
+        ...verdict,
         ...list.map(w =>
           Object.assign(document.createElement('div'), {
             className: 'preview-warning',
@@ -461,6 +475,14 @@
         select.value = produced[0].key;
         byId('exporter-operation-selector').style.display = produced.length > 1 ? '' : 'none';
         this.showProgram(produced[0].key);
+        const rejected = produced.filter(file => job.results[file.key].validation?.ok === false);
+        if (rejected.length > 0) {
+          select.value = rejected[0].key;
+          this.showProgram(rejected[0].key);
+          ui.setStatus(i18n.t('messages.export.rejected', { files: rejected.map(file => file.filename) }), 'error');
+        } else {
+          ui.setStatus(i18n.t('messages.export.calculated', { count: produced.length }), 'success');
+        }
       } catch (error) {
         console.error('[ExportManager] Calculation failed:', error);
         this.resetPreview();

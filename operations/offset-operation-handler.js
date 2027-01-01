@@ -13,6 +13,7 @@
   'use strict';
 
   const ROOT = globalThis;
+  const D = ROOT.CAMConfig.defaults;
   const PRECISION = ROOT.CAMConfig.constants.precision.coordinate;
   const maxPasses = 500; // Arbitrary - Change if needed
 
@@ -316,6 +317,12 @@
         // on-line: single pass at distance 0
       } else {
         radius = settings.toolDiameter / 2;
+        // Copper is offset a little short of the radius: where the clearance
+        // equals the tool, the two facing offsets would otherwise merge and
+        // the only pass that fits the gap would vanish.
+        if (this.isCopperOperation() && !isInternal) {
+          radius = Math.max(PRECISION, radius - D.geometry.offsetting.isolationOffsetSlack);
+        }
         sign = isInternal ? -1 : 1;
 
         // Resolve step distance
@@ -415,11 +422,22 @@
           passDone++;
         }
         const out = [];
+        // Consecutive draws share an endpoint, so each joint comes with the
+        // same round cap twice. Copies add nothing to the union.
+        const caps = new Set();
+        const isRepeatedCap = r => {
+          const arc = r.contours?.length === 1 && r.contours[0].isFullCircle ? r.contours[0].arcSegments?.[0] : null;
+          if (!arc) return false;
+          const key = `${arc.center.x.toFixed(4)}|${arc.center.y.toFixed(4)}|${arc.radius.toFixed(4)}`;
+          if (caps.has(key)) return true;
+          caps.add(key);
+          return false;
+        };
         for (let gi = 0; gi < results.length; gi++) {
           const srcId = group[gi].properties?.sourceId ?? 0; // carry source-shape identity
           const res = results[gi];
           const push = r => {
-            if (!r) return;
+            if (!r || (this.isCopperOperation() && isRepeatedCap(r))) return;
             (r.properties ||= {}).sourceId = srcId;
             // Stamp every non-arc point so the Z channel carries identity through Clipper.
             if (srcId > 0 && r.contours) {

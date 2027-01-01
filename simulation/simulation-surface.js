@@ -2,7 +2,7 @@
  * @file        simulation/simulation-surface.js
  * @description Stock surface - the page's copy of a carved stock: its heights as patches bring
  *              them, the blocks the mesher draws them in and each block's latest triangles,
- *              and the stock's walls and floor or end caps
+ *              and the stock's walls or end caps
  * @author      Eltryus - Ricardo Marques
  * @copyright   2025-2026 Eltryus - Ricardo Marques
  * @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
@@ -61,7 +61,7 @@
   /**
    * A stock's grid as both sides of a simulation lay it out, from a spec: places measured from
    * `origin` as the program's drawing measures its own, the blocks the mesher works in, and the
-   * edge - a block's walls and floor, a blank's end caps - as positions. Grid vertex (c, r)
+   * edge - a block's walls, a blank's end caps - as positions. Grid vertex (c, r)
    * stands over cell (c, r), the outermost ones on the stock's edge, so the surface fills the
    * stock's extent. A height is a block's top or a blank's radius; a blank's row `rows` is its
    * row 0 again, and its last row of cells closes onto row 0.
@@ -206,6 +206,7 @@
       };
       if (this.block) {
         job.originZ = this.origin[2];
+        job.bottom = this.box.bottom;
         // Heights stay absolute in the job, as the cells hold them, and the mesher tests them
         // against `through` before it moves a vertex into the part frame: a triangle all down at
         // the stock's floor is cut through and goes
@@ -235,16 +236,16 @@
     }
 
     /**
-     * A block's four walls, a strip of quads down from its outer cells each, and its floor. The
-     * index only where the edge is drawn.
+     * A block's four walls, a strip of quads down from its outer cells each. Its floor comes with
+     * the tiles, open where they are cut through. The index only where the edge is drawn.
      */
     blockEdge(indexed) {
       const { cols, rows } = this;
-      // Two vertices per outer cell round the four sides, then the floor's four corners
+      // Two vertices per outer cell round the four sides
       const base = 4 * (cols + rows);
-      const positions = new Float32Array((base + 4) * 3);
+      const positions = new Float32Array(base * 3);
       if (!indexed) return { positions, index: null };
-      const index = new Uint32Array((2 * (cols - 1) + 2 * (rows - 1) + 1) * 6);
+      const index = new Uint32Array((2 * (cols - 1) + 2 * (rows - 1)) * 6);
       let k = 0;
       const quad = (a, b, c, d) => {
         index[k++] = a;
@@ -262,7 +263,6 @@
         }
         side += 2 * length;
       }
-      quad(base, base + 3, base + 2, base + 1);
       return { positions, index };
     }
 
@@ -320,10 +320,6 @@
           put(b.minX, this.rowAt[r], fill);
           put(b.minX, this.rowAt[r], b.bottom);
         }
-        put(b.minX, b.minY, b.bottom);
-        put(b.maxX, b.minY, b.bottom);
-        put(b.maxX, b.maxY, b.bottom);
-        put(b.minX, b.maxY, b.bottom);
       } else {
         for (const end of [0, 1]) {
           const start = end * (rows + 1),

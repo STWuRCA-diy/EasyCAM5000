@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="pl" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <!--!
@@ -211,7 +211,16 @@
           <button class="menu-item" id="toolbar-add-files">
             <svg class="cam-icon" width="16" height="16"><use href="#icon-folder-open"></use></svg> <span data-i18n="app.toolbar.openFiles">Add Files...</span>
           </button>
+          <button class="menu-item" id="toolbar-load-board-folder">
+            <svg class="cam-icon" width="16" height="16"><use href="#icon-folder-open"></use></svg> <span data-i18n="boardLayout.menu.load">Load board folder...</span>
+          </button>
+          <button class="menu-item" id="toolbar-save-board-layout">
+            <svg class="cam-icon" width="16" height="16"><use href="#icon-check"></use></svg> <span data-i18n="boardLayout.menu.save">Remember operation layout</span>
+          </button>
           <div class="menu-divider"></div>
+          <button class="menu-item" id="toolbar-simulate">
+            <svg class="cam-icon" width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3v12l10-6z" fill="currentColor"/></svg> <span data-i18n="simulation.menu">Simulate machining</span>
+          </button>
           <button class="menu-item" id="toolbar-export-manager">
             <svg class="cam-icon" width="16" height="16"><use href="#icon-wrench"></use></svg> <span data-i18n="app.toolbar.exportManager">Manage Toolpaths</span>
           </button>
@@ -256,6 +265,9 @@
       <div class="sidebar-section browser-section">
         <header class="section-header">
           <h2 data-i18n="panels.operations.title">Operations</h2>
+          <button class="btn btn--primary simulate-btn" id="simulate-btn" type="button" title="Play the machining of every operation in the list" data-i18n-attr="title:simulation.buttonTip">
+            <svg class="cam-icon" width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3v12l10-6z" fill="currentColor"/></svg> <span data-i18n="simulation.button">Simulate</span>
+          </button>
         </header>
         <div class="tree-view" id="operations-tree" aria-label="Operations" data-i18n-attr="aria-label:panels.operations.treeAria">
           <div class="operation-category" data-op-type="isolation">
@@ -310,7 +322,7 @@
             <div class="category-files"></div>
           </div>
 
-          <div class="operation-category" data-op-type="stencil">
+          <div class="operation-category hidden" data-op-type="stencil" aria-hidden="true">
             <div class="category-header" title="Click to add Stencil file" aria-label="Click to add Stencil file" data-i18n-attr="title:panels.operations.add.stencil;aria-label:panels.operations.add.stencil">
               <span class="category-icon">
                 <svg class="cam-icon" width="20" height="20"><use href="#icon-op-stencil"></use></svg>
@@ -323,6 +335,63 @@
             <div class="category-files" role="group"></div>
           </div>
         </div>
+          <header class="section-header tools-library-header collapsible-header collapsible" data-target="tools-library-content" data-persist-key="easytrace-tools-library-collapsed">
+            <h2 data-i18n="panels.tools.title">Tools</h2>
+            <span class="tools-library-header-meta">
+              <span class="tools-library-count" id="tools-library-count" aria-live="polite"></span>
+              <span class="collapse-indicator collapsed">▼</span>
+            </span>
+          </header>
+          <div class="section-content collapsible collapsed tools-library-content" id="tools-library-content">
+            <div class="tools-library-add" id="tools-library-add">
+              <div class="property-field">
+                <label for="sidebar-tool-name" data-i18n="panels.tools.name">Name</label>
+                <input type="text" id="sidebar-tool-name" placeholder="V-bit 0.1 30°">
+              </div>
+              <div class="property-field">
+                <label for="sidebar-tool-type" data-i18n="panels.tools.type">Type</label>
+                <select id="sidebar-tool-type">
+                  <option value="flat" data-i18n="tools.types.flat">End mill</option>
+                  <option value="vbit" data-i18n="tools.types.vbit">V-bit</option>
+                  <option value="drill" data-i18n="tools.types.drill">Drill</option>
+                </select>
+              </div>
+              <div class="property-field">
+                <label for="sidebar-tool-diameter" data-i18n="panels.tools.diameter">Diameter / tip ⌀</label>
+                <div class="input-unit">
+                  <input type="number" id="sidebar-tool-diameter" step="0.01" min="0.01">
+                  <span class="unit" aria-hidden="true" data-i18n="units.mm">mm</span>
+                </div>
+              </div>
+              <div class="property-field" id="sidebar-tool-angle-field" hidden>
+                <label for="sidebar-tool-angle" data-i18n="panels.tools.angle">V-bit angle</label>
+                <div class="input-unit">
+                  <input type="number" id="sidebar-tool-angle" step="1" min="1" max="179" value="45">
+                  <span class="unit" aria-hidden="true">°</span>
+                </div>
+              </div>
+              <details class="tools-library-feeds">
+                <summary data-i18n="panels.tools.feeds">Feeds (optional)</summary>
+                <div class="property-field">
+                  <label for="sidebar-tool-feed" data-i18n="params.feedRate.label">Feed</label>
+                  <input type="number" id="sidebar-tool-feed" step="10" min="1">
+                </div>
+                <div class="property-field">
+                  <label for="sidebar-tool-plunge" data-i18n="params.plungeRate.label">Plunge</label>
+                  <input type="number" id="sidebar-tool-plunge" step="10" min="1">
+                </div>
+                <div class="property-field">
+                  <label for="sidebar-tool-spindle" data-i18n="params.spindleSpeed.label">Spindle</label>
+                  <input type="number" id="sidebar-tool-spindle" step="100" min="100">
+                </div>
+              </details>
+              <div class="property-field">
+                <button type="button" class="btn btn--secondary" id="sidebar-tool-add-btn" data-i18n="panels.tools.add">Add tool</button>
+              </div>
+              <p class="tools-library-add-error" id="sidebar-tool-add-error" role="alert" hidden></p>
+            </div>
+            <div class="tools-library-tree" id="tools-library-tree" role="list" aria-label="Tool library" data-i18n-attr="aria-label:panels.tools.listAria"></div>
+          </div>
       </div>
     </aside>
 
@@ -363,7 +432,7 @@
               </div>
             </div>
             <div class="origin-buttons">
-              <button class="btn btn--compact btn--secondary" id="bottom-left-origin-btn" data-i18n="params.bottomLeft.label">Bottom-Left</button>
+              <button class="btn btn--compact btn--secondary" id="top-right-origin-btn" data-i18n="params.topRight.label">Top-Right</button>
               <button class="btn btn--compact btn--secondary" id="center-origin-btn" data-i18n="params.center.label">Center</button>
             </div>
             <div class="origin-buttons">
@@ -568,8 +637,13 @@
   <template id="file-node-template">
     <div class="file-node" data-file-id="">
       <div class="file-node-content">
+        <span class="file-drag-handle" title="Drag to change the machining order (Alt+Up, Alt+Down)" data-i18n-attr="title:panels.operations.reorder.handle"><svg class="cam-icon" width="14" height="14"><use href="#icon-drag-handle"></use></svg></span>
+        <span class="file-order" aria-hidden="true"></span>
         <span class="file-icon"><svg class="cam-icon" width="14" height="14"><use href="#icon-file"></use></svg></span>
-        <span class="file-label"></span>
+        <span class="file-text">
+          <span class="file-label"></span>
+          <span class="file-tool"></span>
+        </span>
         <span class="unsaved-indicator hidden" title="Unsaved changes" data-i18n-attr="title:panels.operations.unsaved">●</span>
         <button class="btn btn--icon btn--compact visibility-btn" aria-label="Toggle Visibility" data-i18n-attr="aria-label:common.toggleVisibility">
           <svg class="cam-icon icon-eye" width="12" height="12"><use href="#icon-eye"></use></svg>
@@ -671,7 +745,7 @@
             </div>
             <span class="pipeline-action" aria-hidden="true" data-i18n="modals.welcome.pipelines.cnc.action">Start with CNC</span>
           </a>
-          <a href="#laser-config" class="pipeline-card pipeline-card--stable" id="pipeline-laser" data-pipeline="laser" draggable="false" aria-labelledby="pipeline-laser-title pipeline-laser-badge" aria-describedby="pipeline-laser-text">
+          <a href="#laser-config" class="pipeline-card pipeline-card--stable hidden" id="pipeline-laser" data-pipeline="laser" draggable="false" aria-labelledby="pipeline-laser-title pipeline-laser-badge" aria-describedby="pipeline-laser-text">
             <div class="pipeline-icon" aria-hidden="true">
               <svg class="cam-icon" width="24" height="24"><use href="#icon-laser"></use></svg>
             </div>
@@ -998,8 +1072,8 @@
               <h4 data-i18n="modals.help.shortcuts.origin">Origin Controls</h4>
               <div class="shortcut-list">
                 <div class="shortcut-item">
-                  <span class="shortcut-keys"><kbd>B</kbd></span>
-                  <span class="shortcut-desc" data-i18n="modals.help.shortcuts.originBottomLeft">Origin to bottom-left</span>
+                  <span class="shortcut-keys"><kbd>T</kbd></span>
+                  <span class="shortcut-desc" data-i18n="modals.help.shortcuts.originTopRight">Origin to top-right</span>
                 </div>
                 <div class="shortcut-item">
                   <span class="shortcut-keys"><kbd>C</kbd></span>
@@ -1129,21 +1203,21 @@
               <input type="text" id="exporter-filename">
               <p class="exporter-summary" id="exporter-summary"></p>
             </div>
-            <div class="property-field field-group export-option" id="exporter-single-file-field">
+            <div class="property-field field-group export-option hidden" id="exporter-single-file-field">
               <label class="checkbox-label">
                 <input type="checkbox" id="exporter-single-file">
                 <span data-i18n="modals.exporter.singleFile.label">Export as single file</span>
                 <small class="option-reason"></small>
               </label>
             </div>
-            <div class="property-field field-group export-option" id="exporter-split-drills-field">
+            <div class="property-field field-group export-option hidden" id="exporter-split-drills-field">
               <label class="checkbox-label">
                 <input type="checkbox" id="exporter-split-drills">
                 <span data-i18n="modals.exporter.splitDrills.label">Split drill files by bit</span>
                 <small class="option-reason"></small>
               </label>
             </div>
-            <div class="property-field field-group export-option" id="exporter-zip-field">
+            <div class="property-field field-group export-option hidden" id="exporter-zip-field">
               <label class="checkbox-label">
                 <input type="checkbox" id="exporter-zip" checked>
                 <span data-i18n="modals.exporter.zip.label">Bundle files into one .zip</span>
@@ -1174,14 +1248,14 @@
                 <span id="tool-library-summary" class="is-hidden" data-i18n="modals.exporter.toolLibrary">Tools from the custom library <strong id="tool-library-summary-label" data-i18n-slot="file">tools.json</strong>.</span>
               </p>
             </div>
-            <div class="property-field field-group export-option">
+            <div class="property-field field-group export-option hidden">
               <label class="checkbox-label">
-                <input type="checkbox" id="exporter-tool-changes">
+                <input type="checkbox" id="exporter-tool-changes" checked>
                 <span data-i18n="modals.exporter.toolChanges.label">Insert tool change commands</span>
                 <small class="option-reason"></small>
               </label>
             </div>
-            <div class="property-field field-group export-option" id="exporter-group-by-tool-field">
+            <div class="property-field field-group export-option hidden" id="exporter-group-by-tool-field">
               <label class="checkbox-label">
                 <input type="checkbox" id="exporter-group-by-tool">
                 <span data-i18n="modals.exporter.groupByTool.label">Group operations by tool</span>
@@ -1254,6 +1328,7 @@
       <div class="modal-footer exporter-footer">
         <button class="btn btn--secondary" id="exporter-cancel-btn" data-modal-close aria-label="Cancel and close modal" data-i18n="common.cancel" data-i18n-attr="aria-label:modals.exporter.cancelAria">Cancel</button>
         <div class="exporter-actions">
+          <button class="btn btn--secondary" id="exporter-pdf-tools-btn" type="button" data-i18n="modals.exporter.toolList">PDF - tool list</button>
           <button class="btn btn--secondary" id="exporter-calculate-btn" aria-label="Generate G-code preview" data-i18n="modals.exporter.calculate.label" data-i18n-attr="aria-label:modals.exporter.calculateAria">Calculate Toolpaths</button>
           <button class="btn btn--primary" id="exporter-execute-btn" aria-label="Export selected files" data-i18n="modals.exporter.export" data-i18n-attr="aria-label:modals.exporter.exportAria">Export Files</button>
         </div>
@@ -1262,6 +1337,21 @@
   </div>
 
   <!-- Drill Tooling Modals -->
+  <div id="simulation-modal" class="modal" role="dialog" aria-labelledby="simulation-title">
+    <div class="modal-content modal--simulation">
+      <div class="modal-header">
+        <h2 id="simulation-title" data-i18n="simulation.title">Machining simulation</h2>
+        <span class="simulation-note" id="simulation-note" hidden></span>
+        <button class="modal-close" type="button" aria-label="Close" data-i18n-attr="aria-label:common.close">
+          <svg class="cam-icon" width="20" height="20"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <div class="simulation-stage">
+        <p class="simulation-message" role="status"></p>
+      </div>
+    </div>
+  </div>
+
   <div id="drill-tooling-modal" class="modal" role="dialog" aria-labelledby="drill-tooling-title">
     <div class="modal-content modal--drill-tooling">
       <div class="modal-header">
@@ -1347,6 +1437,7 @@
 
   <!-- Hidden file inputs -->
   <input type="file" id="file-input-hidden" hidden multiple="multiple">
+  <input type="file" id="folder-input-hidden" hidden webkitdirectory>
 
   <!-- Scripts -->
   <script defer src="../config.js"></script>
@@ -1386,6 +1477,7 @@
   <script defer src="../input/canvas-readout.js"></script>
   <script defer src="../input/keyboard-manager.js"></script>
   <script defer src="../tools/tool-library.js"></script>
+  <script defer src="../tools/user-tools.js"></script>
   <script defer src="../ui/ui-tooltip.js"></script>
   <script defer src="../ui/ui-input-renderer.js"></script>
   <script defer src="../ui/ui-status-manager.js"></script>
@@ -1407,6 +1499,7 @@
   <script defer src="../operations/base-operation-handler.js"></script>
   <script defer src="../operations/offset-operation-handler.js"></script>
   <script defer src="../operations/drill-operation-handler.js"></script>
+  <script defer src="../geometry/isolation-tool-fit.js"></script>
   <script defer src="../operations/trace-isolation-handler.js"></script>
   <script defer src="../operations/trace-clearing-handler.js"></script>
   <script defer src="../operations/trace-cutout-handler.js"></script>
@@ -1417,6 +1510,8 @@
   <script defer src="../export/processors/fanuc-processor.js"></script>
   <script defer src="../export/processors/winpcnc-processor.js"></script>
   <script defer src="../export/gcode-generator.js"></script>
+  <script defer src="../export/gcode-validator.js"></script>
+  <script defer src="../export/tool-list-pdf.js"></script>
   <script defer src="../export/graphics-exporter.js"></script>
   <script defer src="../utils/zip-archive.js"></script>
   <script defer src="../utils/canvas-exporter.js"></script>
@@ -1428,15 +1523,19 @@
   <script defer src="../core/pipeline-context.js"></script>
   <script defer src="../core/operation-ingest.js"></script>
   <script defer src="../core/settings-store.js"></script>
+  <script defer src="../core/settings-migration.js"></script>
   <script defer src="../core/cam-core.js"></script>
   <script defer src="../core/app-controller.js"></script>
   <script defer src="../core/cam-controller.js"></script>
   <script defer src="../themes/theme-loader.js"></script>
   <script defer src="../language/language-pack-rules.js"></script>
   <script defer src="../language/language-manager.js"></script>
+  <script defer src="operation-reorder.js"></script>
   <script defer src="ui-nav-tree-panel.js"></script>
   <script defer src="ui-trace-operation-panel.js"></script>
   <script defer src="ui-core-trace.js"></script>
+  <script defer src="board-layout.js"></script>
+  <script defer src="simulation-view.js"></script>
   <script defer src="cam-easytrace5000.js"></script>
 
   <!-- Initialization -->

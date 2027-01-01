@@ -366,6 +366,28 @@
     },
 
     /**
+     * Stroked arc → overlapping filled polygons: the flat-ended band and a
+     * round cap at each end. A Gerber draw with a circular aperture always
+     * has round ends; the band alone leaves a notch where the arc meets
+     * the next trace, and an isolation pass runs through it.
+     */
+    arcStrokeToPolygons(arc, width, props = arc.properties || {}) {
+      return this.traceToPolygon({
+        points: [{ ...arc.startPoint }, { ...arc.endPoint }],
+        arcSegments: [{
+          startIndex: 0,
+          endIndex: 1,
+          center: arc.center,
+          radius: arc.radius,
+          startAngle: arc.startAngle,
+          endAngle: arc.endAngle,
+          sweepAngle: arc.sweepAngle,
+          clockwise: arc.clockwise
+        }]
+      }, width, props);
+    },
+
+    /**
      * Arc stroke → flat-capped band, CHORD encoded: outer arc (0→1), end
      * side, inner arc back (2→3), start side. With no inner radius the
      * band is a slice to the centre. Clear polarity is wound CW.
@@ -432,7 +454,7 @@
 
       if (isStroke && props.strokeWidth > 0) {
         if (primitive.type === 'arc') {
-          return this.arcToPolygon(primitive, props.strokeWidth);
+          return this.arcStrokeToPolygons(primitive, props.strokeWidth);
         } else if (primitive.type === 'path' && primitive.contours?.[0]) {
           return this.traceToPolygon(primitive.contours[0], props.strokeWidth, props);
         }

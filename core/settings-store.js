@@ -106,6 +106,11 @@
         console.warn('Error loading settings:', error);
         this.userSettings = {};
       }
+      if (ROOT.SettingsMigration) {
+        this.userSettings = ROOT.SettingsMigration.upgrade(
+          this._storage, storageKey, this.userSettings, this.machineSchema(this.appProfile)
+        );
+      }
       this.resolveSettings();
     }
 

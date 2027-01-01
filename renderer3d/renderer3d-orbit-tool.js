@@ -10,6 +10,8 @@
  *               MMB/RMB drag  screen-space pan of the target
  *               Wheel         dolly, distance-proportional
  *               Two pointers  pinch dolly + midpoint pan
+ *               Click on the orientation cube  view from that side; on the
+ *                             side already in view, from the opposite one
  *
  *              Owns the orbit target (Vector3). Renderer3D.fitToContent
  *              talks to it through an OrbitControls-shaped adapter
@@ -64,6 +66,7 @@ export class Orbit3DTool extends Base {
     this._up = new THREE.Vector3();
     this.onPick = options.onPick || null; // ({object, nodeId, layerName, point}) => void
     this.downClient = null;
+    this.cueSide = null; // the orientation cube's side the press began on
     this._raycaster = null;
   }
 
@@ -86,7 +89,8 @@ export class Orbit3DTool extends Base {
     this.radius = Math.max(MIN_RADIUS, off.length());
     this.polar = Math.acos(Math.min(1, Math.max(-1, off.z / this.radius)));
     this.polar = Math.min(Math.PI - POLAR_EPS, Math.max(POLAR_EPS, this.polar));
-    this.azimuth = Math.atan2(off.y, off.x);
+    // Straight above or below, the turn shows only in the state kept
+    if (Math.hypot(off.x, off.y) > 1e-9 * this.radius) this.azimuth = Math.atan2(off.y, off.x);
   }
 
   updateCamera() {
@@ -99,8 +103,49 @@ export class Orbit3DTool extends Base {
     this.view.camera.near = Math.max(0.01, this.radius / 1000);
     this.view.camera.far = Math.max(1000, this.radius * 20);
     this.view.camera.updateProjectionMatrix();
-    this.view.camera.lookAt(this.target);
+    // Up along the meridian: the same picture as with Z up, and defined at the poles too
+    const camera = this.view.camera;
+    const cp = Math.cos(this.polar);
+    this._up.copy(camera.up);
+    camera.up.set(-cp * Math.cos(this.azimuth), -cp * Math.sin(this.azimuth), sp);
+    camera.lookAt(this.target);
+    camera.up.copy(this._up);
     this.view.requestRender();
+  }
+
+  /**
+   * Turns the view square onto one side of the orientation cube, about the same target and from
+   * as far; from the opposite side when it looks at this one already.
+   * @param {{dir: THREE.Vector3, up: THREE.Vector3}} side - see OrientationCue3D.hit
+   */
+  lookFrom({ dir, up }) {
+    const off = this._right.copy(this.view.camera.position).sub(this.target).normalize();
+    const sign = off.dot(dir) > 1 - 1e-6 ? -1 : 1;
+    if (dir.z !== 0) {
+      const z = sign * dir.z;
+      this.polar = z > 0 ? 0 : Math.PI;
+      // Up on screen is away from the azimuth looking down, along it looking up
+      this.azimuth = Math.atan2(-z * up.y, -z * up.x);
+    } else {
+      this.polar = Math.PI / 2;
+      this.azimuth = Math.atan2(sign * dir.y, sign * dir.x);
+    }
+    this.updateCamera();
+  }
+
+  /** The orientation cube's side under the pointer, or null. */
+  cueAt(data) {
+    const el = this.view.renderer.domElement;
+    return this.view.orientation?.hit(data.cssX, data.cssY, el.clientWidth, el.clientHeight) ?? null;
+  }
+
+  /** The side under a pointer that only moves shows it can be clicked. */
+  hoverCue(data) {
+    const key = data.pointerType === 'touch' ? null : (this.cueAt(data)?.key ?? null);
+    const cue = this.view.orientation;
+    if (!cue || cue.hovered === key) return;
+    cue.setHover(key);
+    this.view.renderer.domElement.style.cursor = key ? 'pointer' : '';
   }
 
   // Pointer handling
@@ -114,6 +159,7 @@ export class Orbit3DTool extends Base {
     this.mode = (data.button === 1 || data.button === 2) ? 'pan' : 'orbit';
     this.lastClient = { x: data.clientX, y: data.clientY };
     this.downClient = { x: data.clientX, y: data.clientY, cssX: data.cssX, cssY: data.cssY };
+    this.cueSide = this.mode === 'orbit' ? this.cueAt(data) : null;
     return true;
   }
 
@@ -125,7 +171,10 @@ export class Orbit3DTool extends Base {
       return true;
     }
 
-    if (!this.lastClient || !this.mode) return false;
+    if (!this.lastClient || !this.mode) {
+      this.hoverCue(data);
+      return false;
+    }
     const dx = data.clientX - this.lastClient.x;
     const dy = data.clientY - this.lastClient.y;
     this.lastClient = { x: data.clientX, y: data.clientY };
@@ -155,16 +204,21 @@ export class Orbit3DTool extends Base {
     }
 
     // Click (down→up inside the dead zone) = pick, not orbit
-    if (this.onPick && this.mode === 'orbit' && this.downClient) {
+    if (this.mode === 'orbit' && this.downClient) {
       const dx = data.clientX - this.downClient.x;
       const dy = data.clientY - this.downClient.y;
       const slop = (data.pointerType === 'touch') ? 10 : 5;
       if ((dx * dx + dy * dy) < slop * slop) {
-        const hit = this.pick(data.cssX, data.cssY);
-        if (hit) this.onPick(hit);
+        if (this.cueSide) {
+          this.lookFrom(this.cueSide);
+        } else if (this.onPick) {
+          const hit = this.pick(data.cssX, data.cssY);
+          if (hit) this.onPick(hit);
+        }
       }
     }
     this.downClient = null;
+    this.cueSide = null;
     this.mode = null;
     this.lastClient = null;
     return true;

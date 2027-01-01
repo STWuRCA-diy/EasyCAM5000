@@ -13,6 +13,13 @@
   'use strict';
 
   class TraceOperationPanel extends BaseOperationPanel {
+    /** The tile names the operation's tool, so it follows the field. */
+    onParameterChange(name, ...rest) {
+      super.onParameterChange(name, ...rest);
+      const operation = this.resolveCurrentOperation();
+      if (name === 'tool' && operation) this.ui.navTreePanel.paintTool(operation);
+    }
+
     // ────────────────────────────────────────────────────────────────────
     // Hook Overrides
     // ────────────────────────────────────────────────────────────────────
@@ -323,6 +330,17 @@
         roleLine.className = 'summary-line';
         roleLine.innerHTML = i18n.html('panels.operation.summary.features', { features: i18n.list(roleEntries, 'unit') });
         info.appendChild(roleLine);
+      }
+
+      const fit = operation.isolationToolFit;
+      if (fit?.sampled > 0) {
+        const fitLine = document.createElement('div');
+        fitLine.className = `summary-line${fit.verdict === 'blocked' ? ' summary-warning' : ''}`;
+        fitLine.innerHTML = i18n.html('panels.operation.summary.toolFit', {
+          diameter: fit.toolDiameter.toFixed(2), fits: fit.fits, exact: fit.exact, blocked: fit.blocked, gap: fit.minGap.toFixed(2)
+        });
+        fitLine.title = i18n.t('panels.operation.summary.toolFitTip');
+        info.appendChild(fitLine);
       }
 
       // Generated output stats

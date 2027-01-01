@@ -31,8 +31,8 @@
       // like the scene it was fitted to.
       this.stockPlacement = { minX: 0, minY: 0, marginZ: 0 };
       this._hasFitStockOnce = false;
-      // Center / Bottom-Left last used; Fit to Object puts the origin there.
-      this.originAnchor = 'bottom-left';
+      // Center / Top-Right last used; Fit to Object puts the origin there.
+      this.originAnchor = 'top-right';
       this._3dFocus = null; // the focus the 3D view last drew - see refresh3DFocus
     }
 
@@ -72,7 +72,7 @@
         },
         deleteSelection,
         addFiles: () => this.openFilePicker(),
-        bottomLeftOrigin: () => this.placeOrigin('bottom-left'),
+        topRightOrigin: () => this.placeOrigin('top-right'),
         offsetOrigin: () => this.ui.commitOrigin(),
         centerOrigin: () => this.placeOrigin('center'),
         activateOpType: (e, type) => this.ui.activateOpType(type),
@@ -831,7 +831,7 @@
         if (anchor === 'center') {
           this.scene.setOrigin(minX + stock.width / 2, minY + stock.length / 2);
         } else {
-          this.scene.setOrigin(minX, minY);
+          this.scene.setOrigin(minX + stock.width, minY + stock.length);
         }
         this.ui.renderer.render();
         return;
@@ -846,7 +846,7 @@
         return;
       }
       if (anchor === 'center') this.scene.setOrigin((b.minX + b.maxX) / 2, (b.minY + b.maxY) / 2);
-      else this.scene.setOrigin(b.minX, b.minY);
+      else this.scene.setOrigin(b.maxX, b.maxY);
       this.ui.renderer.render();
     }
 
@@ -916,9 +916,12 @@
       // and its bottom with Machine Bed.
       if (height > 0) this.core.setSetting('machine.stock.thickness', height);
       // The origin follows the fit onto the same box, at the anchor last
-      // chosen with Center / Bottom-Left, and is committed like Apply.
-      if (this.originAnchor === 'bottom-left') {
-        this.scene.setOrigin(this.stockPlacement.minX, this.stockPlacement.minY);
+      // chosen with Center / Top-Right, and is committed like Apply.
+      if (this.originAnchor === 'top-right') {
+        this.scene.setOrigin(
+          this.stockPlacement.minX + (maxX - minX + 2 * margin),
+          this.stockPlacement.minY + (maxY - minY + 2 * margin)
+        );
       } else {
         this.scene.setOrigin(
           this.stockPlacement.minX + (maxX - minX + 2 * margin) / 2,

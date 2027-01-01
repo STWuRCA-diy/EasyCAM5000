@@ -4,6 +4,23 @@ All notable changes to the **EasyCAM5000** project will be documented in this fi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - wersja własna na bazie 1.7.9
+
+### Added
+- **Polski interfejs**, start od razu w trybie CNC, punkt zerowy w prawym górnym rogu.
+- **Zapamiętany układ operacji:** upuszczenie folderu płytki dobiera pliki po nazwie i roli i odtwarza operacje.
+- **Panel Narzędzia:** własne narzędzia trzymane w przeglądarce, auto-przypisanie wierteł do otworów.
+- **Kafelki operacji:** przeciąganie (lub Alt+Góra, Alt+Dół) zmienia kolejność obróbki w obrębie grupy. Eksport i symulacja idą w tej kolejności, a zapamiętany układ ją zachowuje. Kafelek pokazuje narzędzie.
+- **Symulacja:** przycisk Symuluj odtwarza całą płytkę lub pojedynczy plik w EasyView5000, bez eksportu. Opcja Ukryj narzędzie pokazuje sam materiał i ścieżki.
+- **Sześcian orientacji:** podpisane boki; kliknięcie ustawia widok prosto na dany bok, a ponowne kliknięcie na przeciwny.
+- **Eksport:** jeden plik na operację w ZIP, kontrola G-code przed zapisem, PDF ze spisem narzędzi.
+
+### Fixed
+- **Otwory na wylot w symulacji:** spód materiału był rysowany jako pełna płyta i zasłaniał otwory. Teraz jest otwarty dokładnie tam, gdzie narzędzie przeszło na wylot.
+- **Kompensacja końcówki** jest znów widoczna przy wierceniu wieloma narzędziami, pod nazwą Wierć głębiej o stożek wiertła, i domyślnie włączona. Frez płaski nie schodzi głębiej.
+- **Izolacja łuków:** okrągłe zakończenia łuków i zapas 0,02 mm, aby przejścia nie wcinały się w miedź.
+- **Kontrola przelotu freza** między osobnymi wyspami miedzi.
+
 ## [1.7.9] - 2026-12-21
 
 ### Added

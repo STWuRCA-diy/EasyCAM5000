@@ -734,13 +734,13 @@
     }
 
     /**
-     * Sets origin to the visual bottom-left corner of the board (post
+     * Sets origin to the visual top-right corner of the board (post
      * rotation + mirror). Returns the applied origin or null.
      */
-    setOriginToBottomLeft() {
+    setOriginToTopRight() {
       const b = this.getVisualBounds();
       if (!b) return null;
-      this.setOrigin(b.minX, b.minY);
+      this.setOrigin(b.maxX, b.maxY);
       return { ...this.transform.origin };
     }
 
@@ -836,7 +836,7 @@
       return this.boardBounds;
     }
 
-    /** Board AABB after rotation AND mirror. Drives Center / Bottom-Left. */
+    /** Board AABB after rotation AND mirror. Drives Center / Top-Right. */
     getVisualBounds() {
       const b = this.boardBounds;
       if (!b) return null;

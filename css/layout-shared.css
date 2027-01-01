@@ -780,3 +780,55 @@
     display: flex;
   }
 }
+
+/* Bits per hole size, in the drill card */
+.drill-tool-map {
+  margin-top: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.drill-tool-map__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.drill-tool-map__header button {
+  min-width: 0;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-xs);
+}
+
+.drill-tool-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius);
+  background: var(--color-bg-secondary);
+}
+
+.drill-tool-row__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.drill-tool-row select {
+  width: 100%;
+  font-size: var(--font-size-xs);
+}
+
+.drill-tool-fit--exact { color: var(--color-status-success, #3a8f4a); }
+.drill-tool-fit--roundup { color: var(--color-accent-primary, #4a9eff); }
+.drill-tool-fit--undersized { color: var(--color-status-warning, #c48a16); }
+.drill-tool-fit--oversized { color: var(--color-status-error, #c44747); }

@@ -207,6 +207,11 @@
       return ['G40 G80', this.appendComment('G91 G28 Z0.', 'comments.retractSafeZ', options), 'G90 G49'];
     }
 
+    /** The control owns the change. */
+    get operatorSwaps() {
+      return false;
+    }
+
     toolChangeSwap(toolNumber, options) {
       const mode = options.toolLengthCompMode;
       const tn = String(toolNumber).padStart(2, '0');

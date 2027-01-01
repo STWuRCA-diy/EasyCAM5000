@@ -1,0 +1,16 @@
+{
+  "name": "easycam5000-desktop",
+  "productName": "EasyCAM5000",
+  "version": "1.7.9",
+  "description": "EasyCAM5000 / EasyTrace5000 macOS desktop shell (Electron)",
+  "main": "main.js",
+  "author": "Eltryus / local build",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "scripts": {
+    "start": "./node_modules/electron/dist/Electron.app/Contents/MacOS/Electron .",
+    "pack": "./pack-electron-app.sh",
+    "build:mac": "./pack-electron-app.sh",
+    "install:desktop": "./Install-to-Desktop.command"
+  }
+}

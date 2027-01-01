@@ -681,8 +681,14 @@
       machinePlan.addRapid(position.x, position.y, null);
       this.currentPosition.x = position.x;
       this.currentPosition.y = position.y;
+      // FlatCAM simple drill: travel at travel Z, plunge from there, feed back
+      // to the surface, then rapid to travel Z. Feed height is the G0→G1
+      // handoff of pecking and canned cycles only.
+      const simpleDrill = !(supportsCanned && strategy.cannedCycle !== 'none') &&
+        (strategy.cannedCycle === 'none' || strategy.peckDepth === 0 || strategy.peckDepth >= Math.abs(finalDepth));
+      if (simpleDrill) machinePlan.metadata.drillTravelZ = machine.travelZ;
       // Rapid to Feed Height
-      machinePlan.addRapid(null, null, this.FEED_HEIGHT);
+      else machinePlan.addRapid(null, null, this.FEED_HEIGHT);
 
       if (supportsCanned && strategy.cannedCycle !== 'none') {
         const retractPlane = strategy.retractHeight + (this.context.machine.surfaceZ || 0);
@@ -693,10 +699,14 @@
           machinePlan.addCannedSimple(position.x, position.y, finalDepth, retractPlane, cutting.plungeRate, strategy.dwellTime);
         }
         this.currentPosition.z = retractPlane;
-      } else if (strategy.cannedCycle === 'none' || strategy.peckDepth === 0 || strategy.peckDepth >= Math.abs(finalDepth)) {
+      } else if (simpleDrill) {
         // Standard manual single plunge
         machinePlan.addPlunge(finalDepth, cutting.plungeRate);
         if (strategy.dwellTime > 0) machinePlan.addDwell(strategy.dwellTime);
+        const surfaceZ = machine.surfaceZ || 0;
+        if (finalDepth < surfaceZ - PRECISION && surfaceZ < machine.travelZ - PRECISION) {
+          machinePlan.addLinear(null, null, surfaceZ, cutting.plungeRate);
+        }
         machinePlan.addRetract(machine.travelZ);
       } else {
         // Standard manual pecking loop

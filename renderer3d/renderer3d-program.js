@@ -267,7 +267,7 @@ export class ProgramLayer3D {
     this.core.requestRender();
   }
 
-  /** The Rendering panel's toggles: Show Toolpaths over each class's own, and Wireframe. */
+  /** The Rendering panel's toggles: Show Toolpaths over each class's own, Hide Tool, and Wireframe. */
   setOptions(options) {
     const shown = options.showToolpaths !== false;
     for (const { name, option } of window.ToolpathProgram.MOVE_VIEW) {
@@ -281,6 +281,7 @@ export class ProgramLayer3D {
       }
     }
     if (this.headClass && !this.visible[this.headClass.name]) this.head.visible = false;
+    if (this.marker) this.marker.visible = options.hideTool !== true;
     this.stock?.setWireframe(options.stockWireframe === true);
   }
 
@@ -566,6 +567,7 @@ export class ProgramLayer3D {
     const material = new THREE.MeshStandardMaterial({ color: this.colors.tool, side: THREE.DoubleSide });
     this.marker = new THREE.Mesh(geometry, material);
     this.marker.name = 'tool';
+    this.marker.visible = this.core.options.hideTool !== true;
     // After the ghosts, which write no depth: the tool covers the moves behind it
     this.marker.renderOrder = 3;
     this.markerMaterial = material;

@@ -51,7 +51,7 @@
   },
   "defaults": {
     "startCode": "",
-    "endCode": "M107\nG0 X0Y0\nM84",
+    "endCode": "M84",
     "toolLengthCompMode": "none",
     "rotaryRoute": "wrapped-linear",
     "indexDwell": 0,

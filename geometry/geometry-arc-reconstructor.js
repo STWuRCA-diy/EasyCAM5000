@@ -389,6 +389,11 @@
       // gates below must not fire.
       const isFullCircle = Math.abs(absSweep - 2 * Math.PI) <= (2 * Math.PI) / Math.max(2, points.length);
 
+      if (!this.followsArc(arcParams, points)) {
+        this.debug('Arc Rejected: the points do not follow the arc', { curveId: arcParams.curveId });
+        return false;
+      }
+
       const p0 = points[0];
       const pN = points[points.length - 1];
       const dx = pN.x - p0.x;
@@ -409,6 +414,34 @@
       }
 
       return true;
+    }
+
+    /**
+     * Whether the points really walk the arc that would replace them. A curve
+     * id can survive on points that left the circle, or on both sides of a
+     * stretch a boolean cut away: the arc would then run through copper the
+     * polyline goes round. Every point has to sit on the circle, every step has
+     * to go the arc's way, and no step may skip a visible piece of it.
+     */
+    followsArc(arcParams, points) {
+      const { center, radius } = arcParams;
+      const tolerance = 0.01;
+      const direction = arcParams.sweepAngle < 0 ? -1 : 1;
+      let travelled = 0;
+      for (let i = 0; i < points.length; i++) {
+        const x = points[i].x - center.x, y = points[i].y - center.y;
+        if (Math.abs(Math.hypot(x, y) - radius) > tolerance) return false;
+        if (i === 0) continue;
+        const px = points[i - 1].x - center.x, py = points[i - 1].y - center.y;
+        const step = Math.atan2(px * y - py * x, px * x + py * y);
+        if (step * direction < 0 && Math.abs(step) * radius > tolerance) return false;
+        // How far the arc bulges from the straight step
+        if (radius * (1 - Math.cos(step / 2)) > tolerance) return false;
+        travelled += step;
+      }
+      return Math.abs(travelled - arcParams.sweepAngle) * radius <= tolerance ||
+        // A closed ring's last step, back to its first point, is not in the list
+        (Math.abs(arcParams.sweepAngle) > 2 * Math.PI - 1e-6 && radius * (1 - Math.cos((2 * Math.PI - Math.abs(travelled)) / 2)) <= tolerance);
     }
 
     /** Calculate arc parameters detecting actual point traversal */

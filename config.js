@@ -38,7 +38,7 @@ globalThis.CAMConfig = {
     "gcode.arcResolution": { default: 10, type: "number", category: "post", capability: "linearizesArcs", classes: ["router"], min: 1, max: 100, step: 1, unit: "points/mm" }, // Points per mm of arc where the post has no G2/G3
     "gcode.toolLengthCompMode": { default: "none", type: "select", category: "post", source: "tlcModes", classes: ["router"] },
     "gcode.absoluteZ": { default: false, type: "checkbox", category: "post", capability: "supportsAbsoluteZ", classes: ["router"] }, // Machine Z0 is fixed (the bed), not touched off on the stock.
-    "machine.stock.thickness": { default: 1.8, type: "number", category: "stock", min: 0.1, step: 0.1, unit: "mm" },
+    "machine.stock.thickness": { default: 1.4, type: "number", category: "stock", min: 0.1, step: 0.1, unit: "mm" },
     "machine.stock.width": { default: 200, type: "number", category: "stock", min: 1, step: 1, unit: "mm" },
     "machine.stock.length": { default: 150, type: "number", category: "stock", min: 1, step: 1, unit: "mm" },
     "machine.stock.margin": { default: 0, type: "number", category: "stock", min: 0, step: 1, unit: "mm" }, // Clearance kept around the geometry when fitting stock to it.
@@ -60,6 +60,26 @@ globalThis.CAMConfig = {
     "machine.speeds.rapidFeed": { default: 1000, type: "number", category: "heights", step: 100, unit: "mm/min", classes: ["router"] },
     "machine.coolant": { default: "none", type: "select", category: "heights", capability: "supportsCoolant", classes: ["router"], options: [{ value: "none" }, { value: "mist" }, { value: "flood" }] },
     "machine.vacuum": { default: false, type: "checkbox", category: "heights", capability: "supportsCoolant", classes: ["router"] },
+
+    // Tool change and end-of-program park, and the Z probe of a new tool
+    "machine.heights.toolChangeZ": { default: 25, type: "number", category: "toolchange", min: 0, max: 200, step: 1, unit: "mm", classes: ["router"] },
+    "machine.toolChange.parkX": { default: 0, type: "number", category: "toolchange", step: 1, unit: "mm", classes: ["router"] },
+    "machine.toolChange.parkY": { default: 0, type: "number", category: "toolchange", step: 1, unit: "mm", classes: ["router"] },
+    "machine.toolChange.probeAfterChange": { default: true, type: "checkbox", category: "toolchange", classes: ["router"] },
+    "machine.heights.probeZ": { default: -5, type: "number", category: "toolchange", max: 0, step: 0.5, unit: "mm", classes: ["router"], conditional: "probeAfterChange" },
+    "machine.speeds.probeFeed": { default: 25, type: "number", category: "toolchange", min: 1, max: 500, step: 5, unit: "mm/min", classes: ["router"], conditional: "probeAfterChange" },
+    // What a new board operation starts from (profile-trace.json, settingFrom)
+    "machine.cncDefaults.isolationCutDepth": { default: -0.09, type: "number", category: "cnc", min: -10, max: 0, step: 0.01, unit: "mm", classes: ["router"] },
+    "machine.cncDefaults.isolationFeedRate": { default: 350, type: "number", category: "cnc", min: 1, max: 5000, step: 10, unit: "mm/min", classes: ["router"] },
+    "machine.cncDefaults.isolationPlungeRate": { default: 200, type: "number", category: "cnc", min: 1, max: 2000, step: 10, unit: "mm/min", classes: ["router"] },
+    "machine.cncDefaults.drillCutDepth": { default: -1.4, type: "number", category: "cnc", min: -10, max: 0, step: 0.1, unit: "mm", classes: ["router"] },
+    "machine.cncDefaults.drillFeedRate": { default: 300, type: "number", category: "cnc", min: 1, max: 5000, step: 10, unit: "mm/min", classes: ["router"] },
+    "machine.cncDefaults.drillPlungeRate": { default: 200, type: "number", category: "cnc", min: 1, max: 2000, step: 10, unit: "mm/min", classes: ["router"] },
+    "machine.cncDefaults.cutoutCutDepth": { default: -1.4, type: "number", category: "cnc", min: -10, max: 0, step: 0.1, unit: "mm", classes: ["router"] },
+    "machine.cncDefaults.cutoutFeedRate": { default: 250, type: "number", category: "cnc", min: 1, max: 5000, step: 10, unit: "mm/min", classes: ["router"] },
+    "machine.cncDefaults.cutoutPlungeRate": { default: 100, type: "number", category: "cnc", min: 1, max: 2000, step: 10, unit: "mm/min", classes: ["router"] },
+    "machine.cncDefaults.spindleSpeed": { default: 10000, type: "number", category: "cnc", min: 100, max: 60000, step: 500, unit: "RPM", classes: ["router"] },
+    "machine.cncDefaults.spindleDwell": { default: 1.5, type: "number", category: "cnc", min: 0, max: 60, step: 0.5, unit: "s", classes: ["router"] },
 
     "machine.heights.feedHeight": { default: 1 }, // Clearance above Z0 where the G0→G1 handoff occurs.
     "machine.heights.maxSafeDepth": { default: -10.1 }, // Negative Z limit. Deeper values raise a warning at generation.
@@ -251,7 +271,10 @@ globalThis.CAMConfig = {
     // Language packs offered to users, as locale -> name in that language,
     // for the picker. Only listed locales are fetched, so each needs a
     // language/<locale>.json. en stays: it is every pack's fallback.
+    // The one a first visit starts in.
+    defaultLanguage: 'pl',
     languages: {
+      pl: 'Polski',
       en: 'English',
       pt: 'Português',
       es: 'Español',
@@ -493,6 +516,9 @@ globalThis.CAMConfig = {
     // GEOMETRY PROCESSING
     // ────────────────────────────────────────────────────────────────────
     geometry: {
+      offsetting: {
+        isolationOffsetSlack: 0.02 // mm shaved off the outside copper offset, so a gap as wide as the tool keeps its pass.
+      },
       decimals: {
         coordinates: 3
       }
@@ -684,7 +710,7 @@ globalThis.CAMConfig = {
         { combo: "Backspace", action: "deleteSelection", allowInTree: false },
         // Files & origin
         { combo: "i", action: "addFiles", allowInTree: false },
-        { combo: "b", action: "bottomLeftOrigin" },
+        { combo: "t", action: "topRightOrigin" },
         { combo: "o", action: "offsetOrigin" },
         { combo: "c", action: "centerOrigin" },
         // Pan. shiftOptional because the handler reads e.shiftKey.

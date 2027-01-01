@@ -125,12 +125,13 @@
       const operation = this.core.store.getOperation(this.currentOperationId) || null;
       if (operation) {
         try {
-          this.core.getHandler('drill').ensureDrillTable(operation);
+          this.core.getHandler('drill').ensureDrillTable(operation, this.parameterStore.getAllParameters(operation.id));
         } catch (e) {
           this.debug(`Drill table refresh skipped: ${e.message}`);
         }
       }
       this.refreshOperationPanel(operation);
+      if (name === 'roundUpTool') return;
       const key = 'drillMultiTool' === name
         ? (value ? 'messages.drill.multiToolOn' : 'messages.drill.multiToolOff')
         : (value ? 'messages.drill.modeMilling' : 'messages.drill.modePecking');
@@ -267,7 +268,7 @@
       // identity, so the panel is rebuilt rather than patched.
       // checkInvalidation is called here because the early return skips
       // the shared call below it.
-      if ('millHoles' === name || 'drillMultiTool' === name) {
+      if ('millHoles' === name || 'drillMultiTool' === name || 'roundUpTool' === name) {
         clearTimeout(this.changeTimeout);
         this.saveCurrentState();
         this.checkInvalidation(name);
@@ -556,6 +557,8 @@
     createDrillToolingCard(operation, settings, stage) {
       if (operation?.type !== 'drill' || !this.parameterStore?.parameterDefinitions?.drillMultiTool) return null;
       if (!['geometry', 'strategy', 'machine'].includes(stage)) return null;
+      // The rows are there before the first generation, so a bit can be chosen up front.
+      if (DrillHandler.isMultiTool(settings) && operation.primitives?.length > 0) this.core.getHandler('drill').ensureDrillTable(operation, settings);
       const info = DrillHandler.describeTable(operation, settings);
       if (info.mode !== 'perSize') return null;
       const section = document.createElement('div');
@@ -587,9 +590,10 @@
         warn.textContent = i18n.format(info.reason);
         section.appendChild(warn);
       }
+      if (rowCount > 0) section.appendChild(this.createDrillToolMap(operation, settings, info.rows, stage));
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'btn btn--block btn--primary';
+      button.className = 'btn btn--block btn--secondary';
       button.textContent = i18n.t('modals.drillTooling.configure');
       button.disabled = rowCount === 0;
       button.title = i18n.t(rowCount > 0 ? 'panels.operation.drillCard.configureTip' : 'panels.operation.drillCard.configureDisabledTip');
@@ -607,6 +611,66 @@
       });
       section.appendChild(button);
       return section;
+    }
+
+    /**
+     * The bit for each hole size, chosen from the library right in the panel. Bits are assigned
+     * at geometry, where they shape the paths; later stages show them.
+     */
+    createDrillToolMap(operation, settings, rows, stage) {
+      const handler = this.core.getHandler('drill');
+      const library = this.core.toolLibrary;
+      const editable = stage === 'geometry';
+      const map = document.createElement('div');
+      map.className = 'drill-tool-map';
+      const changed = () => {
+        const reason = { key: 'messages.drill.toolingChanged' };
+        if (this.core.store.invalidateOperationState(operation.id, reason)) this.ui.setStatus(reason, 'warning');
+        this.refreshOperationPanel(operation);
+      };
+      if (editable) {
+        const auto = document.createElement('button');
+        auto.type = 'button';
+        auto.className = 'btn btn--secondary btn--compact';
+        auto.textContent = i18n.t('panels.operation.drillCard.auto');
+        auto.addEventListener('click', () => {
+          handler.applyDrillPreset(operation, 'auto');
+          changed();
+        });
+        map.appendChild(auto);
+      }
+      for (const row of [...rows].sort((a, b) => a.diameter - b.diameter)) {
+        const item = document.createElement('div');
+        item.className = 'drill-tool-row';
+        const meta = document.createElement('div');
+        meta.className = 'drill-tool-row__meta';
+        const size = document.createElement('span');
+        const count = row.slots > 0
+          ? i18n.t('modals.drillTooling.slots', { count: row.slots })
+          : i18n.t('modals.drillTooling.holes', { count: row.holes });
+        size.textContent = `⌀${row.diameter.toFixed(2)} mm · ${count}`;
+        meta.appendChild(size);
+        if (row.strategy !== 'skip' && row.toolDiameter > 0) {
+          const kind = DrillHandler.describeToolFit(row.diameter, row.toolDiameter, settings.roundUpTool === true);
+          const fit = document.createElement('span');
+          fit.className = `drill-tool-fit--${kind}`;
+          fit.textContent = i18n.t(`panels.operation.drillCard.fit.${kind}`, { diff: Math.abs(row.diameter - row.toolDiameter).toFixed(2) });
+          meta.appendChild(fit);
+        }
+        const select = document.createElement('select');
+        select.disabled = !editable || row.strategy === 'skip';
+        select.setAttribute('aria-label', i18n.t('panels.operation.drillCard.toolAria', { size: row.diameter.toFixed(2) }));
+        for (const tool of library.getToolsForOperation('drill')) {
+          select.appendChild(new Option(i18n.format(ToolLibrary.label(tool)), tool.id, false, tool.id === row.toolId));
+        }
+        if (!row.toolId) select.prepend(new Option(row.toolDiameter > 0 ? `⌀${row.toolDiameter.toFixed(2)} mm` : '—', '', true, true));
+        select.addEventListener('change', () => {
+          if (handler.assignDrillTool(operation, row.key, select.value)) changed();
+        });
+        item.append(meta, select);
+        map.appendChild(item);
+      }
+      return map;
     }
 
     /** Re-renders the form after a tooling change. Subclasses override. */

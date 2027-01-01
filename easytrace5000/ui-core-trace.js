@@ -50,7 +50,7 @@
       this.bindOriginFields('x-offset', 'y-offset');
       const onClick = (id, fn) => document.getElementById(id)?.addEventListener('click', fn);
       onClick('center-origin-btn', () => this.centerOrigin());
-      onClick('bottom-left-origin-btn', () => this.bottomLeftOrigin());
+      onClick('top-right-origin-btn', () => this.topRightOrigin());
       onClick('reset-origin-btn', () => this.revertOrigin());
       onClick('apply-set-origin-btn', () => this.commitOrigin());
       this.setupRotationControls();
@@ -128,6 +128,7 @@
         if (action === 'delete') { this.promptRemoveOperation(id); return; }
         if (action === 'visibility' && element) this.navTreePanel.toggleLayerVisibility(element, artifactKey, layerName);
       });
+      this.navTreePanel.on('reorder', ({ type, ids, movedId }) => this.reorderOperations(type, ids, movedId));
       this.navTreePanel.on('deleteGeometry', ({ fileId, geometryId }) => {
         const fileData = this.navTreePanel.nodes.get(fileId);
         const geoData = fileData?.geometries.get(geometryId);
@@ -198,10 +199,10 @@
       this.setStatus(applied ? i18n.t('messages.board.originCenter') : i18n.t('messages.board.cannotCenter'), applied ? 'info' : 'error');
     }
 
-    bottomLeftOrigin() {
-      const applied = this.scene.setOriginToBottomLeft();
+    topRightOrigin() {
+      const applied = this.scene.setOriginToTopRight();
       this.updateOriginDisplay();
-      this.setStatus(applied ? i18n.t('messages.board.originBottomLeft') : i18n.t('messages.board.cannotBottomLeft'), applied ? 'info' : 'error');
+      this.setStatus(applied ? i18n.t('messages.board.originTopRight') : i18n.t('messages.board.cannotTopRight'), applied ? 'info' : 'error');
     }
 
     // ────────────────────────────────────────────────────────────────────
@@ -446,6 +447,22 @@
         this.updateStatistics();
         this.setStatus(i18n.t('messages.operations.removed'), "info");
       }
+    }
+
+    /** A tile was dropped in a new place: the list, the export and the simulation all run in this order. */
+    reorderOperations(type, operationIds, movedId) {
+      if (!this.core.store.reorderType(type, operationIds)) {
+        console.error('[EasyTrace] The tree and the operation list disagree:', type, operationIds);
+        this.navTreePanel.refreshTree();
+        return;
+      }
+      this.navTreePanel.syncNodeOrder();
+      const kept = this.ctrl.boardLayout.rememberOrder();
+      this.setStatus(i18n.t(kept ? 'panels.operations.reorder.movedKept' : 'panels.operations.reorder.moved', {
+        file: this.core.store.getOperation(movedId).file.name,
+        position: operationIds.indexOf(movedId) + 1,
+        count: operationIds.length
+      }), 'success');
     }
 
     handleOperationSelection(operation, stage) {

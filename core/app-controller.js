@@ -403,13 +403,27 @@
      */
     async deliverFiles(files, archiveName = null) {
       if (archiveName) {
-        this.triggerDownload(await ZipArchive.build(files), archiveName);
+        await this.saveFile(await ZipArchive.build(files), archiveName);
         return;
       }
       for (const file of files) {
         this.triggerDownload(file.blob, file.filename);
         if (this.pacesDownloads) await new Promise(res => setTimeout(res, 500));
       }
+    }
+
+    /**
+     * Writes one finished file: straight to the Desktop in the desktop app (desktop/preload.js),
+     * as a download in a browser.
+     * @returns {Promise<boolean>} whether it went to the Desktop
+     */
+    async saveFile(blob, filename) {
+      if (typeof window.easycamDesktop?.saveToDesktop === 'function') {
+        await window.easycamDesktop.saveToDesktop(filename, await blob.arrayBuffer());
+        return true;
+      }
+      this.triggerDownload(blob, filename);
+      return false;
     }
 
     triggerDownload(blob, filename) {
@@ -758,9 +772,20 @@
         if (!e.dataTransfer.types.includes('Files')) return;
         e.preventDefault();
         if (this.intakeRefused()) return;
+        if (this.takeDrop(e.dataTransfer)) return;
         // filesFromDrop reads the DataTransfer before this handler yields.
         await this.ingestFiles(await UIControls.filesFromDrop(e.dataTransfer));
       });
+    }
+
+    /**
+     * App hook: a drop the app loads its own way. Called while the event is being dispatched, the
+     * only time a dropped folder can be opened.
+     * @param {DataTransfer} dataTransfer
+     * @returns {boolean} whether the app took it
+     */
+    takeDrop(dataTransfer) {
+      return false;
     }
 
     /** The 3D module, imported once and shared; a failed import is not kept. */

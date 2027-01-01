@@ -1,0 +1,5 @@
+dist/
+node_modules/
+*.log
+.easycam-server.pid
+chrome-profile/

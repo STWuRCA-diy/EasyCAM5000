@@ -44,6 +44,7 @@
       const result = this.importTools(await this.builtInData());
       if (result.failed.length > 0)
         throw new Error(`[ToolLibrary] tools.json: ${result.failed.map((f) => `${f.id}: ${f.detail}`).join('; ')}`);
+      this.loadUserTools?.();
       this.debug(`Loaded ${this.tools.length} tools`);
     }
 
@@ -114,6 +115,10 @@
         result = this.importTools(data);
       } finally {
         if (!result || result.imported.length === 0) [this.tools, this.toolsById, this.toolsByType, this.toolsByOperation] = previous;
+        else {
+          this.loadUserTools?.();
+          window.dispatchEvent(new CustomEvent('toolschange'));
+        }
       }
       return result;
     }

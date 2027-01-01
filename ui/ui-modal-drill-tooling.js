@@ -154,7 +154,8 @@
             input.dataset.field,
             input.value
           );
-          input.value = value ?? '';
+          // Clearing a T number hands the row the next free one.
+          input.value = (input.dataset.field === 'toolNumber' ? operation.drillTable.rows[key].toolNumber : value) ?? '';
           this.afterEdit(operation, stales);
           // The strategy decides which of the row's inputs apply
           if (input.dataset.field === 'strategy') this.render();

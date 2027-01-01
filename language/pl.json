@@ -1,0 +1,3010 @@
+{
+  "_projectInfo": {
+    "file": "language/pl.json",
+    "description": "Polish language pack",
+    "license": "AGPL-3.0-or-later"
+  },
+  "meta": {
+    "kind": "language",
+    "locale": "pl",
+    "name": "Polski",
+    "dir": "ltr",
+    "fallback": null
+  },
+  "output": {
+    "gcode": {
+      "comments": {
+        "header": "G-code wygenerowany przez {app}",
+        "date": "Data: {date}",
+        "processor": "Postprocesor: {processor}",
+        "processorCustom": "Postprocesor: {processor} (własny)",
+        "separator": "---",
+        "operationCount": "Operacje {count}:",
+        "operationEntry": "  - {type}: {file}",
+        "operationEntryTool": "  - {type}: {file} ({tools})",
+        "tool": "T{n}: {diameter}mm",
+        "jobNotes": "Opis zlecenia",
+        "initialTool": "Załaduj narzędzie: {name}",
+        "toolDiameter": "Średnica: {diameter}mm",
+        "spindleStart": "Start wrzeciona",
+        "spindleStop": "Zatrzymanie wrzeciona",
+        "spindleDwell": "Oczekiwanie na wrzeciono",
+        "retractSafeZ": "Wycofanie na bezpieczne Z",
+        "parkXY": "Przejazd na pozycję wymiany narzędzia",
+        "parkZ": "Wycofanie na Z wymiany narzędzia",
+        "toolChange": "Wymiana narzędzia: {name}",
+        "toolChangePause": "Pauza wymiany narzędzia — naciśnij start cyklu",
+        "toolChangeProbePause": "Wymień narzędzie, podepnij probe do PCB, Continue (auto pomiar Z)",
+        "toolChangeProbe": "Auto pomiar Z nowego narzędzia",
+        "absoluteMode": "Tryb absolutny",
+        "toolChangeProbeCycle": "Probe w kierunku PCB (G38.2)",
+        "toolChangeProbeSetZ": "Ustaw Z = grubość PCB ({thickness}mm)",
+        "toolChangeProbeRetract": "Wycofanie po probe",
+        "toolChangeProbeRemovePlate": "Odepnij probe / zwolnij PCB, potem Continue",
+        "toolLengthComp": "Kompensacja długości narzędzia",
+        "toolLengthCancel": "Wyłączenie kompensacji długości narzędzia",
+        "coolantMist": "Chłodzenie mgłą włączone",
+        "coolantFlood": "Chłodzenie zalewowe włączone",
+        "coolantOff": "Chłodzenie wyłączone",
+        "vacuumOn": "Odsysanie włączone",
+        "vacuumOff": "Odsysanie wyłączone",
+        "parkClearance": "Parkowanie w pozycji bezpiecznej",
+        "inverseTimeOn": "Posuw w odwrotności czasu",
+        "inverseTimeOff": "Posuw na minutę",
+        "rotaryReturn": "Powrót osi obrotowej do zera",
+        "rotaryZero": "Zero osi obrotowej",
+        "rotaryWrapped": "4. oś: nawinięta na {word}, {units}",
+        "rotaryWrappedZero": "Z0 = powierzchnia półfabrykatu, promień {radius}mm",
+        "rotaryIndexed": "4. oś: indeksowana na {word}, ścian: {faces}",
+        "rotaryIndexedZero": "Z0 = ściana, {apothem}mm nad osią",
+        "rotaryAbsoluteZero": "Oś obrotu {height}mm nad maszynowym Z0",
+        "rotaryUnitsArc": "mm łuku",
+        "rotaryUnitsDegrees": "stopnie",
+        "fanuc": {
+          "rotaryUnwind": "Odwinięcie osi obrotowej"
+        },
+        "makera": {
+          "autoToolChange": "Automatyczna wymiana narzędzia",
+          "mtcClearance": "Przejazd na luz wymiany narzędzia",
+          "mtcRelease": "Pauza. Naciśnij Play, aby otworzyć tuleję.",
+          "mtcInsert": "Pauza. Włóż narzędzie i naciśnij Play, aby zamknąć.",
+          "mtcCalibState": "Ustaw stan pamięci kalibracji",
+          "mtcCalibRun": "Wykonaj kalibrację długości narzędzia"
+        },
+        "winpcnc": {
+          "zConvention": "Z ujemne w głąb materiału"
+        }
+      }
+    },
+    "svg": {
+      "date": "Data: {date}"
+    },
+    "canvas": {
+      "wireframe": "Szkielet",
+      "fused": "Scalone",
+      "source": "Źródło",
+      "solid": "Pełny"
+    }
+  },
+  "categories": {
+    "toolchange": "Wymiana narzędzia i park",
+    "cnc": "Domyślne parametry CNC",
+    "post": "Postprocesor",
+    "tool": "Wybór narzędzia",
+    "laser_strategy": "Strategia czyszczenia",
+    "machine": "Konfiguracja maszyny",
+    "laser_geometry": "Izolacja",
+    "stock": "Materiał",
+    "heights": "Wysokości i posuwy",
+    "blank": "Półfabrykat i oś",
+    "bounds": "Granice modelu",
+    "holding": "Mocowanie i końce",
+    "offset": "Ustawienia cięcia",
+    "laser_cutout": "Ustawienia cięcia",
+    "depth": "Głębokość i przejścia",
+    "passes": "Przejścia i nachodzenie",
+    "roughing": "Obróbka zgrubna",
+    "finishing": "Wykończenie",
+    "tabs": "Mostki",
+    "drill": "Strategia wiercenia",
+    "pattern": "Układ szyku",
+    "quality": "Rozdzielczość i wykończenie",
+    "feeds": "Posuwy i obroty",
+    "toolpath": "Opcje ścieżek",
+    "general": "Ustawienia ogólne",
+    "laser": "Wyjście lasera",
+    "stencil": "Ustawienia szablonu",
+    "strategy": "Strategia cięcia",
+    "cutout": "Ustawienia wycinania",
+    "laser_export": "Ustawienia eksportu"
+  },
+  "params": {
+    "toolChangeZ": {
+      "label": "Z wymiany narzędzia",
+      "help": "Wysokość parkowania przy wymianie narzędzia i na końcu programu."
+    },
+    "parkX": {
+      "label": "Park X",
+      "help": "X pozycji wymiany narzędzia i końca programu."
+    },
+    "parkY": {
+      "label": "Park Y",
+      "help": "Y pozycji wymiany narzędzia i końca programu."
+    },
+    "probeAfterChange": {
+      "label": "Auto pomiar Z po wymianie narzędzia",
+      "help": "Po wymianie w pliku frezowania program czeka (M0), mierzy płytkę przez G38.2, ustawia Z przez G92 i czeka ponownie na odpięcie sondy. Pliki wierceń tylko czekają."
+    },
+    "probeZ": {
+      "label": "Dolna granica pomiaru Z",
+      "help": "Najniższe Z, do którego zjedzie pomiar, zanim sterownik zgłosi alarm."
+    },
+    "probeFeed": {
+      "label": "Posuw pomiaru Z",
+      "help": "Posuw ruchu pomiarowego."
+    },
+    "isolationCutDepth": {
+      "label": "Głębokość izolacji"
+    },
+    "isolationFeedRate": {
+      "label": "Posuw izolacji"
+    },
+    "isolationPlungeRate": {
+      "label": "Zagłębianie izolacji"
+    },
+    "drillCutDepth": {
+      "label": "Głębokość wiercenia"
+    },
+    "drillFeedRate": {
+      "label": "Posuw wiercenia"
+    },
+    "drillPlungeRate": {
+      "label": "Zagłębianie wiercenia"
+    },
+    "cutoutCutDepth": {
+      "label": "Głębokość obrysu"
+    },
+    "cutoutFeedRate": {
+      "label": "Posuw obrysu"
+    },
+    "cutoutPlungeRate": {
+      "label": "Zagłębianie obrysu"
+    },
+    "roundUpTool": {
+      "label": "Zaokrąglij do większego wiertła",
+      "help": "Gdy żadne wiertło nie pasuje dokładnie, weź najbliższe większe zamiast mniejszego."
+    },
+    "topRight": {
+      "label": "Prawy górny",
+      "help": "Podgląd punktu zerowego w prawym górnym rogu płytki."
+    },
+    "applyOrigin": {
+      "label": "Zastosuj punkt zerowy",
+      "help": "Zapisuje bieżące przesunięcie jako stały punkt zerowy (0,0) projektu."
+    },
+    "applyRotation": {
+      "label": "Zastosuj obrót",
+      "help": "Stosuje podany obrót do całej geometrii."
+    },
+    "arcReconstruction": {
+      "label": "Rekonstrukcja łuków",
+      "help": "Próba odtworzenia łuków z odcinków w scalonej geometrii."
+    },
+    "boardBounds": {
+      "label": "Obrys płytki",
+      "help": "Pokaż ramkę całkowitego rozmiaru wczytanych plików."
+    },
+    "boardRotation": {
+      "label": "Obrót płytki",
+      "help": "Zastosuj obrót (w stopniach) wszystkich plików wokół punktu zerowego."
+    },
+    "boardSize": {
+      "label": "Rozmiar płytki",
+      "help": "Obliczone wymiary wszystkich wczytanych plików."
+    },
+    "bwMode": {
+      "help": "Renderuj obszar w czerni i bieli, ignorując kolory warstw.",
+      "label": "Czarno-białe"
+    },
+    "cannedCycle": {
+      "label": "Cykl stały",
+      "help": "Gotowy cykl wiercenia. G81 to zwykłe wiercenie; Brak zapisuje ruchy G0 i G1.",
+      "options": {
+        "none": "Brak (G0 + G1)",
+        "G81": "G81 — zwykłe wiercenie",
+        "G82": "G82 — z postojem",
+        "G83": "G83: peck (pełny odjazd)",
+        "G73": "G73: peck (łamanie wióra)"
+      }
+    },
+    "center": {
+      "label": "Środek",
+      "help": "Ustaw punkt zerowy na środku ramki otaczającej płytkę."
+    },
+    "combineOffsets": {
+      "label": "Połącz ścieżki offsetów",
+      "help": "Scal wszystkie przejścia offsetu w jedną geometrię. Upraszcza G-code, ale traci kontrolę nad pojedynczymi przejściami."
+    },
+    "cutDepth": {
+      "label": "Głębokość cięcia",
+      "help": "Docelowa głębokość wszystkich cięć względem powierzchni materiału (Z=0). Zwykle wartość ujemna (np. -0,05 mm)."
+    },
+    "cutSide": {
+      "label": "Strona cięcia",
+      "help": "Położenie narzędzia względem obrysu. Na zewnątrz — zdejmuje materiał wokół kształtu. Wewnątrz — w środku. Na linii — środek narzędzia na konturze.",
+      "options": {
+        "outside": "Na zewnątrz",
+        "inside": "Wewnątrz",
+        "on": "Na linii (oś)"
+      }
+    },
+    "cutouts": {
+      "label": "Wycinanie"
+    },
+    "debugArcs": {
+      "label": "Łuki debug",
+      "help": "Pokaż odtworzone łuki/okręgi."
+    },
+    "debugPoints": {
+      "label": "Punkty debug",
+      "help": "Pokaż wszystkie punkty geometrii."
+    },
+    "depthPerPass": {
+      "label": "Głębokość na przejście",
+      "help": "Przyrost głębokości na przejście przy cięciu wieloprzebiegowym. Mniejsza wartość = łagodniej dla narzędzia."
+    },
+    "detectNesting": {
+      "help": "Kształty całkowicie wewnątrz innych są traktowane jako otwory i odejmowane od obrysu.",
+      "label": "Wykrywaj zagnieżdżenie"
+    },
+    "drillStepOver": {
+      "label": "Nachodzenie",
+      "help": "Procent średnicy narzędzia, o jaki nachodzą pierścienie frezowania wewnątrz większych otworów."
+    },
+    "drillDepthPerPass": {
+      "label": "Głębokość na przejście",
+      "help": "Materiał zdejmowany na poziom Z przy frezowaniu większego otworu."
+    },
+    "drills": {
+      "label": "Wiertła"
+    },
+    "dwellTime": {
+      "label": "Czas postoju",
+      "help": "Postój na dnie otworu w sekundach."
+    },
+    "startCode": {
+      "label": "G-code startowy",
+      "help": "Własny blok startowy tego postprocesora. {{toolNumber}} zostanie zastąpione numerem pierwszego narzędzia."
+    },
+    "endCode": {
+      "label": "G-code końcowy",
+      "help": "Własny blok końcowy tego postprocesora. {{safeZ}} i {{travelZ}} zostaną zastąpione wysokościami."
+    },
+    "entryType": {
+      "label": "Sposób wejścia",
+      "help": "Sposób wejścia w materiał. Pionowe: prosto w dół. Rampa: po skosie. Helisa: spirala w dół.",
+      "options": {
+        "plunge": "Pionowe"
+      }
+    },
+    "feedRate": {
+      "label": "Posuw",
+      "help": "Prędkość ruchu narzędzia podczas skrawania (mm/min lub in/min)."
+    },
+    "finishStepover": {
+      "help": "Nachodzenie przejścia wykończeniowego. Niższa wartość = gładsza powierzchnia.",
+      "label": "Nachodzenie wykończenia"
+    },
+    "finishingPass": {
+      "help": "Dodaje lekkie przejście wykończeniowe na pełnej głębokości z mniejszym nachodzeniem.",
+      "label": "Przejście wykończeniowe"
+    },
+    "fusionMode": {
+      "label": "Tryb scalania",
+      "help": "Scal nakładającą się geometrię izolacji/czyszczenia. Wymagane do rekonstrukcji łuków."
+    },
+    "units": {
+      "help": "Jednostki eksportowanego G-code (G21 = mm, G20 = cale).",
+      "options": {
+        "mm": "Milimetry (G21)",
+        "inch": "Cale (G20)"
+      },
+      "label": "Jednostki G-code"
+    },
+    "grid": {
+      "help": "Pokaż/ukryj siatkę obszaru roboczego.",
+      "label": "Pokaż siatkę"
+    },
+    "stockWireframe": {
+      "label": "Szkielet",
+      "help": "Rysuj trójkąty materiału jako zielone linie bez wypełnienia."
+    },
+    "indexedAxisOvercut": {
+      "label": "Nadmiar za osią"
+    },
+    "indexedBlankWidth": {
+      "label": "Szerokość półfabrykatu (na płasko)"
+    },
+    "indexedCollisionGuard": {
+      "label": "Ochrona kolizji"
+    },
+    "indexedCrossFinish": {
+      "label": "Krzyżowe wykończenie"
+    },
+    "indexedDepth": {
+      "label": "Głębokość rzeźbienia"
+    },
+    "indexedFaceCount": {
+      "label": "Ściany"
+    },
+    "indexedRasterAxis": {
+      "label": "Kierunek rastra"
+    },
+    "indexedRoughStepdown": {
+      "label": "Zagłębienie zgrubne"
+    },
+    "indexedStartAngle": {
+      "label": "Kąt startu"
+    },
+    "laserClearStrategy": {
+      "label": "Strategia czyszczenia",
+      "help": "Sposób wypełniania obszarów do usunięcia miedzi: wielokąt, offsety koncentryczne lub kreskowanie."
+    },
+    "laserCutSide": {
+      "label": "Strona cięcia",
+      "help": "Położenie szczeliny lasera względem obrysu płytki: na zewnątrz, wewnątrz lub na linii."
+    },
+    "exportDPI": {
+      "help": "Rozdzielczość eksportowanego PNG. 1000 DPI sprawdza się przy większości PCB.",
+      "label": "DPI eksportu"
+    },
+    "exportFormat": {
+      "help": "SVG to ścieżki wektorowe. PNG to obraz rastrowy o zadanym DPI.",
+      "label": "Format eksportu",
+      "options": {
+        "svg": "SVG: wektor",
+        "png": "PNG: obraz rastrowy"
+      }
+    },
+    "laserHatchAngle": {
+      "label": "Kąt kreskowania",
+      "help": "Kąt linii kreskowania w stopniach. 45° to dobry domyślny wybór."
+    },
+    "laserIsolationWidth": {
+      "label": "Szerokość izolacji",
+      "help": "Całkowita szerokość miedzi do usunięcia wokół ścieżek, mierzona od krawędzi na zewnątrz."
+    },
+    "laserSpotSize": {
+      "label": "Rozmiar plamki lasera"
+    },
+    "spotSize": {
+      "label": "Rozmiar plamki lasera"
+    },
+    "laserStepOver": {
+      "label": "Nachodzenie",
+      "help": "Procent średnicy plamki, o jaki sąsiednie ścieżki nachodzą. Niższa wartość = lepsze usuwanie miedzi, dłuższy czas."
+    },
+    "millHoles": {
+      "label": "Frezuj otwory",
+      "help": "Gdy zaznaczone, generuje okrężne ścieżki frezowania wewnątrz otworów większych od narzędzia. Gdy odznaczone — zwykłe wiercenie w środku."
+    },
+    "multiDepth": {
+      "label": "Cięcie wieloprzebiegowe",
+      "help": "Wielokrotne przejścia na różnych głębokościach przy głębokich cięciach. Zmniejsza obciążenie narzędzia."
+    },
+    "offsets": {
+      "label": "Offsety",
+      "help": "Pokaż/ukryj obliczoną geometrię offsetów."
+    },
+    "originOffset": {
+      "label": "Przesunięcie punktu zerowego",
+      "help": "Ustaw nowy punkt zerowy X/Y. Kliknij „Zastosuj punkt zerowy”, aby zapisać tę pozycję jako (0,0)."
+    },
+    "pads": {
+      "label": "Pady"
+    },
+    "passes": {
+      "label": "Liczba przejść",
+      "help": "Liczba przejść offsetu. Więcej przejść zdejmuje więcej miedzi, ale trwa dłużej."
+    },
+    "peckDepth": {
+      "label": "Głębokość pecku",
+      "help": "Głębokość jednego zagłębienia przed odjazdem na usunięcie wióra. 0 wierci jednym ruchem."
+    },
+    "plungeRate": {
+      "label": "Posuw zagłębiania",
+      "help": "Prędkość zagłębiania narzędzia w materiał. Zwykle wolniejsza niż posuw."
+    },
+    "pocketStrategy": {
+      "help": "Sposób czyszczenia kieszeni: offsety koncentryczne lub raster w liniach prostych.",
+      "label": "Strategia kieszeni",
+      "options": {
+        "offset": "Offsety koncentryczne",
+        "raster": "Raster"
+      }
+    },
+    "postProcessor": {
+      "label": "Postprocesor",
+      "help": "Ustawienia sterownika CNC: zapis G-code i wartości początkowe. Część ustawień może być zablokowana."
+    },
+    "preprocessed": {
+      "label": "Wstępnie przetworzone",
+      "help": "Pokazuje geometrię po scaleniu, ale przed rekonstrukcją łuków."
+    },
+    "previews": {
+      "label": "Podglądy",
+      "help": "Pokaż/ukryj podglądy ścieżek narzędzia."
+    },
+    "rapidFeed": {
+      "label": "Posuw szybki",
+      "help": "Posuw (mm/min) dla ruchów szybkich G0 (przejazdy i bezpieczne Z)."
+    },
+    "rasterAngle": {
+      "help": "Kąt linii rastra. 0° poziomo, 90° pionowo, 45° na skos.",
+      "label": "Kąt rastra"
+    },
+    "rasterBidirectional": {
+      "help": "Gdy zaznaczone, narzędzie tnie w obu kierunkach. Gdy odznaczone — podnosi i wraca (tylko współbieżnie).",
+      "label": "Raster dwukierunkowy"
+    },
+    "regions": {
+      "label": "Obszary"
+    },
+    "reliefBoundaryMm": {
+      "label": "Rozszerzenie granicy",
+      "help": "Jak daleko za sylwetką kończy się brzeg. Używane przez Zawiń i Przedłuż."
+    },
+    "reliefBoundaryMode": {
+      "label": "Granica sylwetki",
+      "help": "Co dzieje się na krawędzi modelu. Zatrzymaj zostawia otaczający materiał, Zawiń tworzy ściankę w dół, Przedłuż tnie dalej o zadany odcinek.",
+      "options": {
+        "stop": "Zatrzymaj na krawędzi modelu",
+        "rollover": "Zawiń za krawędź (ścianka)",
+        "extend": "Przedłuż za krawędź (+mm)"
+      }
+    },
+    "reliefCellSize": {
+      "label": "Rozmiar komórki siatki",
+      "help": "Rozstaw siatki próbkowania w mm. Puste: wyliczany z rozmiaru modelu.",
+      "placeholder": "Auto"
+    },
+    "reliefCornerRadius": {
+      "label": "Promień naroża",
+      "help": "Promień naroża frezu bull-nose. Pomijany dla kulowych i płaskich."
+    },
+    "reliefCrossFinish": {
+      "label": "Krzyżowe wykończenie",
+      "help": "Dodaje drugie przejście wykończeniowe pod kątem 90 stopni. Około dwa razy dłużej, lepsze krzywizny."
+    },
+    "reliefDepth": {
+      "label": "Głębokość rzeźbienia",
+      "placeholder": "Auto",
+      "help": "Całkowita głębokość rzeźbienia. Puste: wysokość modelu."
+    },
+    "reliefDepthMapping": {
+      "label": "Mapowanie głębokości",
+      "help": "Skalowane dopasowuje wysokość modelu do głębokości. Dosłowne zachowuje rzeczywiste milimetry.",
+      "options": {
+        "scaled": "Skalowane do głębokości (relief artystyczny)",
+        "literal": "Rzeczywista wysokość modelu (część wymiarowa)"
+      }
+    },
+    "reliefFinishStepoverPct": {
+      "label": "Nachodzenie wykończeniowe",
+      "help": "Krok boczny wykończenia w procentach średnicy narzędzia. Mniej: gładziej i wolniej."
+    },
+    "reliefGridMaxDim": {
+      "label": "Auto. rozdzielczość siatki",
+      "help": "Limit dłuższego boku siatki. Więcej: drobniejsze szczegóły, dłuższe liczenie."
+    },
+    "reliefInvert": {
+      "label": "Odwróć (forma)",
+      "help": "Wycina negatyw modelu, czyli formę."
+    },
+    "reliefMaskUncovered": {
+      "label": "Ogranicz do obrysu modelu",
+      "help": "Tnie tylko tam, gdzie jest model."
+    },
+    "reliefMinSegmentLength": {
+      "label": "Min. odcinek zgrubny",
+      "help": "Pomija krótsze odcinki obróbki zgrubnej."
+    },
+    "reliefMode": {
+      "label": "Przejście",
+      "options": {
+        "roughing": "Obróbka zgrubna",
+        "finishing": "Wykończenie",
+        "both": "Obie (jedno narzędzie)"
+      },
+      "help": "Obróbka zgrubna zdejmuje warstwy, wykończenie skanuje powierzchnię. Obie wykonują się kolejno tym samym narzędziem."
+    },
+    "reliefRasterAxis": {
+      "label": "Kierunek rastra",
+      "help": "Kierunek przejść. Prowadź je w poprzek długich szczegółów modelu.",
+      "options": {
+        "x": "Wzdłuż X",
+        "y": "Wzdłuż Y"
+      }
+    },
+    "reliefRoughStepdown": {
+      "label": "Zagłębienie zgrubne",
+      "help": "Głębokość Z na warstwę zgrubną."
+    },
+    "reliefRoughStepoverPct": {
+      "label": "Nachodzenie zgrubne",
+      "help": "Krok boczny obróbki zgrubnej w procentach średnicy narzędzia."
+    },
+    "reliefRoughStock": {
+      "label": "Naddatek na wykończenie",
+      "help": "Naddatek dla przejścia wykończeniowego."
+    },
+    "reliefSimplifyTolerance": {
+      "label": "Upraszczanie ścieżek",
+      "help": "Największe odchylenie przy prostowaniu ścieżek. Większe: mniejszy G-code."
+    },
+    "reliefSkipFloor": {
+      "label": "Pomiń płaskie dno",
+      "help": "Pomija przejście po płaskim dnie."
+    },
+    "reliefStartDepth": {
+      "label": "Głębokość startowa",
+      "help": "Głębokość powierzchni, od której zaczyna się relief."
+    },
+    "reliefToolShape": {
+      "label": "Kształt ostrza",
+      "help": "Kształt końcówki narzędzia: kulowa najlepiej oddaje krzywizny, płaska jest szybsza na płytkim reliefie.",
+      "options": {
+        "ball": "Kulowa",
+        "flat": "Płaska",
+        "bull": "Bull-nose (promień naroża)"
+      }
+    },
+    "resetRotation": {
+      "label": "Resetuj obrót",
+      "help": "Resetuje obrót płytki do 0 bez zmiany punktu zerowego."
+    },
+    "resetUnsaved": {
+      "label": "Cofnij niezapisane zmiany",
+      "help": "Odrzuca niezapisane zmiany przesunięcia i wraca do ostatniego zapisanego punktu zerowego."
+    },
+    "retractHeight": {
+      "label": "Wysokość wycofania",
+      "help": "Wysokość wycofania między otworami. Powinna omijać płytkę, ale nie przedłużać przejazdów."
+    },
+    "rolandZMode": {
+      "help": "Tryb 3D używa interpolacji XYZ. Tryb 2.5D używa PU/PD na stałej głębokości."
+    },
+    "rotaryAxis": {
+      "label": "Oś obrotowa maszyny"
+    },
+    "rotaryBlankDiameter": {
+      "label": "Średnica półfabrykatu"
+    },
+    "rotaryCellSize": {
+      "label": "Rozmiar komórki siatki"
+    },
+    "rotaryChuckEndMm": {
+      "label": "Offset od strony uchwytu"
+    },
+    "rotaryChuckEndMode": {
+      "label": "Granica od strony uchwytu"
+    },
+    "rotaryCornerRadius": {
+      "label": "Promień naroża"
+    },
+    "rotaryDepth": {
+      "label": "Głębokość rzeźbienia"
+    },
+    "rotaryFinishPattern": {
+      "label": "Wzorzec wykończenia"
+    },
+    "rotaryFinishStepoverPct": {
+      "label": "Nachodzenie wykończeniowe"
+    },
+    "rotaryGridMaxDim": {
+      "label": "Auto. rozdzielczość siatki"
+    },
+    "rotaryHoldingMode": {
+      "label": "Mocowanie"
+    },
+    "rotaryKinematics": {
+      "label": "Kinematyka obrotowa"
+    },
+    "rotaryMinRadius": {
+      "label": "Minimalny promień"
+    },
+    "rotaryMode": {
+      "label": "Przejście"
+    },
+    "rotaryRoughAxis": {
+      "label": "Kierunek zgrubny"
+    },
+    "rotaryRoughStepdown": {
+      "label": "Zagłębienie zgrubne"
+    },
+    "rotaryRoughStepoverPct": {
+      "label": "Nachodzenie zgrubne"
+    },
+    "rotaryRoughStock": {
+      "label": "Naddatek na wykończenie"
+    },
+    "rotaryStockShape": {
+      "label": "Przekrój materiału"
+    },
+    "rotaryTailEndMm": {
+      "label": "Offset od strony konika"
+    },
+    "rotaryTailEndMode": {
+      "label": "Granica od strony konika"
+    },
+    "rotaryToolShape": {
+      "label": "Kształt ostrza"
+    },
+    "rulers": {
+      "label": "Linijki",
+      "help": "Pokaż/ukryj linijki wokół obszaru roboczego."
+    },
+    "safeZ": {
+      "label": "Bezpieczne Z",
+      "help": "Bezpieczna wysokość szybkich ruchów i wymiany narzędzi (G0). Musi omijać wszystkie zaciski."
+    },
+    "spindleDwell": {
+      "help": "Czas oczekiwania w sekundach. Potrzebny przy wrzecionach o dużej bezwładności.",
+      "label": "Postój po starcie wrzeciona"
+    },
+    "spindleSpeed": {
+      "label": "Obroty wrzeciona",
+      "help": "Obroty wrzeciona (RPM). Wyższe obroty dla mniejszych narzędzi."
+    },
+    "spotDepth": {
+      "help": "Głębokość otworu prowadzącego.",
+      "label": "Głębokość nawiercania"
+    },
+    "spotDrill": {
+      "help": "Płytki otwór prowadzący przed właściwym wierceniem. Poprawia dokładność.",
+      "label": "Nawiercanie"
+    },
+    "stencilAddRegHoles": {
+      "help": "Generuje 4 otwory pozycjonujące poza obrysem płytki."
+    },
+    "stencilExcludeDrillPads": {
+      "help": "Usuwa apertury szablonu nad otworami przelotowymi, żeby pasta nie wpadała do otworów."
+    },
+    "stencilExportPadding": {
+      "help": "Fizyczny margines (mm) wokół geometrii szablonu w eksportowanym SVG."
+    },
+    "stencilIgnoreRegions": {
+      "help": "Ignoruje duże wylewki i ścieżki, zostawiając apertury tylko dla padów elementów."
+    },
+    "stencilOffset": {
+      "help": "Kurczy (ujemne) lub powiększa (dodatnie) apertury szablonu. -0,05 mm to częsta wartość zapobiegająca mostkom pasty."
+    },
+    "stencilRegDiameter": {
+      "help": "Fizyczna średnica kołków pozycjonujących."
+    },
+    "stencilRegMargin": {
+      "help": "Odległość otworów pozycjonujących od obrysu płytki."
+    },
+    "stepOver": {
+      "label": "Nachodzenie",
+      "help": "Procent średnicy narzędzia, o jaki kolejne przejścia nachodzą. 50% to dobry punkt startowy."
+    },
+    "tabHeight": {
+      "label": "Wysokość mostka",
+      "help": "Grubość mostka. Wartość -0,5 mm przy cięciu -1,8 mm zostawia mostek 0,5 mm."
+    },
+    "tabWidth": {
+      "label": "Szerokość mostka",
+      "help": "Długość każdego mostka w mm."
+    },
+    "tabs": {
+      "label": "Liczba mostków",
+      "help": "Liczba mostków pozostawionych, aby płytka trzymała się arkusza."
+    },
+    "tool": {
+      "label": "Narzędzie",
+      "help": "Wybierz narzędzie z biblioteki. Jego średnica będzie używana w obliczeniach."
+    },
+    "toolDiameter": {
+      "label": "Średnica narzędzia",
+      "help": "Średnica cięcia narzędzia. Dla izolacji i grawerowania V-bitem jest to efektywna szerokość na zadanej głębokości."
+    },
+    "traces": {
+      "label": "Ścieżki"
+    },
+    "travelZ": {
+      "label": "Z przejazdów",
+      "help": "Wysokość nad powierzchnią płytki (Z=0), na której narzędzie przejeżdża między ścieżkami."
+    },
+    "vbitAngle": {
+      "help": "Kąt wierzchołkowy V-bita (zwykle 60, 90 lub 120°). Wpływa na szerokość cięcia przy danej głębokości.",
+      "label": "Kąt V-bitu"
+    },
+    "vcarveCornerAngle": {
+      "label": "Próg naroża"
+    },
+    "vcarveMinChainLength": {
+      "label": "Min. długość ścieżki"
+    },
+    "vcarveStartDepth": {
+      "help": "Offset głębokości startowej. Użyj, aby grawerować poniżej dna istniejącej kieszeni.",
+      "label": "Głębokość startowa"
+    },
+    "verboseDebug": {
+      "label": "Szczegółowy debug",
+      "help": "Pokaż rozszerzone komunikaty debugowania w dzienniku i konsoli."
+    },
+    "wireframe": {
+      "label": "Szkielet",
+      "help": "Rysuj geometrię jako cienkie obrysy zamiast wypełnień."
+    },
+    "patternStartAngle": {
+      "label": "Kąt startu"
+    },
+    "patternMirror": {
+      "options": {
+        "horizontal": "Poziomo",
+        "vertical": "Pionowo",
+        "none": "Brak",
+        "both": "Obie osie"
+      },
+      "label": "Odbicie"
+    },
+    "svgGrouping": {
+      "options": {
+        "group": "Grupa",
+        "none": "Brak",
+        "layer": "Warstwa",
+        "color": "Kolor"
+      },
+      "label": "Grupowanie SVG"
+    },
+    "coolant": {
+      "options": {
+        "none": "Brak",
+        "mist": "Mgła",
+        "flood": "Zalewanie"
+      },
+      "label": "Chłodzenie",
+      "help": "Chłodzenie włączane na początku programu i wyłączane na końcu (zwykle M7/M8 i M9). Brak zostawia je operatorowi."
+    },
+    "toolLengthCompMode": {
+      "options": {
+        "none": "Brak",
+        "table": "Tabela narzędzi sterownika (G43 Hn)",
+        "table-implicit": "Tabela narzędzi, H z T (Tn M06 G43)",
+        "probe": "Pomiar przy wymianie (makro sterownika)"
+      },
+      "help": "Skąd sterownik bierze długość narzędzia po wymianie. Brak: niczego nie zapisuje, Z zerujesz ręcznie na nowym narzędziu.",
+      "label": "Korekcja długości narzędzia"
+    },
+    "bottomLeft": {
+      "label": "Lewy dół",
+      "help": "Podgląd punktu zerowego w lewym dolnym rogu obrysu płytki."
+    },
+    "drillMultiTool": {
+      "label": "Wiercenie wieloma narzędziami",
+      "help": "Przypisuje strategię, narzędzie i numer T do każdego wiersza tabeli wierceń."
+    },
+    "drillPointComp": {
+      "label": "Wierć głębiej o stożek wiertła",
+      "help": "Czubek wiertła jest stożkiem, więc przy głębokości równej grubości płytki na spodzie zostaje za mały otwór. Ta opcja wierci głębiej o wysokość stożka (1 mm: 0,3 mm, 3,175 mm: 0,95 mm), aby otwór wyszedł pełną średnicą. Działa tylko, gdy głębokość jest co najmniej równa grubości materiału. Pod płytką musi być podkładka."
+    },
+    "drillMultiDepth": {
+      "label": "Frezowanie wielowarstwowe",
+      "help": "Frezuj większe otwory na kilku poziomach Z zamiast jednym przejściem. Łagodniejsze dla małych frezów."
+    },
+    "drillEntryType": {
+      "label": "Sposób wejścia",
+      "help": "Jak narzędzie wchodzi w większy otwór. Helisa schodzi spiralą; pionowe wymaga frezu tnącego w środku.",
+      "options": {
+        "helix": "Helisa (spirala)",
+        "plunge": "Pionowe"
+      }
+    },
+    "showToolpaths": {
+      "label": "Pokaż ścieżki",
+      "help": "Rysuj ruchy programu. Przełączniki poniżej wybierają rodzaje."
+    },
+    "colorPerPass": {
+      "help": "Nadaje każdemu przejściu inny kolor. Przydatne w programach, które przypisują ustawienia do kolorów.",
+      "label": "Osobny kolor dla każdego przejścia"
+    },
+    "heatManagement": {
+      "label": "Zarządzanie ciepłem",
+      "help": "Zmienia kolejność przejść, aby kolejne cięcia nie sąsiadowały i materiał mógł ostygnąć.",
+      "options": {
+        "off": "Wyłączone",
+        "standard": "Standardowe"
+      }
+    },
+    "stockMode": {
+      "options": {
+        "off": "Wyłączone",
+        "ghost": "Przezroczysty",
+        "solid": "Pełny"
+      },
+      "label": "Sposób pokazania materiału",
+      "help": "Wyłączone pomija usuwanie materiału. Przezroczysty pokazuje cięcia wewnątrz."
+    },
+    "language": {
+      "label": "Język"
+    },
+    "theme": {
+      "label": "Motyw",
+      "options": {
+        "dark": "Ciemny",
+        "light": "Jasny",
+        "hc-dark": "Ciemny (wysoki kontrast)",
+        "hc-light": "Jasny (wysoki kontrast)"
+      }
+    },
+    "activeProfile": {
+      "options": {
+        "generic": "Ogólny"
+      }
+    },
+    "reverseCutOrder": {
+      "label": "Odwróć kolejność cięcia"
+    },
+    "layerColors": {
+      "label": "Kolory warstw"
+    },
+    "lineNumbers": {
+      "label": "Numery linii (N)",
+      "help": "Dodaje numery linii (N10, N20…). Widoczne tylko, gdy sterownik je obsługuje."
+    },
+    "lineNumberStep": {
+      "label": "Krok numerów linii",
+      "help": "Odstęp między numerami linii. Krok 10 daje N10, N20, N30…"
+    },
+    "arcResolution": {
+      "label": "Rozdzielczość łuków",
+      "help": "Ten postprocesor nie zna łuków, więc są zapisywane krótkimi odcinkami. Liczba punktów na mm łuku: 10 to punkt co 0,1 mm."
+    },
+    "mirrorGeometry": {
+      "help": "Odbija geometrię pliku. Przydatne przy dolnej warstwie miedzi.",
+      "label": "Odbicie geometrii"
+    },
+    "thickness": {
+      "label": "Grubość materiału",
+      "help": "Całkowita grubość materiału. Używana do obliczenia głębokości wycinania."
+    },
+    "thicknessCopper": {
+      "label": "Grubość miedzi",
+      "help": "Grubość folii miedzianej, zwykle 0,035 mm (1 oz). Używana do podpowiedzi głębokości izolacji."
+    },
+    "width": {
+      "label": "Szerokość",
+      "help": "Szerokość materiału wzdłuż X."
+    },
+    "length": {
+      "label": "Długość",
+      "help": "Długość materiału wzdłuż Y."
+    },
+    "margin": {
+      "label": "Margines dopasowania",
+      "help": "Odstęp wokół geometrii przy Dopasuj do obiektu."
+    },
+    "material": {
+      "label": "Materiał",
+      "help": "Rodzaj materiału. Używany do podpowiedzi posuwów i obrotów; nie zmienia współrzędnych.",
+      "options": {
+        "plywood": "Sklejka",
+        "hardwood": "Twarde drewno",
+        "softwood": "Miękkie drewno",
+        "acrylic": "Akryl",
+        "aluminum": "Aluminium (miękkie)",
+        "foam": "Pianka / płyta modelarska",
+        "custom": "Własny"
+      }
+    },
+    "zeroReference": {
+      "label": "Punkt odniesienia Z",
+      "help": "Gdzie leży Z0. „Powierzchnia materiału”: zerujesz na górze materiału; „Stół maszyny”: zerujesz na stole i od niego liczone są głębokości.",
+      "options": {
+        "material": "Powierzchnia materiału (góra)",
+        "bed": "Stół maszyny"
+      }
+    },
+    "vacuum": {
+      "label": "Odkurzacz",
+      "help": "Włącza odciąg na początku programu i wyłącza na końcu, kodami danego postprocesora."
+    },
+    "optimizeToolpath": {
+      "label": "Optymalizuj ścieżki",
+      "help": "Zmienia kolejność i upraszcza gotowe ścieżki, aby skrócić przejazdy. Wyłącz, aby zachować kolejność generowania."
+    },
+    "stockMaterial": {
+      "options": {
+        "auto": "Auto",
+        "plain": "Zwykły",
+        "pcb": "PCB (miedź na FR-4)",
+        "wood": "Drewno",
+        "aluminium": "Aluminium"
+      },
+      "label": "Materiał",
+      "help": "Wygląd materiału. Auto wybiera PCB dla programów z EasyTrace5000. Na PCB cięcie głębsze niż 35 µm odsłania FR-4, więc widać pozostawioną miedź."
+    },
+    "toolNumber": {
+      "label": "Numer narzędzia",
+      "help": "Słowo T, które otrzyma sterownik. Bez zmieniacza narzędzi można zostawić 1."
+    },
+    "vbitTipRadius": {
+      "label": "Promień końcówki",
+      "help": "Promień na samym czubku narzędzia. 0 to idealne ostrze; prawdziwe ma zwykle mały promień lub spłaszczenie."
+    },
+    "synthetosWorkOffset": {
+      "label": "Układ współrzędnych"
+    },
+    "fanucWorkOffset": {
+      "label": "Układ współrzędnych"
+    },
+    "fanucProgramNumber": {
+      "label": "Numer programu (O)"
+    },
+    "fanucProgramName": {
+      "label": "Nazwa programu (komentarz w linii O)"
+    },
+    "fanucRotaryUnwind": {
+      "label": "Pozycja osi obrotowej na końcu"
+    },
+    "winpcProgramName": {
+      "label": "Nazwa programu (linia %)"
+    },
+    "winpcFeedUnit": {
+      "label": "Jednostka posuwu"
+    },
+    "winpcAuxOutput": {
+      "label": "Odkurzacz / wyjście pomocnicze",
+      "options": {
+        "none": "Niepodłączone"
+      }
+    },
+    "patternType": {
+      "label": "Typ szyku",
+      "options": {
+        "grid": "Siatka prostokątna",
+        "hex": "Sześciokątny",
+        "radial": "Promieniowy",
+        "linear": "Liniowy"
+      }
+    },
+    "patternRows": {
+      "label": "Wiersze"
+    },
+    "patternCols": {
+      "label": "Kolumny"
+    },
+    "patternSpacingX": {
+      "label": "Odstęp X"
+    },
+    "patternSpacingY": {
+      "label": "Odstęp Y"
+    },
+    "patternCount": {
+      "label": "Liczba"
+    },
+    "patternRadius": {
+      "label": "Promień"
+    },
+    "patternEndAngle": {
+      "label": "Kąt końcowy"
+    },
+    "patternRotateInstances": {
+      "label": "Obracaj kopie na zewnątrz"
+    },
+    "patternLinearAngle": {
+      "label": "Kąt szyku"
+    },
+    "rapids": {
+      "label": "Szybkie (G0)"
+    },
+    "feeds": {
+      "label": "Robocze (G1)"
+    },
+    "plunges": {
+      "label": "Zagłębienia (G1 w dół Z)"
+    },
+    "arcsCw": {
+      "label": "Łuki zgodne z zegarem (G2)"
+    },
+    "arcsCcw": {
+      "label": "Łuki przeciwne do zegara (G3)"
+    },
+    "cycles": {
+      "label": "Cykle stałe (G73-G89)"
+    },
+    "machineMoves": {
+      "label": "Układ maszyny (G53, G28, G30)"
+    },
+    "maxFeed": {
+      "label": "Maks. posuw",
+      "help": "Największa prędkość robocza maszyny niezależnie od słowa F."
+    },
+    "acceleration": {
+      "label": "Przyspieszenie",
+      "help": "Jak szybko maszyna zmienia prędkość, jak $120-$122 w Grbl. 0: pełny posuw przez cały ruch."
+    },
+    "junctionDeviation": {
+      "label": "Odchyłka na narożach",
+      "help": "Jak bardzo naroże może się zaokrąglić, jak $11 w Grbl: mniej to wolniejsze naroża."
+    },
+    "lookahead": {
+      "label": "Wyprzedzanie",
+      "help": "Liczba bloków planowanych z góry. 0 planuje cały program."
+    },
+    "dwellUnit": {
+      "label": "P w postoju oznacza",
+      "help": "Jednostka słowa P w postoju. Większość sterowników czyta sekundy, Fanuc milisekundy.",
+      "options": {
+        "s": "Sekundy",
+        "ms": "Milisekundy (Fanuc)"
+      }
+    },
+    "stockMinX": {
+      "help": "Materiał poza cięciami w stronę -X, w mm. Wartość ujemna go przycina."
+    },
+    "stockMaxX": {
+      "help": "Materiał poza cięciami w stronę +X, w mm. Wartość ujemna go przycina."
+    },
+    "stockMinY": {
+      "help": "Materiał poza cięciami w stronę -Y, w mm. Wartość ujemna go przycina."
+    },
+    "stockMaxY": {
+      "help": "Materiał poza cięciami w stronę +Y, w mm. Wartość ujemna go przycina."
+    },
+    "stockMinZ": {
+      "label": "Zapas od spodu",
+      "help": "Ile mm materiału zostaje pod najgłębszym cięciem. 0: spód płytki leży na głębokości najgłębszego cięcia, więc najgłębsze otwory są na wylot. Wartość dodatnia: grubsza płytka, otwory nie przechodzą. Wartość ujemna: o tyle najgłębsze cięcie wychodzi pod płytkę. Zmienia tylko symulację, nie G-code."
+    },
+    "stockMaxZ": {
+      "label": "Zapas od góry",
+      "help": "Ile mm materiału leży nad powierzchnią płytki (Z0). Przy gotowym laminacie zostaw 0. Wpisz więcej tylko wtedy, gdy materiał wystaje ponad Z0. Zmienia tylko symulację, nie G-code."
+    },
+    "stockDetail": {
+      "label": "Szczegółowość materiału",
+      "help": "Większa pokazuje mniejsze elementy, ale zajmuje więcej pamięci i czasu. Wysoka pasuje do izolacji PCB i może użyć około 400 MB.",
+      "options": {
+        "low": "Niska",
+        "medium": "Średnia",
+        "high": "Wysoka"
+      }
+    },
+    "hideTool": {
+      "label": "Ukryj narzędzie",
+      "help": "Pokazuj materiał i ścieżki bez narzędzia."
+    }
+  },
+  "messages": {
+    "gcodeCheck": {
+      "arcFixed": "Łuk w linii {line}: błąd promienia {delta} mm, poprawiony (GRBL error:33)",
+      "arcRejected": "Linia {line}: GRBL odrzuci łuk {word} (error:33), błąd promienia {delta} mm",
+      "rapidAtDepth": "Linia {line}: G0 XY {distance} mm przy Z={z} (ryzyko przeciągnięcia frezu)",
+      "fixes": "auto-naprawa łuków: {count}",
+      "errors": "błędy: {count}",
+      "warnings": "ostrzeżenia: {count}",
+      "summary": "Kontrola G-code: {parts}",
+      "ok": "G-code OK (walidacja GRBL)",
+      "blocked": "Sterownik odrzuciłby ten program (błędów: {count})"
+    },
+    "drill": {
+      "undersized": {
+        "one": "Otwór {hole} mm ({count} szt.): brak pasującego narzędzia, {tool} mm zostawi go za małym",
+        "few": "Otwory {hole} mm ({count} szt.): brak pasującego narzędzia, {tool} mm zostawi je za małe",
+        "many": "Otwory {hole} mm ({count} szt.): brak pasującego narzędzia, {tool} mm zostawi je za małe",
+        "other": "Otwory {hole} mm ({count} szt.): brak pasującego narzędzia, {tool} mm zostawi je za małe"
+      },
+      "millPaths": {
+        "one": "{count} ścieżka frezowania",
+        "few": "{count} ścieżki frezowania",
+        "many": "{count} ścieżek frezowania",
+        "other": "{count} ścieżek frezowania"
+      },
+      "toolingChanged": "Narzędzia do wiercenia zmieniły się po generowaniu. Wygeneruj ponownie przed eksportem.",
+      "recovered": {
+        "one": "Odzyskano {count} otwór",
+        "few": "Odzyskano {count} otwory",
+        "many": "Odzyskano {count} otworów",
+        "other": "Odzyskano {count} otworów"
+      },
+      "recoverySkipped": "Pominięto kształty złożone",
+      "multiToolOn": "Wiercenie wieloma narzędziami włączone: przypisz narzędzie do każdego wiersza.",
+      "multiToolOff": "Wiercenie jednym narzędziem: narzędzie operacji wykonuje wszystkie otwory.",
+      "modeMilling": "Przełączono na frezowanie",
+      "modePecking": "Przełączono na wiercenie",
+      "completeTooling": "Uzupełnij narzędzia do wiercenia przed generowaniem.",
+      "allSkipped": "Wszystkie wiersze są pominięte, nic nie zostałoby wycięte.",
+      "missingDiameter": "Brak średnicy narzędzia lub wartość 0 dla {sizes}.",
+      "missingNumber": "Podaj numer narzędzia (T#) dla {sizes}.",
+      "squareAsHole": "Kwadrat ({size:mm}) potraktowano jako okrągły otwór",
+      "rectangleRejected": "Odrzucono prostokąt ({width} x {height:mm}): do otworów użyj okręgów lub owali",
+      "shapeRejected": "Odrzucono kształt {type}: wiercenie obsługuje tylko okręgi i owale",
+      "laserMarks": {
+        "one": "Wygenerowano {count} znacznik otworu",
+        "few": "Wygenerowano {count} znaczniki otworów",
+        "many": "Wygenerowano {count} znaczników otworów",
+        "other": "Wygenerowano {count} znaczników otworów"
+      },
+      "peckPositions": {
+        "one": "{count} punkt wiercenia",
+        "few": "{count} punkty wiercenia",
+        "many": "{count} punktów wiercenia",
+        "other": "{count} punktów wiercenia"
+      },
+      "features": {
+        "one": "{count} element",
+        "few": "{count} elementy",
+        "many": "{count} elementów",
+        "other": "{count} elementów"
+      },
+      "generated": {
+        "one": "Wygenerowano {detail}, {count} grupa narzędzi",
+        "few": "Wygenerowano {detail}, {count} grupy narzędzi",
+        "many": "Wygenerowano {detail}, {count} grup narzędzi",
+        "other": "Wygenerowano {detail}, {count} grup narzędzi"
+      },
+      "withWarnings": {
+        "one": "{message}, {count} ostrzeżenie",
+        "few": "{message}, {count} ostrzeżenia",
+        "many": "{message}, {count} ostrzeżeń",
+        "other": "{message}, {count} ostrzeżeń"
+      },
+      "noToolSkipped": {
+        "one": "{feature}: pominięto {count} element, brak przypisanego narzędzia",
+        "few": "{feature}: pominięto {count} elementy, brak przypisanego narzędzia",
+        "many": "{feature}: pominięto {count} elementów, brak przypisanego narzędzia",
+        "other": "{feature}: pominięto {count} elementów, brak przypisanego narzędzia"
+      },
+      "pointDepth": "Otwory przelotowe są głębsze o {depth:mm} na stożek wiertła, aby wyszły pełną średnicą."
+    },
+    "board": {
+      "originTopRight": "Podgląd: zero w prawym górnym rogu płytki (niezapisane)",
+      "cannotTopRight": "Nie można ustawić prawego górnego rogu: płytka nie jest wczytana",
+      "rotationSet": "Ustawiono obrót płytki: {angle:°}",
+      "rotationReset": "Zresetowano obrót płytki (pozycja bez zmian)",
+      "mirrorXOn": "Włączono odbicie poziome",
+      "mirrorXOff": "Wyłączono odbicie poziome",
+      "mirrorYOn": "Włączono odbicie pionowe",
+      "mirrorYOff": "Wyłączono odbicie pionowe",
+      "originCenter": "Podgląd: punkt zerowy na środku płytki (niezapisany)",
+      "cannotCenter": "Nie można wyśrodkować: brak obrysu płytki",
+      "originBottomLeft": "Podgląd: punkt zerowy w lewym dolnym rogu (niezapisany)",
+      "cannotBottomLeft": "Nie można ustawić lewego dolnego rogu: brak obrysu płytki"
+    },
+    "files": {
+      "notMilled": "Pominięto warstwy, których się nie frezuje: {files}",
+      "warningCount": {
+        "one": "{count} ostrzeżenie",
+        "few": "{count} ostrzeżenia",
+        "many": "{count} ostrzeżeń",
+        "other": "{count} ostrzeżeń"
+      },
+      "loadFailed": "Nie udało się wczytać {file}: {error}",
+      "unsupportedType": "Nieobsługiwany typ pliku: .{ext}",
+      "readFailed": "Nie udało się odczytać {file}: {error}",
+      "stlParseError": "Błąd odczytu STL: {errors}",
+      "parseError": "Błąd odczytu: {errors}",
+      "stlLoaded": "Wczytano {file}: {triangles} trójkątów, wysokość modelu {height:mm}",
+      "stlLoadedMeshes": "Wczytano {file}: {triangles} trójkątów w {count} siatkach, wysokość modelu {height:mm}",
+      "plotterError": "Błąd przetwarzania geometrii: {error}",
+      "svgImported": {
+        "one": "Zaimportowano {file}: {count} kształt",
+        "few": "Zaimportowano {file}: {count} kształty",
+        "many": "Zaimportowano {file}: {count} kształtów",
+        "other": "Zaimportowano {file}: {count} kształtów"
+      },
+      "readFailedShort": "Nie udało się odczytać pliku",
+      "readFailedNamed": "Nie udało się odczytać {file}",
+      "loadedPrimitives": {
+        "one": "Wczytano {file}: {count} element",
+        "few": "Wczytano {file}: {count} elementy",
+        "many": "Wczytano {file}: {count} elementów",
+        "other": "Wczytano {file}: {count} elementów"
+      },
+      "processingError": "Błąd przetwarzania {file}: {error}",
+      "dropSkipped": {
+        "one": "Pominięto {count} plik, którego program nie obsługuje.",
+        "few": "Pominięto {count} pliki, których program nie obsługuje.",
+        "many": "Pominięto {count} plików, których program nie obsługuje.",
+        "other": "Pominięto {count} plików, których program nie obsługuje."
+      },
+      "dropNothing": "Brak plików do wczytania.",
+      "dropFailed": {
+        "one": "Wczytano {count} plik, nie udało się wczytać {failed}. Szczegóły w dzienniku.",
+        "few": "Wczytano {count} pliki, nie udało się wczytać {failed}. Szczegóły w dzienniku.",
+        "many": "Wczytano {count} plików, nie udało się wczytać {failed}. Szczegóły w dzienniku.",
+        "other": "Wczytano {count} plików, nie udało się wczytać {failed}. Szczegóły w dzienniku."
+      },
+      "dropWarnings": {
+        "one": "Wczytano {count} plik, {warnings}. Szczegóły w dzienniku.",
+        "few": "Wczytano {count} pliki, {warnings}. Szczegóły w dzienniku.",
+        "many": "Wczytano {count} plików, {warnings}. Szczegóły w dzienniku.",
+        "other": "Wczytano {count} plików, {warnings}. Szczegóły w dzienniku."
+      },
+      "dropLoaded": {
+        "one": "Wczytano {count} plik.",
+        "few": "Wczytano {count} pliki.",
+        "many": "Wczytano {count} plików.",
+        "other": "Wczytano {count} plików."
+      },
+      "dropSuccess": {
+        "one": "Wczytano {count} plik.",
+        "few": "Wczytano {count} pliki.",
+        "many": "Wczytano {count} plików.",
+        "other": "Wczytano {count} plików."
+      },
+      "drillsGuessed": {
+        "one": "Wczytano {file}: {count} otwór (format odgadnięty!)",
+        "few": "Wczytano {file}: {count} otwory (format odgadnięty!)",
+        "many": "Wczytano {file}: {count} otworów (format odgadnięty!)",
+        "other": "Wczytano {file}: {count} otworów (format odgadnięty!)"
+      },
+      "unknownOperationType": "Nieznany typ operacji: {type}",
+      "invalidType": "Nieprawidłowy typ pliku dla {type}. Oczekiwano: {extensions}",
+      "programLoaded": "Otwarto {file}: {moves}",
+      "programListed": "Dodano {file} do listy plików",
+      "programClosed": "Zamknięto {file}",
+      "pasteRefused": "Nie udało się odczytać schowka. Wklej przez Ctrl+V lub upuść plik.",
+      "pasteEmpty": "Schowek nie zawiera tekstu."
+    },
+    "export": {
+      "rejected": "Kontrola G-code wykryła błędy, eksport zablokowany: {files}",
+      "calculated": {
+        "one": "Ścieżki obliczone, G-code sprawdzony",
+        "few": "Obliczono {count} pliki, G-code sprawdzony",
+        "many": "Obliczono {count} plików, G-code sprawdzony",
+        "other": "Obliczono {count} pliku, G-code sprawdzony"
+      },
+      "noGcode": "Obliczenia nie zwróciły G-code",
+      "nothingToCopy": "Brak wygenerowanego G-code do skopiowania.",
+      "copied": "Skopiowano G-code do schowka!",
+      "copyFailed": "Kopiowanie do schowka nie powiodło się. Sprawdź uprawnienia przeglądarki.",
+      "noneSelected": "Nie wybrano operacji do eksportu.",
+      "producedNothing": "Eksport nie dał żadnego wyniku.",
+      "failed": "Eksport nie powiódł się: {error}",
+      "notReady": "Niegotowe: {files}. Najpierw dokończ etapy każdej operacji.",
+      "noCncOperations": "Nie wybrano operacji CNC do obliczenia",
+      "calculationFailed": "Błąd: {error}",
+      "noneReady": "Żadna operacja nie jest gotowa do eksportu. Najpierw przejdź wszystkie etapy każdej operacji.",
+      "nothingExported": "Nic nie wyeksportowano: {files}",
+      "noFiles": "Nie wygenerowano plików.",
+      "archive": {
+        "one": "{name} ({count} plik)",
+        "few": "{name} ({count} pliki)",
+        "many": "{name} ({count} plików)",
+        "other": "{name} ({count} plików)"
+      },
+      "fileCount": {
+        "one": "{count} plik",
+        "few": "{count} pliki",
+        "many": "{count} plików",
+        "other": "{count} plików"
+      },
+      "exportedSkipped": "Wyeksportowano {written}. Pominięto: {skipped}",
+      "exported": "Wyeksportowano {written}.",
+      "reasonNotReady": "nie obliczono ścieżek",
+      "reasonNoGcode": "nie powstał G-code",
+      "featureLabel": "{operation}: {feature}",
+      "noToolChange": "{post} nie obsługuje wymiany narzędzi, a plik zawiera więcej niż jedno narzędzie. Podziel pliki wiercenia lub nadaj operacjom jeden numer narzędzia.",
+      "toolNumberLimit": "{post} obsługuje numery narzędzi do T{max}, a zadanie używa T{tool}. Użyj niższego numeru.",
+      "toolTableLimit": "Tabela narzędzi {post} obejmuje T1 do T{max}, a zadanie używa T{tool}. Użyj niższego numeru lub ustaw Korekcję długości narzędzia na Brak.",
+      "postNotFound": "Nie znaleziono postprocesora „{post}”",
+      "noToolNumber": "Brak numeru narzędzia w zadaniu: program nie zawiera słowa T.",
+      "spindleCapped": "Obroty {rpm} przekraczają maksimum {post} ({max} obr./min); program ustawi {max} obr./min.",
+      "validationFailed": "Kontrola G-code nie powiodła się: {errors}",
+      "faultLine": "linia {line}: „{text}”",
+      "nonNumeric": "Eksport zablokowany: wartość nieliczbowa w programie w {faults}",
+      "droppedWords": {
+        "one": "Eksport zablokowany: {count} współrzędna lub posuw nie jest liczbą. Wygeneruj operacje ponownie.",
+        "few": "Eksport zablokowany: {count} współrzędne lub posuwy nie są liczbami. Wygeneruj operacje ponownie.",
+        "many": "Eksport zablokowany: {count} współrzędnych lub posuwów nie jest liczbami. Wygeneruj operacje ponownie.",
+        "other": "Eksport zablokowany: {count} współrzędnych lub posuwów nie jest liczbami. Wygeneruj operacje ponownie."
+      },
+      "nonFiniteWord": "Słowo {word} ma wartość {value}: ścieżka zawiera nieprawidłową liczbę.",
+      "zeroFeed": "Posuw wynosi zero w ruchu roboczym.",
+      "belowFloor": "Zadane Z {z:mm} jest poniżej Z0 maszyny ({floor:mm}). Ustaw zero Z na stole lub sprawdź wysokość osi obrotowej.",
+      "feedOverMax": {
+        "one": "Posuw F{feed} przekracza maksimum maszyny F{max}.",
+        "few": "{count} ruchy przekraczają maksymalny posuw maszyny F{max}, pierwszy przy F{feed}.",
+        "many": "{count} ruchów przekracza maksymalny posuw maszyny F{max}, pierwszy przy F{feed}.",
+        "other": "{count} ruchów przekracza maksymalny posuw maszyny F{max}, pierwszy przy F{feed}."
+      },
+      "depthOverMax": {
+        "one": "Z {z:mm} przekracza maksymalną bezpieczną głębokość ({max:mm}). Sprawdź grubość materiału i zero Z.",
+        "few": "{count} ruchy przekraczają maksymalną bezpieczną głębokość ({max:mm}), pierwszy przy Z {z:mm}. Sprawdź grubość materiału i zero Z.",
+        "many": "{count} ruchów przekracza maksymalną bezpieczną głębokość ({max:mm}), pierwszy przy Z {z:mm}. Sprawdź grubość materiału i zero Z.",
+        "other": "{count} ruchów przekracza maksymalną bezpieczną głębokość ({max:mm}), pierwszy przy Z {z:mm}. Sprawdź grubość materiału i zero Z."
+      },
+      "winpcFeedUnit": "Posuwu w mm/s nie można łączyć z calami. Ustaw posuw na mm/min lub jednostki G-code na mm.",
+      "reasonNoGeometry": "brak wygenerowanej geometrii",
+      "reasonNoData": "brak danych z podglądu"
+    },
+    "isolation": {
+      "toolBlocked": {
+        "one": "Frez ⌀{diameter} mm nie wejdzie w {count} przerwę między miedzią (najwęższa {gap} mm). Zostanie niewycięta: użyj mniejszego freza.",
+        "few": "Frez ⌀{diameter} mm nie wejdzie w {count} przerwy między miedzią (najwęższa {gap} mm). Zostaną niewycięte: użyj mniejszego freza.",
+        "many": "Frez ⌀{diameter} mm nie wejdzie w {count} przerw między miedzią (najwęższa {gap} mm). Zostaną niewycięte: użyj mniejszego freza.",
+        "other": "Frez ⌀{diameter} mm nie wejdzie w {count} przerwy między miedzią (najwęższa {gap} mm). Zostaną niewycięte: użyj mniejszego freza."
+      },
+      "toolTight": "Ciasne przerwy: {count} na styk z frezem ⌀{diameter} mm (najwęższa {gap} mm). Ścieżki są."
+    },
+    "operations": {
+      "previewGenerated": "Wygenerowano podgląd",
+      "pathCount": {
+        "one": "{count} ścieżka",
+        "few": "{count} ścieżki",
+        "many": "{count} ścieżek",
+        "other": "{count} ścieżek"
+      },
+      "sourceChanged": "Geometria źródłowa się zmieniła. Wygeneruj offsety ponownie.",
+      "toolChanged": "Narzędzie „{tool}” zmieniło się w bibliotece. Wygeneruj ponownie przed eksportem.",
+      "toolsChanged": {
+        "one": "{count} operacja używa narzędzia zmienionego w bibliotece. Wygeneruj ją ponownie przed eksportem.",
+        "few": "{count} operacje używają narzędzi zmienionych w bibliotece. Wygeneruj je ponownie przed eksportem.",
+        "many": "{count} operacji używa narzędzi zmienionych w bibliotece. Wygeneruj je ponownie przed eksportem.",
+        "other": "{count} operacji używa narzędzi zmienionych w bibliotece. Wygeneruj je ponownie przed eksportem."
+      },
+      "categorySelected": "Kategoria: {category}",
+      "generationFailed": "Generowanie nie powiodło się: {error}",
+      "removed": "Usunięto operację",
+      "paramChanged": "Parametr „{param}” zmienił się po generowaniu. Wygeneruj ponownie przed eksportem.",
+      "machineChanged": "Zmieniono maszynę na {machine}. Wygeneruj ponownie przed eksportem.",
+      "notFound": "Nie znaleziono operacji {id}",
+      "noHandler": "Brak obsługi „{type}”: {error}",
+      "needToolNumber": "Podaj numer narzędzia (słowo T) przed generowaniem. Jeśli maszyna nie ma zmieniacza, wpisz 1.",
+      "generateFirst": "Najpierw wygeneruj geometrię",
+      "previewFailed": "Nie udało się utworzyć podglądu (sprawdź średnicę narzędzia)",
+      "depthWarning": "Cięcie sięga Z {z:mm}, poza maksymalną bezpieczną głębokość ({max:mm}). Sprawdź grubość materiału i zero Z.",
+      "invalidCleared": "Usunięto nieaktualną geometrię. Można generować ponownie.",
+      "stageFailed": "{stage}: błąd: {error}",
+      "staleParams": "Parametry zmieniły się po generowaniu. Wygeneruj ponownie przed eksportem.",
+      "postChanged": "Zmieniono postprocesor na {post}. Praca indeksowana 3+1 wymaga osi obrotowej w stopniach, wygeneruj ponownie.",
+      "transformChanged": "Zmieniono położenie płytki. Oblicz ścieżki ponownie przed eksportem.",
+      "superseded": "Generowanie zastąpione nowszym żądaniem",
+      "cancelled": "Anulowano generowanie, operacja nie została wygenerowana.",
+      "passRoles": {
+        "roughing": "obróbka zgrubna",
+        "finishing": "wykończenie"
+      },
+      "noPaths": "Nie wygenerowano ścieżek",
+      "noGeometry": "Nie wygenerowano geometrii: narzędzie może być za duże",
+      "laserPaths": {
+        "one": "Wygenerowano {count} ścieżkę lasera [{strategy}]",
+        "few": "Wygenerowano {count} ścieżki lasera [{strategy}]",
+        "many": "Wygenerowano {count} ścieżek lasera [{strategy}]",
+        "other": "Wygenerowano {count} ścieżek lasera [{strategy}]"
+      },
+      "offsets": {
+        "one": "Wygenerowano {count} offset",
+        "few": "Wygenerowano {count} offsety",
+        "many": "Wygenerowano {count} offsetów",
+        "other": "Wygenerowano {count} offsetów"
+      },
+      "noEngrave": "Nie znaleziono ani nie wygenerowano ścieżek grawerowania",
+      "engraveGenerated": {
+        "one": "Wygenerowano grawerowanie ({count} ścieżka)",
+        "few": "Wygenerowano grawerowanie ({count} ścieżki)",
+        "many": "Wygenerowano grawerowanie ({count} ścieżek)",
+        "other": "Wygenerowano grawerowanie ({count} ścieżek)"
+      },
+      "pocketOpenPaths": {
+        "one": "Wykryto {count} otwartą ścieżkę. Kieszeń wymaga zamkniętych kształtów. Zamknij ją w edytorze SVG.",
+        "few": "Wykryto {count} otwarte ścieżki. Kieszeń wymaga zamkniętych kształtów. Zamknij je w edytorze SVG.",
+        "many": "Wykryto {count} otwartych ścieżek. Kieszeń wymaga zamkniętych kształtów. Zamknij je w edytorze SVG.",
+        "other": "Wykryto {count} otwartych ścieżek. Kieszeń wymaga zamkniętych kształtów. Zamknij je w edytorze SVG."
+      },
+      "noPocket": "Nie wygenerowano kieszeni: narzędzie może być za duże",
+      "pocketGenerated": {
+        "one": "Kieszeń gotowa: {paths}, {count} przejście",
+        "few": "Kieszeń gotowa: {paths}, {count} przejścia",
+        "many": "Kieszeń gotowa: {paths}, {count} przejść",
+        "other": "Kieszeń gotowa: {paths}, {count} przejść"
+      },
+      "profileOpenPaths": {
+        "one": "Wykryto {count} otwartą ścieżkę. Profil wymaga zamkniętych kształtów.",
+        "few": "Wykryto {count} otwarte ścieżki. Profil wymaga zamkniętych kształtów.",
+        "many": "Wykryto {count} otwartych ścieżek. Profil wymaga zamkniętych kształtów.",
+        "other": "Wykryto {count} otwartych ścieżek. Profil wymaga zamkniętych kształtów."
+      },
+      "noProfile": "Nie wygenerowano profilu: narzędzie może być za duże",
+      "profileGenerated": "Wygenerowano profil (cięcie: {side})",
+      "noRelief": "Nie wygenerowano reliefu: model może być płaski lub poniżej rozdzielczości",
+      "noReliefSource": "Brak źródła reliefu: zaimportuj model STL"
+    },
+    "history": {
+      "undone": "Cofnij: {action}",
+      "redone": "Ponów: {action}"
+    },
+    "theme": {
+      "loadFailed": "Nie udało się wczytać motywu: {error}"
+    },
+    "language": {
+      "loadFailed": "Nie udało się wczytać języka: {error}"
+    },
+    "storage": {
+      "settingsNotSaved": "Nie udało się zapisać ustawień: pamięć przeglądarki jest pełna lub zablokowana. Zmiany zostaną do zamknięcia strony."
+    },
+    "quickstart": {
+      "willShow": "Ekran startowy pokaże się przy następnym uruchomieniu"
+    },
+    "examples": {
+      "loadFailed": "Nie udało się wczytać przykładu: {error}",
+      "notFound": "Nie znaleziono przykładu: {id}",
+      "loading": "Wczytywanie przykładu: {name}…",
+      "loaded": "Wczytano przykład „{name}”."
+    },
+    "view": {
+      "canvasEmpty": "Obszar roboczy jest pusty, nie ma czego eksportować",
+      "canvasExported": "Wyeksportowano obszar roboczy",
+      "canvasFailed": "Eksport obszaru roboczego nie powiódł się: {error}",
+      "contextFailed": "Nie udało się zastosować ustawień programu: {error}",
+      "no3dContainer": "Brak kontenera widoku 3D na stronie",
+      "view3dActive": "Widok 3D włączony. F2 wraca do 2D.",
+      "view3dFailed": "Podgląd 3D nie powiódł się: {error}",
+      "only3d": "Ta scena zawiera tylko geometrię 3D, nie ma czego pokazać w 2D.",
+      "verboseOn": "Szczegółowe komunikaty włączone",
+      "verboseOff": "Szczegółowe komunikaty wyłączone",
+      "zoneFocused": "Aktywny obszar: {zone}",
+      "gpuLost": "Widok 3D utracił dostęp do karty graficznej ({error}). Odświeżenie strony może pomóc.",
+      "fusionFailed": "Scalanie nie powiodło się: {error}"
+    },
+    "machine": {
+      "postSwitched": "Przełączono na {post}. Oblicz ścieżki ponownie, aby zastosować zmiany."
+    },
+    "origin": {
+      "saved": "Zapisano punkt zerowy w bieżącej pozycji",
+      "reset": "Przywrócono zapisany punkt zerowy"
+    },
+    "reorder": {
+      "placed": "Element odłożony",
+      "grabbed": "Element chwycony. Góra/Dół przesuwa, Spacja odkłada.",
+      "cancelled": "Anulowano zmianę kolejności"
+    },
+    "scene": {
+      "lockedByParent": "Zablokowane przez element nadrzędny: najpierw odblokuj jego",
+      "skippedLocked": {
+        "one": "Pominięto {count} element (zablokowany)",
+        "few": "Pominięto {count} elementy (zablokowane)",
+        "many": "Pominięto {count} elementów (zablokowane)",
+        "other": "Pominięto {count} elementów (zablokowane)"
+      },
+      "groupNeedsTwo": "Zaznacz co najmniej 2 elementy, aby zgrupować",
+      "grouped": {
+        "one": "Zgrupowano {count} element",
+        "few": "Zgrupowano {count} elementy",
+        "many": "Zgrupowano {count} elementów",
+        "other": "Zgrupowano {count} elementów"
+      },
+      "nothingToUngroup": "W zaznaczeniu nie ma grup do rozgrupowania",
+      "ungrouped": {
+        "one": "Rozgrupowano {count} grupę",
+        "few": "Rozgrupowano {count} grupy",
+        "many": "Rozgrupowano {count} grup",
+        "other": "Rozgrupowano {count} grup"
+      },
+      "tooManyMeshes": "Zaznaczono modele: {count}. Każdy model wymaga osobnej operacji.",
+      "locked": "Element jest zablokowany"
+    },
+    "stock": {
+      "noOriginTarget": "Nie ma na czym ustawić punktu zerowego",
+      "nothingToFit": "Nie ma do czego dopasować materiału",
+      "removalFailed": "Symulacja materiału nie powiodła się: {error}"
+    },
+    "cutout": {
+      "closed": "Automatycznie zamknięto obrys.",
+      "cannotClose": "Nie można zamknąć: najpierw przetestuj większą tolerancję.",
+      "orphansDiscarded": "Odrzucono luźne odcinki. Obrysy płytki zachowano.",
+      "leftOpen": "Obrys pozostawiono otwarty.",
+      "openSegments": {
+        "one": "{count} odcinek nie tworzy zamkniętego obrysu. Przerwy: {gaps}",
+        "few": "{count} odcinki nie tworzą zamkniętego obrysu. Przerwy: {gaps}",
+        "many": "{count} odcinków nie tworzy zamkniętego obrysu. Przerwy: {gaps}",
+        "other": "{count} odcinków nie tworzy zamkniętego obrysu. Przerwy: {gaps}"
+      },
+      "generated": "Wygenerowano ścieżkę wycinania"
+    },
+    "toolpaths": {
+      "needFeeds": "Ustaw {feeds} powyżej zera przed obliczeniem ścieżek. Wybierz narzędzie lub wpisz wartość.",
+      "noMotion": "Obliczanie ścieżek nie dało żadnego ruchu",
+      "calculated": {
+        "one": "{count} ścieżka, ~{time}, {distance:mm} (tylko ta operacja)",
+        "few": "{count} ścieżki, ~{time}, {distance:mm} (tylko ta operacja)",
+        "many": "{count} ścieżek, ~{time}, {distance:mm} (tylko ta operacja)",
+        "other": "{count} ścieżek, ~{time}, {distance:mm} (tylko ta operacja)"
+      },
+      "failed": "Obliczanie ścieżek nie powiodło się: {error}",
+      "noContext": "Nie udało się przygotować danych ścieżek dla tej operacji",
+      "slotDropped": "Pominięto szczelinę: ustaw {missing} w operacji i wygeneruj ponownie.",
+      "slotTooShort": "Pominięto szczelinę: ścieżka ma mniej niż dwa punkty.",
+      "slotNoExit": "Pominięto szczelinę: nie znaleziono punktu wyjścia.",
+      "tabsSkipped": "Pominięto mostki na zbyt krótkich obrysach.",
+      "orderNotRefined": "Kolejność ścieżek nie w pełni zoptymalizowana: {count} przekracza limit {max}."
+    },
+    "parser": {
+      "excellon": {
+        "formatGuessed": "Brak jawnego formatu. Przyjęto {format} ({units}). Jeśli otwory są przesunięte, plik może używać innego formatu.",
+        "metric": "Metryczny",
+        "inch": "Calowy",
+        "unknownFmat": "Linia {line}: nieznany FMAT {code}",
+        "invalidTool": "Linia {line}: nieprawidłowy zapis narzędzia \"{text}\"",
+        "invalidDiameter": "Linia {line}: nieprawidłowa średnica \"{value}\"",
+        "toolUndefined": "Linia {line}: narzędzie {tool} nie jest zdefiniowane",
+        "noToolSelected": "Linia {line}: współrzędne bez wybranego narzędzia, pominięto.",
+        "slotNoTool": "Linia {line}: brak narzędzia dla szczeliny.",
+        "noTools": "Znaleziono otwory, ale brak definicji narzędzi"
+      },
+      "atLine": "Linia {line}: {error}",
+      "largeBoard": "Duża płytka: {width} x {height:mm}",
+      "nonFiniteBounds": "Nieprawidłowe granice geometrii: plik zawiera współrzędne, które nie są liczbami.",
+      "parseError": "Błąd odczytu: {error}",
+      "noParser": "Brak obsługi pliku {file}",
+      "failed": "Odczyt nie powiódł się"
+    }
+  },
+  "modals": {
+    "help": {
+      "shortcuts": {
+        "originTopRight": "Zero w prawym górnym rogu",
+        "undo": "Cofnij",
+        "redo": "Ponów",
+        "playback": "Odtwarzanie",
+        "title": "Skróty klawiszowe",
+        "general": "Ogólne",
+        "view": "Widok",
+        "origin": "Punkt zerowy",
+        "display": "Wyświetlanie",
+        "operations": "Wybór operacji",
+        "global": "Skróty globalne",
+        "toggle3d": "Przełącz między 2D i 3D",
+        "selectAll": "Zaznacz wszystko",
+        "group": "Grupuj zaznaczenie",
+        "deleteSelection": "Usuń zaznaczenie",
+        "deselect": "Odznacz / zamknij okno",
+        "importSvg": "Importuj pliki",
+        "zoomIn": "Przybliż",
+        "zoomOut": "Oddal",
+        "zoomInOut": "Przybliż / oddal",
+        "fit": "Dopasuj do widoku",
+        "pan": "Przesuń widok",
+        "shiftArrows": "<kbd/> + strzałki",
+        "panFast": "Przesuń szybciej",
+        "originBottomLeft": "Punkt zerowy w lewym dolnym rogu",
+        "originCenter": "Punkt zerowy na środku",
+        "originSave": "Zapisz bieżący punkt zerowy",
+        "operationTypes": "Wybierz typ operacji według kolejności kart",
+        "toggleGrid": "Pokaż/ukryj siatkę",
+        "toggleWireframe": "Pokaż/ukryj szkielet",
+        "cycleOperations": "Przełączaj wczytane operacje jednego typu: 1 izolacja, 2 wiercenie, 3 frezowanie miedzi, 4 wycinanie",
+        "focusZones": "Przełączaj obszary interfejsu",
+        "removeOperation": "Usuń zaznaczoną operację",
+        "toggleVisibility": "Pokaż/ukryj warstwę",
+        "showHelp": "Pokaż tę pomoc",
+        "togglePlay": "Odtwórz lub wstrzymaj",
+        "stop": "Stop: powrót na początek, widoczny cały program",
+        "step": "Poprzedni lub następny ruch",
+        "ends": "Na początek lub na koniec",
+        "toEnd": "Pokaż ukończony program",
+        "orbitKeys": "Obracaj, gdy aktywny jest widok 3D",
+        "listKeys": "Przechodź po liniach programu, gdy aktywna jest lista",
+        "openFiles": "Otwórz pliki G-code",
+        "pauseOrDeselect": "Wstrzymaj, potem odznacz linię",
+        "verbose": "Przełącz szczegółowe komunikaty"
+      },
+      "workflow": {
+        "exportGcode": {
+          "title": "Eksportuj G-code",
+          "text": "Wygeneruj i pobierz pliki gotowe dla maszyny"
+        },
+        "title": "Przebieg pracy",
+        "loadSources": {
+          "title": "Wczytaj pliki źródłowe",
+          "text": "Dodaj pliki Gerber, Excellon lub SVG do kategorii operacji albo przeciągnij cały folder"
+        },
+        "placeBoard": {
+          "title": "Ustaw położenie płytki",
+          "text": "Ustaw punkt zerowy, obrót i parametry maszyny"
+        },
+        "generate": {
+          "title": "Wygeneruj geometrię",
+          "text": "Wybierz plik, ustaw parametry narzędzia, kliknij „Generuj offsety”"
+        },
+        "previewExport": {
+          "title": "Podgląd i eksport",
+          "text": "Wygeneruj podgląd, a potem wyeksportuj G-code w Menedżerze eksportu"
+        },
+        "importFiles": {
+          "title": "Zaimportuj pliki",
+          "text": "Wczytaj projekt z Illustratora, Inkscape lub Affinity Designera"
+        },
+        "assignOperations": {
+          "title": "Przypisz operacje",
+          "text": "Zaznacz ścieżki i przypisz profil, kieszeń, wiercenie lub grawerowanie"
+        },
+        "setParameters": {
+          "title": "Ustaw parametry",
+          "text": "Ustaw narzędzie, głębokość, posuwy i strategię każdej operacji"
+        },
+        "openProgram": {
+          "title": "Otwórz program",
+          "text": "Upuść pliki G-code lub ich ZIP w dowolnym miejscu strony albo użyj Otwórz G-code w menu Akcje"
+        },
+        "playProgram": {
+          "title": "Odtwórz go",
+          "text": "Spacja odtwarza i wstrzymuje; suwak, strzałki i przyciski kroków przesuwają pozycję"
+        },
+        "inspectProgram": {
+          "title": "Sprawdź linię",
+          "text": "Wskaż ruch w widoku 3D lub linię na liście: odtwarzanie przejdzie do początku tego polecenia"
+        },
+        "stockProgram": {
+          "title": "Obserwuj materiał",
+          "text": "Ustaw materiał i kształt każdego narzędzia, aby zobaczyć, co usuwa każdy ruch"
+        }
+      },
+      "title": "Przebieg pracy i skróty klawiszowe",
+      "a11y": {
+        "title": "Nawigacja klawiaturą",
+        "zones": "Obszary interfejsu",
+        "zonesIntro": "Interfejs dzieli się na obszary. Naciśnij <kbd/>, aby przechodzić między nimi:",
+        "toolbar": "<strong>Pasek narzędzi:</strong> akcje i tryby widoku",
+        "tree": "<strong>Drzewo operacji:</strong> lewy panel (pliki)",
+        "properties": "<strong>Właściwości:</strong> prawy panel (ustawienia)",
+        "skipNote": "Uwaga: <strong>łącze pomijania</strong> (Tab po wczytaniu) przenosi do obszaru roboczego.",
+        "playback": "<strong>Odtwarzanie:</strong> pasek pod widokiem 3D"
+      },
+      "tips": {
+        "title": "Wskazówki",
+        "firefox": "Firefox zwykle najszybciej wykonuje kod JS/WASM",
+        "dragDetect": "Przeciągnij pliki na obszar roboczy, a typ operacji zostanie rozpoznany",
+        "protel": "Rozszerzenia Protel pomagają w przypisaniu upuszczonych plików",
+        "eyeIcon": "Ikona oka w drzewie pokazuje i ukrywa warstwy",
+        "mouse": "Kółko myszy powiększa; przeciąganie środkowym lub prawym przyciskiem przesuwa widok",
+        "vizPanel": "Opcje debugowania są w panelu Wizualizacja (lewy dolny róg)",
+        "records": "Programy z EasyCAM5000 zawierają narzędzia, materiał i ustawienia osi obrotowej; inne mogą wymagać uzupełnienia narzędzi",
+        "findText": "Wyszukiwanie przeglądarki (Ctrl+F) obejmuje linie programu"
+      },
+      "feedback": {
+        "title": "Problemy i uwagi",
+        "text": "Coś nie działa? Przejrzyj zgłoszenia lub dodaj nowe w <link>serwisie GitHub</link>.",
+        "linkAria": "Zgłoszenia na GitHubie (otwiera się w nowej karcie)"
+      },
+      "docs": "Pełna dokumentacja",
+      "docsAria": "Przeczytaj pełną dokumentację (otwiera się w nowej karcie)",
+      "gotIt": "Rozumiem"
+    },
+    "exporter": {
+      "toolList": "PDF — spis narzędzi",
+      "operationsTitle": "Wybierz operacje do przetworzenia",
+      "order": {
+        "label": "Kolejność przetwarzania",
+        "help": "Zaznacz operację, aby ją wyeksportować. Przeciągnij, aby zmienić kolejność."
+      },
+      "singleFile": {
+        "label": "Eksportuj jako jeden plik",
+        "help": "Łączy operacje tej samej maszyny w jeden plik, w kolejności z listy."
+      },
+      "includeComments": {
+        "label": "Dołącz komentarze operacji",
+        "help": "Dodaje czytelne komentarze: datę, postprocesor, operacje z narzędziami i miejsce rozpoczęcia każdej operacji. Niedostępne, gdy postprocesor nie obsługuje komentarzy."
+      },
+      "toolChanges": {
+        "label": "Wstaw komendy wymiany narzędzia",
+        "help": "Wstawia T i M6 tam, gdzie plik zmienia narzędzie. Wymaga pliku z więcej niż jednym numerem narzędzia i postprocesora z wymianą narzędzi."
+      },
+      "previewTitle": "Podgląd G-code",
+      "calculate": {
+        "label": "Oblicz ścieżki",
+        "help": "Przetwórz zaznaczone operacje i wygeneruj podgląd G-code według bieżącej kolejności."
+      },
+      "summary": {
+        "none": "Nie zaznaczono operacji",
+        "files": {
+          "one": "{count} plik: {kinds}",
+          "few": "{count} pliki: {kinds}",
+          "many": "{count} plików: {kinds}",
+          "other": "{count} plików: {kinds}"
+        },
+        "zip": "{name}: {kinds}"
+      },
+      "title": "Menedżer operacji i eksportu",
+      "orderHint": "Zaznacz, co wyeksportować. Przeciągnij, aby zmienić kolejność.",
+      "outputTitle": "Pliki wyjściowe",
+      "filename": {
+        "label": "Nazwa bazowa",
+        "help": "Nazwa archiwum ZIP i pliku PDF. Gdy puste, używana jest nazwa pierwszej operacji na liście."
+      },
+      "splitDrills": {
+        "label": "Podziel wiercenie na pliki według wierteł",
+        "help": "Zapisuje jeden plik na każde wiertło, dla maszyn bez zmieniacza narzędzi."
+      },
+      "zip": {
+        "label": "Spakuj pliki do jednego .zip",
+        "help": "Dostarcza wszystkie pliki w jednym archiwum o nazwie bazowej."
+      },
+      "verboseComments": {
+        "label": "Szczegółowe komentarze",
+        "help": "Dodaje do G-code notatki o zadaniu: geometrię narzędzi, materiał, posuwy, głębokości i najniższe Z każdej operacji, zawsze w mm. EasyView5000 je odczytuje. Komentarze w G-code są zawsze po angielsku."
+      },
+      "cncTitle": "Opcje wyjścia CNC",
+      "postProcessor": "Postprocesor: <post/>.",
+      "toolLibrary": "Narzędzia z własnej biblioteki <file/>.",
+      "groupByTool": {
+        "label": "Grupuj operacje według narzędzia",
+        "help": "Zmienia kolejność w pliku zbiorczym tak, by operacje tym samym narzędziem następowały po sobie."
+      },
+      "optimize": {
+        "label": "Optymalizuj kolejność ścieżek (całe zadanie)",
+        "help": "Zmienia kolejność ścieżek, aby skrócić przejazdy. Wyłącz, aby zachować kolejność generowania, gdy szukasz przyczyny nieoczekiwanego ruchu."
+      },
+      "laserTitle": "Opcje eksportu lasera",
+      "laserPadding": "Margines wokół obrysu płytki w mm",
+      "laserProfile": "Profil: <profile/>.",
+      "settingsHint": "Zmienisz to w Ustawieniach maszyny (prawy panel).",
+      "stencilTitle": "Opcje eksportu szablonu",
+      "stencilPadding": "Margines wokół szablonu w mm",
+      "previewing": "Podgląd:",
+      "stats": {
+        "lines": "Linie: <value/>",
+        "operations": "Operacje: <value/>",
+        "time": "Szac. czas: <value/>",
+        "distance": "Dystans: <value/>"
+      },
+      "previewPlaceholder": "Kliknij „Oblicz ścieżki”, aby wygenerować G-code",
+      "previewAria": "Podgląd wynikowego G-code",
+      "copy": "Kopiuj do schowka",
+      "cancelAria": "Anuluj i zamknij okno",
+      "calculateAria": "Generuj podgląd G-code",
+      "export": "Eksportuj pliki",
+      "exportAria": "Eksportuj zaznaczone pliki",
+      "reasons": {
+        "commentsOff": "Komentarze wyłączone",
+        "gcodeOnly": "Tylko G-code",
+        "nothingToCombine": "Nie ma czego łączyć",
+        "singleFileOn": "Włączony jeden plik",
+        "noDrill": "Nie wybrano wiercenia",
+        "oneBit": "Tylko jedno wiertło",
+        "oneFile": "Tylko jeden plik",
+        "notOnPost": "Nie w tym postprocesorze",
+        "oneToolPerFile": "Jedno narzędzie na plik",
+        "singleFileOnly": "Tylko przy jednym pliku",
+        "oneToolInFile": "Jedno narzędzie w pliku"
+      },
+      "toolNotice": {
+        "shared": "T{number} jest wywoływane raz dla {sizes}",
+        "title": "Różne rozmiary mają ten sam numer narzędzia",
+        "text": "To w porządku, jeśli jest to jedno fizyczne narzędzie: program porównuje rozmiary, nie nazwy. Jeśli to różne narzędzia, nadaj każdemu osobny numer w sekcji narzędzia."
+      },
+      "stencilSeparate": "Eksportowany jako osobny plik: szablon to zawsze inny materiał i mocowanie.",
+      "releasesPartLast": "Uwalnia płytkę, więc zawsze wykonuje się na końcu."
+    },
+    "welcome": {
+      "status": {
+        "ready": "Gotowe"
+      },
+      "title": "Witaj w {app}",
+      "subtitle": "Wybierz sposób pracy",
+      "prefs": {
+        "label": "Preferencje"
+      },
+      "devices": {
+        "label": "Wyjście maszyny"
+      },
+      "sponsors": {
+        "title": "Sponsorzy projektu",
+        "slotAria": "Wolne miejsce dla sponsora",
+        "yourLogo": "Twoje logo",
+        "cta": "Jak zostać sponsorem",
+        "ctaAria": "Otwiera okno wsparcia projektu"
+      }
+    },
+    "quickstart": {
+      "process": "Przetwórz pliki",
+      "dontShow": "Nie pokazuj ponownie",
+      "startEmpty": "Zacznij od pustego",
+      "loading": "Wczytywanie…",
+      "title": "Rozpocznij projekt",
+      "example": "Wczytaj przykład:",
+      "loadAria": "Wczytaj wybrany przykład",
+      "zones": {
+        "isolation": "Plik izolacji ścieżek. Kliknij lub przeciągnij plik.",
+        "drill": "Plik wierceń. Kliknij lub przeciągnij plik.",
+        "clearing": "Plik frezowania miedzi. Kliknij lub przeciągnij plik.",
+        "cutout": "Plik obrysu płytki. Kliknij lub przeciągnij plik.",
+        "unassigned": "Plik wektorowy lub siatka. Kliknij lub przeciągnij plik."
+      },
+      "designFile": "Plik projektu",
+      "zoneHint": "Kliknij lub upuść",
+      "processAria": "Przetwórz pliki i otwórz obszar roboczy",
+      "backAria": "Wróć do ekranu powitalnego",
+      "startEmptyAria": "Zamknij okno i zacznij od pustego obszaru"
+    },
+    "drillTooling": {
+      "columns": {
+        "strategy": "Strategia",
+        "plunge": "Pionowe",
+        "size": "Rozmiar",
+        "features": "Elementy",
+        "tool": "Narzędzie ⌀ (mm)",
+        "feed": "Posuw",
+        "rpm": "Obr./min"
+      },
+      "holes": {
+        "one": "{count} otwór",
+        "few": "{count} otwory",
+        "many": "{count} otworów",
+        "other": "{count} otworów"
+      },
+      "slots": {
+        "one": "{count} szczelina",
+        "few": "{count} szczeliny",
+        "many": "{count} szczelin",
+        "other": "{count} szczelin"
+      },
+      "title": "Narzędzia do wiercenia",
+      "configure": "Ustaw narzędzia do wiercenia…",
+      "empty": "Nie wykryto otworów. Wczytaj plik wierceń i najpierw wygeneruj strategię wiercenia.",
+      "subtitle": {
+        "one": "{file}: {count} średnica",
+        "few": "{file}: {count} średnice",
+        "many": "{file}: {count} średnic",
+        "other": "{file}: {count} średnic"
+      },
+      "help": {
+        "size": "Średnica otworu lub szerokość szczeliny. Dla pliku Excellon najedź na rozmiar, aby zobaczyć kod narzędzia.",
+        "features": "Ile otworów lub szczelin obejmuje wiersz. Otwory i szczeliny jednego rozmiaru mają osobne wiersze.",
+        "strategy": "Wiercenie zagłębia się w każdym otworze i na obu końcach szczeliny. Frezowanie wybiera element szerszy od narzędzia; element o podobnej szerokości jest cięty jednym przejściem. Pominięcie zostawia wiersz niewykonany.",
+        "tool": "Średnica narzędzia dla wiersza. Puste oznacza rozmiar elementu. Zmiana usuwa wygenerowane ścieżki.",
+        "toolNumber": "Numer T narzędzia dla wiersza. Potrzebny w każdym wierszu poza pominiętymi; wiersze ze wspólnym narzędziem mogą mieć ten sam numer.",
+        "peck": "Głębokość jednego zagłębienia dla wiersza. Puste używa wartości z operacji. 0 wierci jednym ruchem.",
+        "feed": "Posuw frezowania dla wiersza w mm/min. Puste używa posuwu operacji.",
+        "plunge": "Posuw zagłębiania dla wiersza w mm/min. Puste używa wartości z operacji.",
+        "rpm": "Obroty wrzeciona dla wiersza. Puste używa obrotów operacji."
+      },
+      "excellonCode": "Kod Excellon: {codes}",
+      "holeSize": "otwory {size:mm}",
+      "slotSize": "szczeliny {size:mm}",
+      "strategyAria": "Strategia: {holes}",
+      "toolDiameterAria": "Średnica narzędzia w mm: {holes}",
+      "toolNumberAria": "Numer narzędzia: {holes}",
+      "feedRateAria": "Posuw: {holes}",
+      "plungeRateAria": "Posuw zagłębiania: {holes}",
+      "spindleSpeedAria": "Obroty wrzeciona: {holes}",
+      "peckDepthAria": "Głębokość zagłębienia: {holes}",
+      "strategies": {
+        "mill": "Frezuj",
+        "skip": "Pomiń"
+      },
+      "presets": {
+        "flatten": "Przywróć domyślne",
+        "match": "Dopasuj z biblioteki"
+      },
+      "notice": {
+        "geometry": "Otwory i szczeliny jednego rozmiaru mają osobne wiersze. Nadaj każdemu strategię, narzędzie i numer T; pominięty wiersz ich nie potrzebuje. Zmiana strategii lub narzędzia usuwa wygenerowane ścieżki, zmiana numeru T nie.",
+        "strategy": "Głębokość zagłębienia dla wiersza. Puste używa wartości z operacji. Strategię, narzędzie i numer T ustawisz na etapie geometrii XY.",
+        "machine": "Posuwy i obroty dla wiersza. Puste pole używa wartości z operacji. Strategię, narzędzie i numer T ustawisz na etapie geometrii XY."
+      }
+    },
+    "toolDetails": {
+      "columns": {
+        "type": "Typ",
+        "cornerRadius": "Promień naroża (mm)",
+        "tipDiameter": "⌀ końcówki (mm)",
+        "angle": "Kąt (°)",
+        "angleTip": "V-bit: kąt całkowity. Stożkowy kulowy: kąt na stronę. Wiertło: kąt wierzchołkowy.",
+        "effectiveDiameter": "⌀ efektywna (mm)",
+        "cuttingLength": "Długość ostrza (mm)",
+        "flutes": "Ostrza",
+        "shankDiameter": "⌀ chwytu (mm)",
+        "totalLength": "Długość całkowita (mm)",
+        "holderDiameter": "⌀ oprawki (mm)",
+        "holderStickout": "Wysięg (mm)",
+        "source": "Źródło"
+      },
+      "title": "Szczegóły narzędzi",
+      "subtitle": {
+        "one": "{file}: {count} narzędzie",
+        "few": "{file}: {count} narzędzia",
+        "many": "{file}: {count} narzędzi",
+        "other": "{file}: {count} narzędzi"
+      },
+      "notice": "Ustaw typ i rozmiar każdego narzędzia, aby materiał był cięty tak jak na maszynie. Wartości z pliku są wypełnione, pozostałe są domyślne.",
+      "unnamed": "Bez słowa T"
+    },
+    "warning": {
+      "title": "Ostrzeżenie"
+    },
+    "support": {
+      "donate": {
+        "title": "Wesprzyj projekt",
+        "kofi": "Wesprzyj na Ko-fi",
+        "kofiAria": "Wesprzyj na Ko-fi (otwiera się w nowej karcie)"
+      },
+      "title": "Wesprzyj {app}",
+      "intro": "Projekt jest darmowy i otwarty. Wsparcie pokrywa czas pracy, hosting i sprzęt testowy.",
+      "sponsor": {
+        "title": "Zostań sponsorem",
+        "copyHint": "Kliknij, aby skopiować adres e-mail",
+        "copyAria": "Kopiuj adres e-mail sponsora do schowka",
+        "copied": "Skopiowano do schowka!"
+      }
+    },
+    "narrow": {
+      "title": "To narzędzie wymaga szerszego ekranu.",
+      "text": "Jeśli to możliwe, obróć urządzenie lub użyj większego ekranu."
+    },
+    "zip": {
+      "notArchive": "To nie jest archiwum ZIP",
+      "unsupportedFormat": "Archiwum ZIP64 lub wieloczęściowe nie jest obsługiwane",
+      "unsupportedBrowser": "Ta przeglądarka nie rozpakowuje skompresowanych archiwów",
+      "tooLarge": "Po rozpakowaniu przekracza {max} MB",
+      "damaged": "Uszkodzone lub niekompletne",
+      "empty": "Nie zawiera plików",
+      "encrypted": "Zabezpieczone hasłem",
+      "unsupportedMethod": "Skompresowane metodą {method}; obsługiwane są tylko stored i deflate"
+    }
+  },
+  "panels": {
+    "tools": {
+      "title": "Narzędzia",
+      "name": "Nazwa",
+      "type": "Typ",
+      "diameter": "Średnica / czubek ⌀",
+      "angle": "Kąt V-bit",
+      "feeds": "Posuwy (opcjonalnie)",
+      "add": "Dodaj narzędzie",
+      "listAria": "Biblioteka narzędzi",
+      "own": "własne",
+      "added": "Dodano narzędzie {name}",
+      "removed": "Usunięto narzędzie {name}",
+      "deleteAria": "Usuń narzędzie {name}",
+      "errors": {
+        "name": "Podaj nazwę narzędzia.",
+        "diameter": "Średnica musi być większa od zera.",
+        "angle": "Kąt V-bit musi być między 0 a 180."
+      }
+    },
+    "operation": {
+      "drillCard": {
+        "auto": "Auto-przypisz",
+        "toolAria": "Narzędzie do otworu {size} mm",
+        "fit": {
+          "exact": "pasuje",
+          "undersized": "za małe o {diff} mm",
+          "roundup": "większe o {diff} mm",
+          "oversized": "za duże o {diff} mm"
+        },
+        "peck": "{count} wiercone",
+        "mill": "{count} frezowane",
+        "skip": "{count} pominięte",
+        "rows": {
+          "one": "<strong>{count} wiersz:</strong> {parts}",
+          "few": "<strong>{count} wiersze:</strong> {parts}",
+          "many": "<strong>{count} wierszy:</strong> {parts}",
+          "other": "<strong>{count} wierszy:</strong> {parts}"
+        },
+        "noSizes": "Nie wykryto jeszcze rozmiarów otworów.",
+        "tools": "Narzędzia: {tools}",
+        "noTools": "Nie przypisano jeszcze numerów narzędzi.",
+        "configureTip": "Przypisz strategię, narzędzie i numer T do każdego wiersza. Otwory i szczeliny jednego rozmiaru mają osobne wiersze.",
+        "configureDisabledTip": "Nie wykryto jeszcze rozmiarów otworów. Wygeneruj raz, aby utworzyć tabelę."
+      },
+      "summary": {
+        "toolFit": "<strong>Przelot freza:</strong> ⌀{diameter} mm: OK {fits}, na styk {exact}, za ciasne {blocked} (min. luz {gap} mm)",
+        "toolFitTip": "Przerwa dostaje ścieżkę izolacji, gdy luz miedź–miedź jest co najmniej równy średnicy freza (z małą tolerancją).",
+        "title": "Geometria źródłowa",
+        "primitives": "<strong>Elementy:</strong> {count}",
+        "types": {
+          "path": {
+            "one": "{count} ścieżka",
+            "few": "{count} ścieżki",
+            "many": "{count} ścieżek",
+            "other": "{count} ścieżek"
+          },
+          "circle": {
+            "one": "{count} okrąg",
+            "few": "{count} okręgi",
+            "many": "{count} okręgów",
+            "other": "{count} okręgów"
+          },
+          "rectangle": {
+            "one": "{count} prostokąt",
+            "few": "{count} prostokąty",
+            "many": "{count} prostokątów",
+            "other": "{count} prostokątów"
+          },
+          "obround": {
+            "one": "{count} owal",
+            "few": "{count} owale",
+            "many": "{count} owali",
+            "other": "{count} owali"
+          },
+          "arc": {
+            "one": "{count} łuk",
+            "few": "{count} łuki",
+            "many": "{count} łuków",
+            "other": "{count} łuków"
+          },
+          "elliptical_arc": {
+            "one": "{count} łuk eliptyczny",
+            "few": "{count} łuki eliptyczne",
+            "many": "{count} łuków eliptycznych",
+            "other": "{count} łuków eliptycznych"
+          },
+          "bezier": {
+            "one": "{count} krzywa",
+            "few": "{count} krzywe",
+            "many": "{count} krzywych",
+            "other": "{count} krzywych"
+          }
+        },
+        "holes": "<strong>Otwory:</strong> {holes}",
+        "slots": "<strong>Szczeliny:</strong> {slots}",
+        "rejected": {
+          "one": "<strong>Odrzucono:</strong> {count} nieobsługiwany kształt",
+          "few": "<strong>Odrzucono:</strong> {count} nieobsługiwane kształty",
+          "many": "<strong>Odrzucono:</strong> {count} nieobsługiwanych kształtów",
+          "other": "<strong>Odrzucono:</strong> {count} nieobsługiwanych kształtów"
+        },
+        "roles": {
+          "drill_hole": {
+            "one": "{count} otwór",
+            "few": "{count} otwory",
+            "many": "{count} otworów",
+            "other": "{count} otworów"
+          },
+          "drill_slot": {
+            "one": "{count} szczelina",
+            "few": "{count} szczeliny",
+            "many": "{count} szczelin",
+            "other": "{count} szczelin"
+          },
+          "drill_milling_path": {
+            "one": "{count} ścieżka frezowania",
+            "few": "{count} ścieżki frezowania",
+            "many": "{count} ścieżek frezowania",
+            "other": "{count} ścieżek frezowania"
+          },
+          "unclassified": {
+            "one": "{count} nierozpoznany element",
+            "few": "{count} nierozpoznane elementy",
+            "many": "{count} nierozpoznanych elementów",
+            "other": "{count} nierozpoznanych elementów"
+          }
+        },
+        "features": "<strong>Elementy:</strong> {features}",
+        "output": "<strong>Wynik:</strong>",
+        "apertures": "Apertury: {count}",
+        "skippedOverlapping": "Pominięte (nakładające się): {count}",
+        "paths": "<strong>Wygenerowane ścieżki:</strong> {count}",
+        "achievedWidth": "<strong>Uzyskana szerokość:</strong> {actual:mm} (cel: {target:mm})",
+        "clearingDepth": "<strong>Zakres czyszczenia:</strong> {actual:mm}",
+        "noPaths": "Wygenerowano 0 ścieżek. Średnica narzędzia lub offset może być za duży."
+      },
+      "actions": {
+        "offsets": "Generuj offsety",
+        "toolpaths": "Oblicz ścieżki",
+        "generate": "Generuj",
+        "laserPaths": "Generuj ścieżki lasera",
+        "preview": "Generuj podgląd",
+        "exportManager": "Menedżer eksportu",
+        "withTools": {
+          "one": "{action} ({count} narzędzie)",
+          "few": "{action} ({count} narzędzia)",
+          "many": "{action} ({count} narzędzi)",
+          "other": "{action} ({count} narzędzi)"
+        },
+        "comingSoon": "Wkrótce",
+        "regenerateOffsets": "Wygeneruj offsety ponownie",
+        "exportGcode": "Eksportuj G-code",
+        "generateArtifact": "Generuj: {artifact}"
+      },
+      "output": {
+        "title": "Wynik",
+        "summary": {
+          "one": "<strong>{count} ścieżka</strong>, ~{time}, {distance:mm}",
+          "few": "<strong>{count} ścieżki</strong>, ~{time}, {distance:mm}",
+          "many": "<strong>{count} ścieżek</strong>, ~{time}, {distance:mm}",
+          "other": "<strong>{count} ścieżek</strong>, ~{time}, {distance:mm}"
+        },
+        "none": "Nie obliczono ścieżek.",
+        "note": "Pliki i kolejność ustawisz w Menedżerze eksportu."
+      },
+      "noDrillOps": "Nie wczytano operacji wiercenia. Najpierw dodaj plik wierceń.",
+      "exportSummary": {
+        "stencilTitle": "Podsumowanie eksportu szablonu",
+        "laserTitle": "Podsumowanie eksportu lasera",
+        "operation": "<strong>Operacja:</strong> {type}",
+        "strategy": "<strong>Strategia:</strong> {strategy}",
+        "passes": "<strong>Przejścia:</strong> {count}",
+        "paths": "<strong>Liczba ścieżek:</strong> {count}",
+        "skippedPads": "<strong>Pominięte nakładające się pady:</strong> {count}"
+      }
+    },
+    "operations": {
+      "title": "Operacje",
+      "deleteGeometry": "Usuń geometrię",
+      "nodes": {
+        "pass": "Przejście {number}",
+        "laserPaths": "Ścieżki lasera",
+        "offsets": {
+          "one": "Offsety ({count} przejście)",
+          "few": "Offsety ({count} przejścia)",
+          "many": "Offsety ({count} przejść)",
+          "other": "Offsety ({count} przejść)"
+        },
+        "invalid": "Nieaktualne"
+      },
+      "treeAria": "Operacje",
+      "add": {
+        "isolation": "Kliknij, aby dodać plik izolacji",
+        "drill": "Kliknij, aby dodać plik wierceń",
+        "clearing": "Kliknij, aby dodać plik frezowania miedzi",
+        "cutout": "Kliknij, aby dodać plik obrysu",
+        "stencil": "Kliknij, aby dodać plik szablonu"
+      },
+      "unsaved": "Niezapisane zmiany",
+      "empty": "Zaznacz geometrię i wygeneruj offsety, aby utworzyć operację.",
+      "deleteAria": "Usuń {name}",
+      "visibilityAria": "Pokaż/ukryj {name}",
+      "invalidatedNote": "(nieaktualne, wygeneruj ponownie przed eksportem)",
+      "stageVisibilityAria": "Pokaż/ukryj etap {stage}",
+      "shapeCount": {
+        "one": "{count} kształt",
+        "few": "{count} kształty",
+        "many": "{count} kształtów",
+        "other": "{count} kształtów"
+      },
+      "hideGenerated": "Ukryj wygenerowaną geometrię",
+      "showGenerated": "Pokaż wygenerowaną geometrię",
+      "generatedVisibilityAria": "Pokaż/ukryj wygenerowaną geometrię",
+      "reorder": {
+        "handle": "Przeciągnij, aby zmienić kolejność obróbki (Alt+Góra, Alt+Dół)",
+        "moved": "{file}: teraz {position} z {count} w kolejności obróbki.",
+        "movedKept": "{file}: teraz {position} z {count} w kolejności obróbki. Zapamiętano w układzie."
+      }
+    },
+    "machine": {
+      "title": "Ustawienia maszyny"
+    },
+    "viz": {
+      "title": "Wizualizacja",
+      "display": "Widok",
+      "layers": "Warstwy",
+      "advanced": "Zaawansowane",
+      "log": "Dziennik",
+      "open": "Ustawienia wizualizacji",
+      "geometry": "Geometria",
+      "toolpaths": "Ścieżki",
+      "generatedPaths": "Wygenerowane ścieżki",
+      "toolPreviews": "Podgląd narzędzia"
+    },
+    "program": {
+      "distance": "Dystans",
+      "lines": "Linie",
+      "none": "Brak otwartego programu",
+      "title": "Program",
+      "files": "Pliki",
+      "editTools": "Szczegóły narzędzi…",
+      "file": "Plik",
+      "moves": "Ruchy",
+      "tools": "Narzędzia",
+      "time": "Czas pracy",
+      "units": "Jednostki",
+      "warnings": "Ostrzeżenia",
+      "values": {
+        "range": "od {min} do {max}",
+        "distance": "{feed} mm roboczo, {rapid} mm szybko",
+        "toolUnnamed": "Bez słowa T ⌀{diameter:mm}",
+        "none": "Brak",
+        "mm": "Milimetry (G21)",
+        "inch": "Cale (G20)",
+        "timeUnfed": {
+          "one": "{time} oraz {count} ruch bez posuwu",
+          "few": "{time} oraz {count} ruchy bez posuwu",
+          "many": "{time} oraz {count} ruchów bez posuwu",
+          "other": "{time} oraz {count} ruchów bez posuwu"
+        },
+        "warnings": {
+          "one": "{count} ostrzeżenie",
+          "few": "{count} ostrzeżenia",
+          "many": "{count} ostrzeżeń",
+          "other": "{count} ostrzeżeń"
+        }
+      }
+    },
+    "commands": {
+      "goTo": "Linia",
+      "title": "Polecenia",
+      "label": "Linie programu",
+      "follow": "Podążaj za odtwarzaniem",
+      "goToLabel": "Przejdź do linii",
+      "page": "Linie {first}-{last} z {count}",
+      "pagePrev": "Poprzednie linie",
+      "pageNext": "Następne linie",
+      "empty": "Wklej tu program lub upuść pliki w dowolnym miejscu strony",
+      "pastedName": "Wklejony program"
+    },
+    "scene": {
+      "title": "Zaimportowane obiekty",
+      "add": "Dodaj geometrię",
+      "addTip": "Dodaj geometrię (SVG / STL)",
+      "group": "Grupuj (Ctrl+G)",
+      "ungroup": "Rozgrupuj (Ctrl+Shift+G)",
+      "lock": "Zablokuj/odblokuj",
+      "delete": "Usuń zaznaczenie",
+      "emptyTitle": "Brak ścieżek",
+      "emptyText": "Zaimportuj SVG lub STL, aby wypełnić drzewo sceny.",
+      "meshName": "{name} (siatka)",
+      "lockedByParent": "Zablokowane przez element nadrzędny",
+      "containsLocked": "Zawiera zablokowane elementy",
+      "treeAria": "Drzewo sceny",
+      "unnamedGroup": "Grupa",
+      "deleteGroup": "Usuń grupę",
+      "deleteGroupAria": "Usuń grupę: {name}",
+      "unnamedShape": "Kształt",
+      "remove": "Usuń",
+      "removeAria": "Usuń {name}",
+      "untitled": "Bez nazwy",
+      "compoundShape": "Kształt złożony",
+      "types": {
+        "path": "Ścieżka",
+        "circle": "Okrąg",
+        "rectangle": "Prostokąt",
+        "obround": "Owal",
+        "arc": "Łuk",
+        "elliptical_arc": "Łuk eliptyczny",
+        "bezier": "Krzywa Béziera"
+      }
+    },
+    "placement": {
+      "title": "Położenie płytki",
+      "notLoaded": "Nie wczytano",
+      "xOffset": "Wartość X w milimetrach",
+      "yOffset": "Wartość Y w milimetrach",
+      "rotation": "Obrót płytki w stopniach"
+    },
+    "stock": {
+      "title": "Materiał",
+      "originOffset": "Przesunięcie punktu zerowego materiału",
+      "xOffset": "Przesunięcie punktu zerowego materiału X w mm",
+      "yOffset": "Przesunięcie punktu zerowego materiału Y w mm",
+      "fit": "Dopasuj do obiektu",
+      "fitTip": "Dopasuj materiał do rozmiaru kształtu. Obiekty 3D ustawiają też grubość.",
+      "defaultMargins": "Domyślne marginesy",
+      "defaultMarginsTip": "Materiał 10 mm wokół cięć, góra na powierzchni, spód 1 mm pod najgłębszym cięciem"
+    },
+    "transform": {
+      "title": "Przekształcenie kształtu",
+      "alignBottomLeft": "Lewy dół",
+      "alignChuck": "Uchwyt",
+      "offset": "Przesunięcie",
+      "offsetOnAxis": "Przesunięcie na osi",
+      "rotation": "Obrót",
+      "scale": "Skala",
+      "mirror": "Odbicie",
+      "size": "Rozmiar: {width} x {height:mm}",
+      "size3d": "Rozmiar: {width} x {depth} x {height:mm}"
+    },
+    "render": {
+      "title": "Wyświetlanie"
+    },
+    "inspector": {
+      "title": "Ustawienia operacji",
+      "empty": "← Wybierz plik z listy OPERACJE, aby zobaczyć ustawienia.",
+      "noDesignTitle": "Nie wczytano projektu",
+      "noDesignText": "Zaimportuj SVG, aby przypisać cięcia.",
+      "noSelectionTitle": "Nic nie zaznaczono",
+      "noSelectionText": "Zaznacz ścieżkę, aby utworzyć operację.",
+      "mixedSelection": "Nie można łączyć kształtów 2D z modelami 3D",
+      "needsVector": "{operation} wymaga geometrii wektorowej 2D (SVG)",
+      "needsMesh": "{operation} wymaga siatki 3D (STL)",
+      "incompatibleTitle": "Niezgodne zaznaczenie",
+      "incompatibleText": "Nie można połączyć kształtów 2D i modeli 3D w jednej operacji.",
+      "operationTypeAria": "Typ operacji"
+    },
+    "invalidation": {
+      "title": "Geometria nieaktualna",
+      "redo": "Usuń nieaktualną geometrię i wygeneruj ponownie"
+    },
+    "warnings": {
+      "header": {
+        "one": "{count} ostrzeżenie",
+        "few": "{count} ostrzeżenia",
+        "many": "{count} ostrzeżeń",
+        "other": "{count} ostrzeżeń"
+      }
+    }
+  },
+  "pdf": {
+    "title": "Spis narzędzi",
+    "subtitle": "Kolejność użycia w programie",
+    "generated": "Wygenerowano: {date}",
+    "holeDiameter": "Ø otworu {size}",
+    "noOps": "Zaznacz operacje, aby wygenerować spis narzędzi.",
+    "saving": "Zapisywanie spisu narzędzi…",
+    "savedDesktop": "Zapisano spis narzędzi na pulpicie: {file}",
+    "downloaded": "Pobrano spis narzędzi: {file}",
+    "saveFailed": "Nie udało się zapisać PDF.",
+    "col": {
+      "seq": "Lp.",
+      "t": "T",
+      "tool": "Narzędzie",
+      "diameter": "Średnica",
+      "operation": "Operacja",
+      "file": "Plik",
+      "note": "Uwagi"
+    }
+  },
+  "boardLayout": {
+    "menu": {
+      "load": "Wczytaj folder płytki...",
+      "save": "Zapamiętaj układ operacji"
+    },
+    "nothingToSave": "Nie ma czego zapamiętać: najpierw wczytaj pliki płytki.",
+    "saved": {
+      "one": "Zapamiętano układ: {count} operacja.",
+      "few": "Zapamiętano układ: {count} operacje.",
+      "many": "Zapamiętano układ: {count} operacji.",
+      "other": "Zapamiętano układ: {count} operacji."
+    },
+    "saveSkipped": "Pominięto nierozpoznane pliki: {files}",
+    "starting": "Program jeszcze się uruchamia. Upuść folder ponownie za chwilę.",
+    "failed": "Nie udało się wczytać folderu: {error}",
+    "noMatch": "W folderze nie ma plików pasujących do układu (np. B_Cu, PTH, NPTH, Edge_Cuts).",
+    "loading": "Wczytywanie płytki {board}...",
+    "generating": "Generowanie: {file}",
+    "done": "Wczytano „{board}” w zapamiętanym układzie: {loaded} z {total} operacji.",
+    "notes": {
+      "missing": "brak pliku {layer}",
+      "noHoles": "{file} nie ma otworów",
+      "otherSide": "{used} zamiast {wanted}",
+      "notLoaded": "{file} się nie wczytał",
+      "problem": "{file}: {problem}",
+      "sideSkipped": "pominięto drugą stronę ({file})",
+      "otherBoards": "w folderze są też inne płytki: {boards}",
+      "mirror": "B_Cu to spód płytki, włącz odbicie lustrzane",
+      "openOutline": "obrys nie jest zamknięty, zamknij go i wygeneruj ścieżkę"
+    },
+    "replace": {
+      "title": "Wczytać nową płytkę?",
+      "text": "Obecna płytka zostanie zamknięta, a punkt zerowy, obrót i odbicie wrócą do ustawień początkowych.",
+      "board": "Nowa płytka: <strong>{board}</strong>",
+      "keep": "Zapamiętaj obecne operacje i ustawienia jako układ",
+      "confirm": "Wczytaj"
+    }
+  },
+  "common": {
+    "cancel": "Anuluj",
+    "delete": "Usuń",
+    "reset": "Resetuj",
+    "back": "Wstecz",
+    "toggleVisibility": "Przełącz widoczność",
+    "close": "Zamknij",
+    "apply": "Zastosuj",
+    "done": "Gotowe",
+    "load": "Wczytaj",
+    "loading": "Wczytywanie…",
+    "mirrorX": "Poziomo",
+    "mirrorY": "Pionowo",
+    "hide": "Ukryj",
+    "show": "Pokaż",
+    "lock": "Zablokuj",
+    "unlock": "Odblokuj"
+  },
+  "app": {
+    "toolbar": {
+      "actions": "Akcje",
+      "fit": "Dopasuj do widoku",
+      "zoomIn": "Przybliż",
+      "zoomOut": "Oddal",
+      "theme": "Przełącz motyw",
+      "label": "Główny pasek narzędzi",
+      "closeProgram": "Zamknij program",
+      "pasteProgram": "Wklej G-code",
+      "openFiles": "Importuj pliki…",
+      "exportManager": "Eksportuj pliki…",
+      "exportCanvas": "Eksportuj obszar roboczy do SVG",
+      "undo": "Cofnij",
+      "undoTip": "Cofnij (Ctrl+Z)",
+      "redo": "Ponów",
+      "redoTip": "Ponów (Ctrl+Shift+Z)",
+      "toggle3d": "Przełącz widok 2D/3D",
+      "toggle3dTip": "Przełącz widok 2D/3D (F2)",
+      "fitTip": "Dopasuj do widoku (F)",
+      "zoomInTip": "Przybliż (+)",
+      "zoomOutTip": "Oddal (-)",
+      "help": "Pomoc",
+      "helpTip": "Pomoc (F1)",
+      "toggle3dLocked": "Tylko 3D: ta scena nie zawiera geometrii 2D",
+      "undoAction": "Cofnij: {action}",
+      "redoAction": "Ponów: {action}"
+    },
+    "skipToCanvas": "Przejdź do obszaru roboczego",
+    "viewportBar": {
+      "dismiss": "Zamknij ostrzeżenie",
+      "message": "Ekran jest za wąski: obróć urządzenie lub użyj większego ekranu."
+    },
+    "loading": {
+      "progress": "Postęp wczytywania aplikacji"
+    },
+    "canvas": {
+      "empty": {
+        "paste": "Wklej G-code",
+        "title": "Brak otwartego programu",
+        "text": "Upuść pliki G-code lub ich archiwum ZIP w dowolnym miejscu strony.",
+        "open": "Otwórz G-code…"
+      },
+      "label": "Obszar roboczy",
+      "view2d": "Obszar roboczy 2D",
+      "view3d": "Widok 3D. Strzałki obracają, Shift i strzałki przesuwają, plus i minus powiększają, Home dopasowuje."
+    },
+    "footer": {
+      "help": "Pomoc",
+      "zoom": "Powiększenie: <value/>",
+      "versionTip": "Wersja",
+      "versionAria": "Lista zmian (otwiera się w nowej karcie)",
+      "home": "Start",
+      "homeTip": "Wróć na stronę główną",
+      "licenseTip": "Pokaż licencję",
+      "licenseAria": "Pokaż licencję AGPLv3 (otwiera się w nowej karcie)",
+      "doc": "Dokumentacja",
+      "docTip": "Dokumentacja",
+      "docAria": "Dokumentacja (otwiera się w nowej karcie)",
+      "helpAria": "Otwiera okno pomocy",
+      "issues": "Zgłoś problem",
+      "issuesTip": "Zgłoszenia na GitHubie",
+      "issuesAria": "Zgłoś problem na GitHubie (otwiera się w nowej karcie)",
+      "repoTip": "Repozytorium",
+      "repoAria": "Repozytorium GitHub (otwiera się w nowej karcie)",
+      "support": "Wesprzyj projekt",
+      "supportTip": "Wesprzyj projekt",
+      "supportAria": "Otwiera okno wsparcia projektu",
+      "developer": "ELTRYUS",
+      "developerAria": "Eltryus, twórca EasyCAM5000"
+    },
+    "playback": {
+      "label": "Odtwarzanie",
+      "start": "Na początek",
+      "startTip": "Na początek (Ctrl+Lewo)",
+      "back": "Poprzedni ruch",
+      "backTip": "Poprzedni ruch (Lewo)",
+      "play": "Odtwórz",
+      "playTip": "Odtwórz (Spacja)",
+      "pause": "Pauza",
+      "pauseTip": "Pauza (Spacja)",
+      "stop": "Stop",
+      "stopTip": "Stop (S)",
+      "forward": "Następny ruch",
+      "forwardTip": "Następny ruch (Prawo)",
+      "end": "Na koniec",
+      "endTip": "Na koniec (Ctrl+Prawo)",
+      "scrubber": "Pozycja w programie",
+      "speed": "Szybkość odtwarzania",
+      "readout": {
+        "label": "Pozycja",
+        "line": "Linia",
+        "speedTip": "Bieżąca prędkość z uwzględnieniem przyspieszeń (mm/min)"
+      }
+    },
+    "sidebars": {
+      "right": "Ustawienia"
+    },
+    "viewCube": {
+      "top": "Góra",
+      "bottom": "Spód",
+      "front": "Przód",
+      "back": "Tył",
+      "left": "Lewo",
+      "right": "Prawo"
+    }
+  },
+  "ops": {
+    "isolation": {
+      "label": "Izolacja ścieżek",
+      "short": "Izolacja"
+    },
+    "drill": {
+      "label": "Wiercenie",
+      "generate": "Generuj strategię wiercenia",
+      "short": "Wiercenie",
+      "generateLaser": "Generuj znaczniki otworów"
+    },
+    "clearing": {
+      "label": "Frezowanie miedzi",
+      "short": "Frezowanie miedzi"
+    },
+    "cutout": {
+      "label": "Wycinanie płytki",
+      "generate": "Generuj ścieżkę wycinania",
+      "short": "Wycinanie",
+      "generateLaser": "Generuj ścieżkę cięcia laserem"
+    },
+    "stencil": {
+      "label": "Szablon do pasty",
+      "short": "Szablon",
+      "generate": "Generuj szablon"
+    },
+    "profile": {
+      "label": "Cięcie profilu",
+      "short": "Profil",
+      "generate": "Generuj ścieżkę profilu"
+    },
+    "pocket": {
+      "label": "Wybieranie kieszeni",
+      "short": "Kieszeń",
+      "generate": "Generuj ścieżki kieszeni"
+    },
+    "relief": {
+      "label": "Relief / rzeźbienie 2.5D",
+      "short": "Relief",
+      "generate": "Generuj ścieżki reliefu"
+    },
+    "engrave": {
+      "label": "Grawerowanie",
+      "short": "Grawerowanie",
+      "generate": "Generuj ścieżkę grawerowania"
+    },
+    "pattern": {
+      "label": "Szyk",
+      "short": "Szyk"
+    },
+    "unassigned": {
+      "label": "Nieprzypisane kształty",
+      "short": "Nieprzypisane kształty"
+    }
+  },
+  "artifacts": {
+    "offsets": {
+      "label": "Offsety",
+      "label3d": "Ścieżki 3D"
+    },
+    "preview": {
+      "label": "Podgląd"
+    },
+    "toolpath": {
+      "label": "Ścieżki"
+    }
+  },
+  "keys": {
+    "delete": "Usuń",
+    "home": "Start",
+    "space": "Spacja"
+  },
+  "apps": {
+    "easytrace5000": {
+      "app": {
+        "sidebars": {
+          "left": "Operacje"
+        },
+        "title": "{app} - CAM do frezowania PCB",
+        "toolbar": {
+          "title": "{app} - obszar roboczy CAM dla PCB"
+        }
+      },
+      "modals": {
+        "quickstart": {
+          "subtitle": "Wczytaj pliki produkcyjne PCB",
+          "dropIntro": "Albo upuść pliki do poszczególnych operacji:",
+          "hint": "Uwaga: pliki lub cały folder możesz też przeciągnąć na obszar roboczy albo użyć przycisków + w lewym panelu. Typ operacji zostanie rozpoznany."
+        }
+      }
+    },
+    "easyview5000": {
+      "app": {
+        "toolbar": {
+          "openFiles": "Otwórz G-code…",
+          "title": "{app} - podgląd i symulator G-code"
+        },
+        "sidebars": {
+          "left": "Program"
+        },
+        "title": "{app} - podgląd i symulator G-code",
+        "skipToCanvas": "Przejdź do widoku 3D"
+      },
+      "status": {
+        "ready": "Gotowe. Otwórz G-code, aby zacząć.",
+        "logHintViz": "Rodzaje ruchów i szczegółowe komunikaty przełączysz w panelu Wizualizacja."
+      },
+      "modals": {
+        "welcome": {
+          "tagline": "Podgląd i symulator G-code.",
+          "sibling": "W pakiecie EasyCAM5000 są też <trace/> do produkcji PCB i <shape/> do ogólnego frezowania.",
+          "intro": "Odtwarza program ruch po ruchu, od pozycji startowej do ostatniej linii, z materiałem ciętym przez każde narzędzie.",
+          "program": "Program G-code",
+          "programAria": "Otwórz pliki G-code. Kliknij lub przeciągnij.",
+          "paste": "Albo wklej G-code tutaj",
+          "pasteAria": "Wklej tu G-code, aby go otworzyć"
+        },
+        "help": {
+          "title": "Podgląd i skróty klawiszowe",
+          "a11y": {
+            "tree": "<strong>Program:</strong> lewy panel (pliki i linie programu)"
+          }
+        }
+      },
+      "panels": {
+        "stock": {
+          "fit": "Dopasuj do programu",
+          "fitTip": "Dopasuj materiał do cięć i najszerszego narzędzia."
+        }
+      }
+    },
+    "easyshape5000": {
+      "app": {
+        "title": "{app} - CAM dla frezarek CNC",
+        "toolbar": {
+          "title": "{app} - obszar roboczy CAM dla frezarki"
+        },
+        "sidebars": {
+          "left": "Scena i operacje"
+        }
+      },
+      "modals": {
+        "welcome": {
+          "tagline": "CAM dla frezarek CNC: od profili 2.5D po relief 3D.",
+          "sibling": "W pakiecie EasyCAM5000 jest też <link/> do produkcji PCB.",
+          "pipelines": {
+            "cnc": {
+              "title": "Obszar 2D",
+              "text": "Profile 2.5D, kieszenie, wiercenie i grawerowanie.",
+              "action": "Zacznij 2D"
+            },
+            "3d": {
+              "title": "Obszar 3D",
+              "text": "To samo oraz V-carving i relief, płaski lub obrotowy",
+              "action": "Zacznij 3D"
+            }
+          }
+        },
+        "quickstart": {
+          "subtitle": "Wczytaj pliki wektorowe lub siatki",
+          "dropIntro": "Upuść plik projektu, aby zacząć:",
+          "hint": "Uwaga: pliki możesz też przeciągnąć na obszar roboczy. Rozmiar ustawisz w sekcji <strong>Materiał</strong> w prawym panelu."
+        }
+      }
+    }
+  },
+  "status": {
+    "ready": "Gotowe. Dodaj pliki, aby zacząć.",
+    "readyStats": "Gotowe: {operations}, {primitives}",
+    "operationCount": {
+      "one": "{count} operacja",
+      "few": "{count} operacje",
+      "many": "{count} operacji",
+      "other": "{count} operacji"
+    },
+    "primitiveCount": {
+      "one": "{count} element",
+      "few": "{count} elementy",
+      "many": "{count} elementów",
+      "other": "{count} elementów"
+    },
+    "withNotes": {
+      "one": "{message} ({count} ostrzeżenie, patrz dziennik)",
+      "few": "{message} ({count} ostrzeżenia, patrz dziennik)",
+      "many": "{message} ({count} ostrzeżeń, patrz dziennik)",
+      "other": "{message} ({count} ostrzeżeń, patrz dziennik)"
+    },
+    "working": "Trwa praca",
+    "initFailed": "Błąd uruchamiania: {error}",
+    "wasmFailed": "Ostrzeżenie: nie udało się wczytać WASM",
+    "expandLog": "Kliknij, aby rozwinąć dziennik",
+    "toggleLog": "Pokaż/ukryj dziennik",
+    "progress": "Postęp operacji",
+    "logHintViz": "Szczegółowe komunikaty włączysz w panelu Wizualizacja.",
+    "moveCount": {
+      "one": "{count} ruch",
+      "few": "{count} ruchy",
+      "many": "{count} ruchów",
+      "other": "{count} ruchów"
+    }
+  },
+  "progress": {
+    "generating": "Generowanie",
+    "preview": "Tworzenie podglądu",
+    "toolpaths": "Obliczanie ścieżek",
+    "cancelling": "Anulowanie",
+    "loadingFile": "Wczytywanie {file}",
+    "exporting": "Eksportowanie plików",
+    "exportingPaced": "Eksportowanie plików (kolejno)",
+    "slicingModel": "Cięcie modelu na warstwy",
+    "medialSkeleton": "Budowanie szkieletu",
+    "drillHoles": {
+      "one": "Otwór {done}/{count}",
+      "few": "Otwór {done}/{count}",
+      "many": "Otwór {done}/{count}",
+      "other": "Otwór {done}/{count}"
+    },
+    "jobs": "Zadania {done}/{total}: {stage}",
+    "offsetPass": "{op}, przejście {pass}",
+    "offsetPassOf": "{op}, przejście {pass}/{total}",
+    "slicingMesh": "Cięcie siatki",
+    "compensating": "Kompensacja",
+    "unpackingArchive": "Rozpakowywanie {file}",
+    "upsampling": "Zagęszczanie",
+    "emitRoughing": "Zapis obróbki zgrubnej",
+    "emitFinishing": "Zapis wykończenia",
+    "emitSpiral": "Zapis spirali"
+  },
+  "stages": {
+    "output": {
+      "label": "Wynik"
+    },
+    "geometry": {
+      "label": "Geometria XY"
+    },
+    "strategy": {
+      "label": "Strategia Z"
+    },
+    "machine": {
+      "label": "Posuwy i ścieżki"
+    }
+  },
+  "units": {
+    "RPM": "Obr./min",
+    "cells": "komórek",
+    "lines/cm": "linii/cm",
+    "lines/inch": "linii/cal",
+    "points/mm": "punktów/mm",
+    "blocks": "bloków",
+    "steps/mm": "kroków/mm"
+  },
+  "dialogs": {
+    "drillRecovery": {
+      "cancel": "Pomiń",
+      "intro": {
+        "one": "Plik SVG <strong>{file}</strong> zawiera {count} ścieżkę złożoną pasującą do kształtu otworu.",
+        "few": "Plik SVG <strong>{file}</strong> zawiera {count} ścieżki złożone pasujące do kształtu otworu.",
+        "many": "Plik SVG <strong>{file}</strong> zawiera {count} ścieżek złożonych pasujących do kształtu otworu.",
+        "other": "Plik SVG <strong>{file}</strong> zawiera {count} ścieżek złożonych pasujących do kształtu otworu."
+      },
+      "circles": "Możliwe okręgi ({count})",
+      "circlesHint": "Ścieżki złożone tworzące pełne okręgi.",
+      "obrounds": "Możliwe owale ({count})",
+      "obroundsHint": "Ścieżki złożone tworzące kształt owalny.",
+      "question": "Zamienić je na otwory i szczeliny do wiercenia?",
+      "title": "Otwory do odzyskania",
+      "confirm": "Zamień"
+    },
+    "deleteGeometry": {
+      "title": "Usuń geometrię",
+      "items": {
+        "one": "{count} element",
+        "few": "{count} elementy",
+        "many": "{count} elementów",
+        "other": "{count} elementów"
+      },
+      "message": "Usunąć {items}? Można to cofnąć przez Ctrl+Z.",
+      "messageWithOps": {
+        "one": "Usunąć {items}? Usunie to też {count} operację. Można to cofnąć przez Ctrl+Z.",
+        "few": "Usunąć {items}? Usunie to też {count} operacje. Można to cofnąć przez Ctrl+Z.",
+        "many": "Usunąć {items}? Usunie to też {count} operacji. Można to cofnąć przez Ctrl+Z.",
+        "other": "Usunąć {items}? Usunie to też {count} operacji. Można to cofnąć przez Ctrl+Z."
+      }
+    },
+    "openCutout": {
+      "probeFailed": "Test nie powiódł się.",
+      "joined": {
+        "one": "Połączono {joined} z {count} odcinka",
+        "few": "Połączono {joined} z {count} odcinków",
+        "many": "Połączono {joined} z {count} odcinków",
+        "other": "Połączono {joined} z {count} odcinków"
+      },
+      "closed": "Zamknięto obrys z tolerancją {tolerance:mm}.",
+      "remaining": {
+        "one": "{count} odcinek pozostaje niepołączony.",
+        "few": "{count} odcinki pozostają niepołączone.",
+        "many": "{count} odcinków pozostaje niepołączonych.",
+        "other": "{count} odcinków pozostaje niepołączonych."
+      },
+      "increase": "Zwiększ tolerancję, aby połączyć większe przerwy.",
+      "intro": "Obrys w pliku <strong>{file}</strong> zawiera niepołączone odcinki.",
+      "partial": {
+        "one": "Odczytano <strong>{count}</strong> zamknięty obrys, ale nie udało się połączyć: {segments}.",
+        "few": "Odczytano <strong>{count}</strong> zamknięte obrysy, ale nie udało się połączyć: {segments}.",
+        "many": "Odczytano <strong>{count}</strong> zamkniętych obrysów, ale nie udało się połączyć: {segments}.",
+        "other": "Odczytano <strong>{count}</strong> zamkniętych obrysów, ale nie udało się połączyć: {segments}."
+      },
+      "segmentCount": {
+        "one": "{count} odcinek",
+        "few": "{count} odcinki",
+        "many": "{count} odcinków",
+        "other": "{count} odcinków"
+      },
+      "gaps": "<strong>Wykryte przerwy:</strong> {gaps}",
+      "setTolerance": "Ustaw tolerancję wystarczającą do połączenia największej przerwy:",
+      "unknownGaps": "Nieznane",
+      "tolerance": "Tolerancja:",
+      "test": "Test",
+      "title": "Wykryto otwarty obrys",
+      "confirm": "Zamknij obrys",
+      "cancel": "Zostaw bez zmian",
+      "positive": "Podaj dodatnią tolerancję."
+    },
+    "deleteOperation": {
+      "title": "Usuń operację",
+      "shape": "Usunąć {name} i wygenerowane ścieżki? Można to cofnąć przez Ctrl+Z.",
+      "unnamed": "tę operację",
+      "trace": "Usunąć {name} i wszystko, co z niej wygenerowano? Tego nie można cofnąć."
+    }
+  },
+  "history": {
+    "deleteItems": "Usuń {items}",
+    "ungroupMany": {
+      "one": "Rozgrupuj {count} grupę",
+      "few": "Rozgrupuj {count} grupy",
+      "many": "Rozgrupuj {count} grup",
+      "other": "Rozgrupuj {count} grup"
+    },
+    "action": "Akcja",
+    "composite": "Akcja złożona",
+    "move": {
+      "one": "Przesuń {count} element",
+      "few": "Przesuń {count} elementy",
+      "many": "Przesuń {count} elementów",
+      "other": "Przesuń {count} elementów"
+    },
+    "deleteShapes": {
+      "one": "Usuń {count} kształt",
+      "few": "Usuń {count} kształty",
+      "many": "Usuń {count} kształtów",
+      "other": "Usuń {count} kształtów"
+    },
+    "group": {
+      "one": "Grupuj {count} element",
+      "few": "Grupuj {count} elementy",
+      "many": "Grupuj {count} elementów",
+      "other": "Grupuj {count} elementów"
+    },
+    "ungroup": "Rozgrupuj",
+    "removeOperations": {
+      "one": "Usuń {count} operację",
+      "few": "Usuń {count} operacje",
+      "many": "Usuń {count} operacji",
+      "other": "Usuń {count} operacji"
+    },
+    "show": {
+      "one": "Pokaż {count} element",
+      "few": "Pokaż {count} elementy",
+      "many": "Pokaż {count} elementów",
+      "other": "Pokaż {count} elementów"
+    },
+    "hide": {
+      "one": "Ukryj {count} element",
+      "few": "Ukryj {count} elementy",
+      "many": "Ukryj {count} elementów",
+      "other": "Ukryj {count} elementów"
+    },
+    "lock": {
+      "one": "Zablokuj {count} element",
+      "few": "Zablokuj {count} elementy",
+      "many": "Zablokuj {count} elementów",
+      "other": "Zablokuj {count} elementów"
+    },
+    "unlock": {
+      "one": "Odblokuj {count} element",
+      "few": "Odblokuj {count} elementy",
+      "many": "Odblokuj {count} elementów",
+      "other": "Odblokuj {count} elementów"
+    },
+    "editTransform": "Zmień przekształcenie"
+  },
+  "form": {
+    "noCompatibleTools": "Brak pasujących narzędzi",
+    "toolOptionTapered": "{name} (średnica cięcia {diameter:mm})",
+    "valueInUnit": "{label} w {unit}",
+    "notAvailable": "Jeszcze niedostępne",
+    "lockedBy": "Ustala {setup}",
+    "incompatible": "{label} (niezgodne)",
+    "source": {
+      "user": "Zmienione",
+      "record": "Z pliku",
+      "note": "Z komentarzy",
+      "guess": "Odgadnięte",
+      "fit": "Dopasowane",
+      "plan": "Z planu CAM",
+      "default": "Domyślne"
+    }
+  },
+  "validation": {
+    "mustBeNumber": "{field} musi być liczbą",
+    "min": "{field}: minimum {min}",
+    "max": "{field}: maksimum {max}"
+  },
+  "tools": {
+    "types": {
+      "drill": "Wiercenie",
+      "flat": "Frez płaski",
+      "ball": "Frez kulowy",
+      "bull": "Frez z promieniem",
+      "corn": "Frez kukurydza",
+      "vbit": "V-bit",
+      "taperedBall": "Stożkowy kulowy"
+    },
+    "names": {
+      "flat": "Frez płaski {diameter:mm}",
+      "ball": "Frez kulowy {diameter:mm}",
+      "bull": "Frez z promieniem {diameter:mm} (R{cornerRadius:mm})",
+      "corn": "Frez kukurydza {diameter:mm}",
+      "drill": "Wiertło {diameter:mm}",
+      "vbit": "V-bit {angle:°}, końcówka {tipDiameter:mm}",
+      "taperedBall": "Stożkowy kulowy {tipDiameter:mm} ({halfAngle:°}/stronę)",
+      "withHolder": "{name} + oprawka {holderDiameter:mm}"
+    },
+    "validation": {
+      "notLibrary": "To nie jest biblioteka narzędzi: brak listy \"tools\"",
+      "missingId": "brak id",
+      "duplicateId": "id jest już używane przez inne narzędzie",
+      "unknownType": "Nieznany typ '{type}' (oczekiwano {types})",
+      "missingGeometry": "brak geometrii",
+      "positive": "{field} musi być liczbą dodatnią",
+      "cornerRadius": "geometry.cornerRadius jest większy niż promień narzędzia",
+      "vbitAngle": "geometry.angle musi być mniejszy niż 180",
+      "missingCutting": "brak sekcji cutting",
+      "toolNumber": "toolNumber musi być dodatnią liczbą całkowitą",
+      "toolNumberTaken": "toolNumber {number} jest już używany przez '{id}'"
+    }
+  },
+  "customFiles": {
+    "kinds": {
+      "language": "Język",
+      "theme": "Motyw",
+      "setup": "Ustawienia postprocesora",
+      "laserProfile": "Profil lasera",
+      "toolLibrary": "Biblioteka narzędzi"
+    },
+    "report": {
+      "title": "Własne pliki",
+      "summary": "Własne pliki: dodano {added}, odrzucono {refused}.",
+      "added": "{file}: dodano {items}.",
+      "refused": "Nie dodano {file}:",
+      "importFailed": "Nie udało się sprawdzić własnych plików: {error}",
+      "where": {
+        "setup": "Na liście Ustawienia maszyny > Postprocesor.",
+        "toolLibrary": "Używana teraz zamiast wbudowanych narzędzi."
+      }
+    },
+    "remove": {
+      "tip": "{device}: kliknij, aby usunąć ten własny plik",
+      "title": "Usuń własny plik",
+      "message": "Przestać używać {file}? Zniknie z tej przeglądarki, a zastąpi go wersja wbudowana. Plik na dysku pozostanie bez zmian.",
+      "done": "Usunięto {file}, używana jest wersja wbudowana.",
+      "failed": "Nie udało się usunąć {file}: {error}"
+    }
+  },
+  "devices": {
+    "inUse": {
+      "library": "{kind}: wbudowana",
+      "customLibrary": "{kind}: z pliku {file}",
+      "customDevice": "{kind}: {name}, z pliku {file}"
+    }
+  },
+  "examples": {
+    "exampleSMD1": "Przykład 1: SMD",
+    "exampleThroughHole1": "Przykład 2: przewlekany",
+    "line": "Test linii",
+    "calibration": "Kwadrat 100 mm (kroki/mm)",
+    "mesa": "Składany stolik kawowy",
+    "relief-tile": "Płaski relief: półwysep Setúbal"
+  },
+  "simulation": {
+    "title": "Symulacja obróbki",
+    "button": "Symuluj",
+    "buttonTip": "Odtwórz obróbkę wszystkich operacji z listy, w ich kolejności",
+    "menu": "Symuluj obróbkę",
+    "starting": "Uruchamianie symulacji…",
+    "preparing": "Przygotowuję symulację…",
+    "nothing": "Nie ma czego symulować: najpierw wczytaj pliki płytki.",
+    "notReady": "Brak ścieżek do symulacji. Najpierw wygeneruj operacje: {files}",
+    "skipped": "Bez ścieżek, pominięto: {files}",
+    "failed": "Symulacja nie powiodła się: {error}",
+    "wholeBoard": {
+      "one": "Cała płytka ({count} operacja)",
+      "few": "Cała płytka ({count} operacje)",
+      "many": "Cała płytka ({count} operacji)",
+      "other": "Cała płytka ({count} operacji)"
+    },
+    "oneFile": "{program}: {type}, {file}"
+  }
+}

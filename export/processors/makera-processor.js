@@ -40,7 +40,7 @@
     generateFooter(options) {
       const endCode = this.endBlock(options);
       const lines = ['', ...this.peripheralsOff(options, endCode)];
-      lines.push(this.appendComment(`G0 Z${this.formatZ(this.above(options.safeZ))}`, 'comments.retractSafeZ', options));
+      lines.push(this.parkZ(this.toolChangePark(options), options));
       lines.push(...this.rotaryReturn(options, { skipZ: true }));
       // Park at clearance position - critical for ATC magazine access
       lines.push(this.appendComment('G28', 'comments.parkClearance', options));
@@ -51,6 +51,11 @@
 
     vacuumWords() {
       return { on: 'M331', off: 'M332' };
+    }
+
+    /** The control owns the change. */
+    get operatorSwaps() {
+      return false;
     }
 
     toolChangeSwap(toolNumber, options) {

@@ -1636,8 +1636,10 @@
   /**
    * The arrays the page draws: the surface's triangles, one vertex for each vertex side they
    * use, and a quad down each wall edge from its upper side to its lower, facing the cut. A
-   * triangle all down at a block's cut-through floor is dropped. Round a blank turned about Y,
-   * the part frame mirrors the plan, so every triangle turns over.
+   * triangle all down at a block's cut-through floor is dropped. Under a block go the triangles
+   * of its floor: those kept, flat at the bottom and facing down, so the floor is open exactly
+   * where the stock is cut through; two over the whole tile where nothing was dropped. Round a
+   * blank turned about Y, the part frame mirrors the plan, so every triangle turns over.
    */
   function output(started) {
     const b = B;
@@ -1646,13 +1648,15 @@
     out.fill(-1, 0, T.attrsUsed);
     b.written.fill(0, 0, T.attrsUsed);
     let count = 0,
-      triangles = 0;
+      triangles = 0,
+      opened = false;
     for (let t = 0; t < T.tris; t++) {
       if (!b.talive[t]) continue;
       const c = 3 * t;
       const low = Math.max(b.az[b.ta[c]], b.az[b.ta[c + 1]], b.az[b.ta[c + 2]]) <= through;
       if (low) {
         b.talive[t] = 2;
+        opened = true;
         continue;
       }
       triangles++;
@@ -1683,10 +1687,12 @@
     // The page's edge runs straight from cell to cell along the stock's sides: a feature
     // crossing one leaves a sliver between that and the tile's border, filled in the side's plane
     const ends = sidePatches(null, null, null, 0, 0);
-    const total = count + wallVerts + 4 * ends;
+    const floorVerts = !T.block ? 0 : opened ? count : 4;
+    const floorTris = !T.block ? 0 : opened ? triangles : 2;
+    const total = count + wallVerts + 4 * ends + floorVerts;
     const positions = new Float32Array(3 * total);
     const normals = new Float32Array(3 * total);
-    const length = 3 * (triangles + wallTris + 2 * ends);
+    const length = 3 * (triangles + wallTris + 2 * ends + floorTris);
     const index = total > 65535 ? new Uint32Array(length) : new Uint16Array(length);
     const mirror = !T.block && T.job.aboutY;
     let k = 0;
@@ -1738,7 +1744,48 @@
       w += nP + nQ;
     }
     if (ends > 0) k = sidePatches(positions, normals, index, k, w);
+    if (T.block) {
+      const from = w + 4 * ends;
+      if (!opened) {
+        k = floorQuad(T.job, positions, normals, index, k, from);
+      } else {
+        const z = T.job.bottom - T.job.originZ;
+        for (let v = 0; v < count; v++) {
+          const o = 3 * (from + v);
+          positions[o] = positions[3 * v];
+          positions[o + 1] = positions[3 * v + 1];
+          positions[o + 2] = z;
+          normals[o + 2] = -1;
+        }
+        // The surface's own triangles lead the index
+        for (let t = 0; t < triangles; t++) {
+          index[k++] = from + index[3 * t];
+          index[k++] = from + index[3 * t + 2];
+          index[k++] = from + index[3 * t + 1];
+        }
+      }
+    }
     return { positions, normals, index: index.subarray(0, k), ms: performance.now() - started };
+  }
+
+  /**
+   * A block tile's whole floor, at the stock's bottom and facing down: four vertices from v on
+   * and two triangles at k in the index. It runs a little under the tiles beside it, so no
+   * pixel shows through where a neighbour's floor has more vertices along the seam.
+   * @returns {number} k past them
+   */
+  function floorQuad(job, positions, normals, index, k, v) {
+    const s = outerSides(),
+      lap = 0.1 * job.cell;
+    const x0 = job.xs[HALO] - (s.left ? 0 : lap),
+      x1 = job.xs[HALO + job.nc - 1] + (s.right ? 0 : lap),
+      y0 = job.ys[HALO] - (s.bottom ? 0 : lap),
+      y1 = job.ys[HALO + job.nr - 1] + (s.top ? 0 : lap),
+      z = job.bottom - job.originZ;
+    positions.set([x0, y0, z, x1, y0, z, x1, y1, z, x0, y1, z], 3 * v);
+    for (let c = 0; c < 4; c++) normals[3 * (v + c) + 2] = -1;
+    index.set([v, v + 2, v + 1, v, v + 3, v + 2], k);
+    return k + 6;
   }
 
   // A side patch's corners: the lattice vertex before the crossing, its two sides, the one after
@@ -1846,8 +1893,8 @@
   }
 
   /**
-   * A tile all one height with no feature, or no cut yet: a block's two triangles; a blank's
-   * strip between its border columns, keeping the rows the seam rule keeps there.
+   * A tile all one height with no feature, or no cut yet: a block's two triangles and its
+   * floor's; a blank's strip between its border columns, keeping the rows the seam rule keeps there.
    */
   function flat(job, started) {
     const height = job.heights ? job.heights[0] : job.height;
@@ -1869,12 +1916,14 @@
       if (!s.left && !s.right && !s.bottom && !s.top) {
         const y0 = job.ys[HALO],
           y1 = job.ys[HALO + nr - 1];
-        return {
-          positions: new Float32Array([x0, y0, z, x1, y0, z, x1, y1, z, x0, y1, z]),
-          normals: new Float32Array([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]),
-          index: new Uint16Array([0, 1, 2, 0, 2, 3]),
-          ms: performance.now() - started,
-        };
+        const positions = new Float32Array(24),
+          normals = new Float32Array(24),
+          index = new Uint16Array(12);
+        positions.set([x0, y0, z, x1, y0, z, x1, y1, z, x0, y1, z]);
+        for (let c = 0; c < 4; c++) normals[3 * c + 2] = 1;
+        index.set([0, 1, 2, 0, 2, 3]);
+        floorQuad(job, positions, normals, index, 6, 4);
+        return { positions, normals, index, ms: performance.now() - started };
       }
       return flatSides(job, s, z, started);
     }
@@ -1944,8 +1993,8 @@
     }
     for (let j = nr - 1; j > 0; j--) if (j === nr - 1 || s.left) loop.push(xs[HALO], ys[HALO + j]);
     const n = loop.length / 2;
-    const positions = new Float32Array(3 * (n + 1));
-    const normals = new Float32Array(3 * (n + 1));
+    const positions = new Float32Array(3 * (n + 5));
+    const normals = new Float32Array(3 * (n + 5));
     positions[0] = (xs[HALO] + xs[HALO + nc - 1]) / 2;
     positions[1] = (ys[HALO] + ys[HALO + nr - 1]) / 2;
     positions[2] = z;
@@ -1957,12 +2006,13 @@
     for (let q = 0; q <= n; q++) {
       normals[3 * q + 2] = 1;
     }
-    const index = new Uint16Array(3 * n);
+    const index = new Uint16Array(3 * n + 6);
     for (let q = 0; q < n; q++) {
       index[3 * q] = 0;
       index[3 * q + 1] = q + 1;
       index[3 * q + 2] = q + 1 < n ? q + 2 : 1;
     }
+    floorQuad(job, positions, normals, index, 3 * n, n + 1);
     return { positions, normals, index, ms: performance.now() - started };
   }
 

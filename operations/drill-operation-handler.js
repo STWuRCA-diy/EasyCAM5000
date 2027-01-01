@@ -22,6 +22,10 @@
   // A slot row's key: its width's diameterKey plus this.
   const SLOT_SUFFIX = ':slot';
 
+  // Ceiling on how far a hole may be rounded up to the next bit: a 0.75 hole
+  // reaches the 0.8 bit, but a lone 3.0 bit is never pulled onto it.
+  const ROUND_UP_MAX_RATIO = 1.25;
+
   class DrillHandler extends BaseOperationHandler {
     /**
      * Post-parse classification. SVG needs role tags derived from shape;
@@ -157,8 +161,9 @@
      * operator assigns one per row when they want the change, and until
      * then every row cuts on the operation's own number.
      */
-    buildDrillTable(operation, preset = 'flatten') {
-      const table = { preset, rows: {} };
+    buildDrillTable(operation, preset = 'auto') {
+      const roundUp = operation.drillTable?.roundUp === true;
+      const table = { preset, roundUp, rows: {} };
       const sizes = operation.drillSummary?.sizes;
       if (!sizes?.length) return table;
       const library = this.core?.toolLibrary || null;
@@ -179,9 +184,108 @@
           mill: null
         };
         if (useLibrary) this.matchLibraryTool(row, library);
+        else if (preset === 'auto' || preset === 'custom') this.autoAssignTool(row, library, roundUp);
         table.rows[size.key] = row;
       }
       return table;
+    }
+
+    /**
+     * Seeds a row for plain drilling: every hole is drilled with the closest
+     * bit the library lists for drilling. Feeds stay the operation's. The row
+     * is marked `auto`, so it follows the library until the operator edits it.
+     */
+    autoAssignTool(row, library, roundUp) {
+      row.auto = true;
+      if (row.slots > 0) {
+        if (library) this.matchLibraryTool(row, library);
+        if (row.strategy === 'skip') {
+          row.strategy = 'mill';
+          row.toolDiameter = row.diameter;
+        }
+        row.cutting = null;
+        return;
+      }
+      row.strategy = 'peck';
+      const best = library ? DrillHandler.findBestTool(row.diameter, library, roundUp) : null;
+      if (!best) return;
+      row.toolId = best.tool.id;
+      row.toolDiameter = best.diameter;
+      if (best.tool.toolNumber > 0) row.toolNumber = best.tool.toolNumber;
+    }
+
+    /**
+     * The library bit for a hole: one within 0.05 mm (drill bits first), else
+     * the nearest. With roundUp a hole first takes the smallest bit at least
+     * as wide as itself, up to ROUND_UP_MAX_RATIO.
+     * @returns {?{tool: Object, diameter: number}}
+     */
+    static findBestTool(holeDiameter, library, roundUp = false) {
+      const tools = library
+        .getToolsForOperation('drill')
+        .map(tool => ({ tool, diameter: ToolProfile.sizes(tool).diameter }))
+        .filter(entry => entry.diameter > 0);
+      const miss = entry => Math.abs(entry.diameter - holeDiameter);
+      const drillFirst = (a, b) => (a.tool.type === 'drill' ? 0 : 1) - (b.tool.type === 'drill' ? 0 : 1);
+      const nearest = list => list.sort((a, b) => (Math.abs(miss(a) - miss(b)) > PRECISION / 10 ? miss(a) - miss(b) : drillFirst(a, b)))[0] ?? null;
+      if (roundUp) {
+        const exact = tools.filter(entry => miss(entry) <= PRECISION).sort(drillFirst)[0];
+        if (exact) return exact;
+        const wider = tools
+          .filter(entry => entry.diameter > holeDiameter && entry.diameter <= holeDiameter * ROUND_UP_MAX_RATIO)
+          .sort((a, b) => a.diameter - b.diameter || drillFirst(a, b))[0];
+        if (wider) return wider;
+      }
+      return nearest(tools);
+    }
+
+    /**
+     * A bit against its hole: 'exact', 'undersized' (the hole comes out too
+     * small), 'roundup' (the next wider bit, asked for) or 'oversized'.
+     */
+    static describeToolFit(holeDiameter, toolDiameter, roundUp = false) {
+      const diff = holeDiameter - toolDiameter;
+      if (Math.abs(diff) <= PRECISION) return 'exact';
+      if (diff > PRECISION) return 'undersized';
+      return roundUp && toolDiameter <= holeDiameter * ROUND_UP_MAX_RATIO ? 'roundup' : 'oversized';
+    }
+
+    /**
+     * Gives every row that cuts a T number: rows with one bit share it, other
+     * bits take the next free number in size order.
+     */
+    assignToolNumbers(table) {
+      const bit = row => row.toolId ?? DrillHandler.diameterKey(row.toolDiameter);
+      const rows = Object.values(table.rows)
+        .filter(row => row.strategy !== 'skip' && row.toolDiameter > 0)
+        .sort((a, b) => a.toolDiameter - b.toolDiameter);
+      const numbers = new Map();
+      for (const row of rows) if (row.toolNumber > 0 && !numbers.has(bit(row))) numbers.set(bit(row), row.toolNumber);
+      const taken = new Set(numbers.values());
+      let next = 1;
+      for (const row of rows) {
+        if (row.toolNumber > 0) continue;
+        if (!numbers.has(bit(row))) {
+          while (taken.has(next)) next++;
+          numbers.set(bit(row), next);
+          taken.add(next);
+        }
+        row.toolNumber = numbers.get(bit(row));
+      }
+    }
+
+    /**
+     * The sidebar table's write path: the row cuts with a library tool, with
+     * the operation's own feeds. Always stales the geometry.
+     */
+    assignDrillTool(operation, key, toolId) {
+      const tool = this.core.toolLibrary.getTool(toolId);
+      if (!tool) return false;
+      return this.updateDrillRow(operation, key, {
+        toolId,
+        toolDiameter: ToolProfile.sizes(tool).diameter,
+        toolNumber: tool.toolNumber > 0 ? tool.toolNumber : null
+      });
     }
 
     /**
@@ -244,13 +348,14 @@
      * seed from the table's preset
      */
     reconcileDrillTable(operation) {
-      const preset = operation.drillTable?.preset || 'flatten';
+      const preset = operation.drillTable?.preset || 'auto';
       const previous = operation.drillTable?.rows;
       const table = this.buildDrillTable(operation, preset)
       if (previous) {
         for (const [key, row] of Object.entries(table.rows)) {
           const prior = previous[key];
-          if (!prior) continue;
+          // A row nobody edited follows the library and the round-up choice.
+          if (!prior || prior.auto) continue;
           table.rows[key] = {
             ...prior,
             key,
@@ -261,6 +366,7 @@
           };
         }
       }
+      this.assignToolNumbers(table);
       operation.drillTable = table;
       return table;
     }
@@ -275,7 +381,9 @@
       const row = operation.drillTable?.rows?.[key];
       if (!row) return false;
       Object.assign(row, patch);
+      delete row.auto;
       operation.drillTable.preset = 'custom';
+      this.assignToolNumbers(operation.drillTable);
       return Object.keys(patch).some(field => GEOMETRY_FIELDS.has(field));
     }
 
@@ -305,6 +413,9 @@
       } else if (field === 'toolDiameter') {
         value = +(value > 0 ? value : row.diameter).toFixed(3);
         patch = { toolDiameter: value };
+        // A typed size is another cutter than the library's: its name and number go.
+        const listed = row.toolId ? this.core.toolLibrary.getTool(row.toolId) : null;
+        if (listed && Math.abs(ToolProfile.sizes(listed).diameter - value) > PRECISION) Object.assign(patch, { toolId: null, toolNumber: null });
       } else if (field === 'toolNumber') {
         value = Number.isInteger(value) && value > 0 ? value : null;
         patch = { toolNumber: value };
@@ -323,8 +434,9 @@
      * primitives carry no roles: EasyShape's syncPrimitives copies them raw,
      * and summarizePrimitives would otherwise report zero sizes.
      */
-    ensureDrillTable(operation) {
+    ensureDrillTable(operation, settings = null) {
       if (!operation) return null;
+      if (settings) operation.drillTable = { ...(operation.drillTable ?? { preset: 'auto', rows: {} }), roundUp: settings.roundUpTool === true };
       const hasRoles = operation.primitives?.some(p => p.properties?.role);
       if (operation.primitives?.length > 0 && !hasRoles) this.classifySVGDrillPrimitives(operation);
       else this.refreshDrillSummary(operation);
@@ -334,6 +446,7 @@
     /** Rebuilds every row from a preset, discarding manual assignments. */
     applyDrillPreset(operation, preset) {
       operation.drillTable = this.buildDrillTable(operation, preset);
+      this.assignToolNumbers(operation.drillTable);
       return operation.drillTable;
     }
 
@@ -818,7 +931,7 @@
       settings = { ...settings };
       this.debug('=== DRILL STRATEGY GENERATION ===');
 
-      const table = this.ensureDrillTable(operation);
+      const table = this.ensureDrillTable(operation, settings);
       this.debug(`Drill table (${table.preset}): ${Object.keys(table.rows).length} diameter group(s)`);
 
       const { plan, warnings } = this.determineDrillStrategy(operation, settings);
@@ -952,6 +1065,25 @@
             key: 'messages.drill.noToolSkipped',
             values: {feature: DrillHandler.rowLabel(key), count}
           },
+          severity: 'warning',
+          source: 'drill-strategy'
+        });
+      }
+
+      // Plain drilling with a bit narrower than the hole leaves it too small:
+      // usually the library has no bit that wide.
+      const tooSmall = new Map();
+      for (const action of plan) {
+        const bit = action.entry?.toolDiameter;
+        if (action.type !== 'peck' || action.originalDiameter - bit <= minMillingMargin) continue;
+        const key = `${DrillHandler.diameterKey(action.originalDiameter)}|${DrillHandler.diameterKey(bit)}`;
+        const seen = tooSmall.get(key) ?? { hole: action.originalDiameter, tool: bit, count: 0 };
+        seen.count++;
+        tooSmall.set(key, seen);
+      }
+      for (const { hole, tool, count } of tooSmall.values()) {
+        warnings.push({
+          message: { key: 'messages.drill.undersized', values: { count, hole: hole.toFixed(2), tool: tool.toFixed(3) } },
           severity: 'warning',
           source: 'drill-strategy'
         });

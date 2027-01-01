@@ -116,7 +116,7 @@
       const wanted = url.searchParams.get('lang');
       const fromUrl = wanted === null ? null : this.match(wanted);
       if (wanted !== null && !fromUrl) console.warn(`[Lang] '${wanted}' is not in CAMConfig.constants.languages`);
-      if (!fromUrl) return this.match(this.saved()) || BASE_LOCALE;
+      if (!fromUrl) return this.match(this.saved()) || this.match(C.defaultLanguage) || BASE_LOCALE;
       // The pseudo-locale is a per-visit test mode: never saved, and it
       // stays in the address bar.
       if (fromUrl !== PSEUDO_LOCALE) {

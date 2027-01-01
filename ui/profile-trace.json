@@ -28,7 +28,7 @@
       "extensions": [".gbr", ".ger", ".gtl", ".gbl", ".gbx", ".svg"],
       "defaultTool": "vbit_45deg_0.2mm",
       "machineClasses": { "router": "2.5d", "laser": "2d" },
-      "defaults": { "multiDepth": false }
+      "defaults": { "multiDepth": false, "stepOver": 50 }
     },
     "clearing": {
       "handler": "TraceClearingHandler",
@@ -43,7 +43,7 @@
       "extensions": [".drl", ".xln", ".txt", ".tap", ".drill", ".exc", ".svg"],
       "defaultTool": "em_1.0mm_flat",
       "machineClasses": { "router": "2.5d", "laser": "2d" },
-      "defaults": { "laserCutSide": "inside" },
+      "defaults": { "laserCutSide": "inside", "drillPointComp": true, "peckDepth": 0, "dwellTime": 0, "drillDepthPerPass": 0.5, "drillStepOver": 50 },
       "cutsThrough": true
     },
     "cutout": {
@@ -86,6 +86,13 @@
       "files": { "cutout": "../examples/100mmSquare.svg" }
     }
   },
+  "boardLayout": [
+    { "type": "isolation", "role": "copper-bottom", "settings": { "tool": "vbit_45deg_0.2mm", "toolDiameter": 0.2, "passes": 3 } },
+    { "type": "isolation", "role": "copper-bottom", "settings": { "tool": "em_0.8mm_flat", "toolDiameter": 0.8, "passes": 1 } },
+    { "type": "drill", "role": "drill-pth", "settings": {} },
+    { "type": "drill", "role": "drill-npth", "settings": {} },
+    { "type": "cutout", "role": "outline", "settings": { "tool": "em_3.175mm_flat", "toolDiameter": 3.175 } }
+  ],
   "ui": {
     "layers3d": ["toolpaths", "stock", "workholding", "geometry", "transformCue"],
     "exportOrder": ["isolation", "clearing", "drill", "cutout", "stencil"],
@@ -93,6 +100,8 @@
       "post",
       "stock",
       "heights",
+      "toolchange",
+      "cnc",
       "rotary",
       "laser",
       "stencil",
@@ -114,14 +123,13 @@
     "artifacts": {
       "offsets": { "icon": "icon-stage-offsets" },
       "preview": { "icon": "icon-stage-preview" },
-      "toolpath": { "icon": "icon-toolpath-stage" }
+      "toolpath": { "icon": "icon-stage-toolpath" }
     },
     "shortcuts": [
       { "combo": "1", "action": "cycleCategory", "args": ["isolation"] },
       { "combo": "2", "action": "cycleCategory", "args": ["drill"] },
       { "combo": "3", "action": "cycleCategory", "args": ["clearing"] },
-      { "combo": "4", "action": "cycleCategory", "args": ["cutout"] },
-      { "combo": "5", "action": "cycleCategory", "args": ["stencil"] }
+      { "combo": "4", "action": "cycleCategory", "args": ["cutout"] }
     ]
   },
   "machineParameters": {
@@ -141,7 +149,15 @@
       "stage": "geometry",
       "category": "tool",
       "operationTypes": "drill",
-      "default": false
+      "default": true
+    },
+    "roundUpTool": {
+      "type": "checkbox",
+      "stage": "geometry",
+      "category": "tool",
+      "operationTypes": "drill",
+      "default": false,
+      "conditional": "drillMultiTool"
     },
     "tool": {
       "type": "select",
@@ -178,8 +194,7 @@
       "stage": "geometry",
       "category": "tool",
       "operationTypes": "drill",
-      "default": false,
-      "conditional": "!drillMultiTool"
+      "default": true
     },
     "passes": {
       "type": "number",
@@ -228,8 +243,12 @@
       "max": 0,
       "step": 0.001,
       "default": -0.1,
-      "throughFrom": "machine.stock.thickness",
-      "negate": true,
+      "settingFrom": {
+        "isolation": "machine.cncDefaults.isolationCutDepth",
+        "clearing": "machine.cncDefaults.isolationCutDepth",
+        "drill": "machine.cncDefaults.drillCutDepth",
+        "cutout": "machine.cncDefaults.cutoutCutDepth"
+      },
       "stage": "strategy",
       "category": "depth",
       "operationTypes": ["isolation", "clearing", "cutout", "drill", "stencil"]
@@ -269,7 +288,7 @@
       "stage": "geometry",
       "category": "drill",
       "operationTypes": "drill",
-      "default": true,
+      "default": false,
       "conditional": "!drillMultiTool"
     },
     "drillStepOver": {
@@ -317,28 +336,6 @@
         { "value": "plunge" }
       ]
     },
-    "peckDepth": {
-      "type": "number",
-      "unit": "mm",
-      "min": 0,
-      "max": 5,
-      "step": 0.01,
-      "stage": "strategy",
-      "category": "drill",
-      "operationTypes": "drill",
-      "default": 0
-    },
-    "dwellTime": {
-      "type": "number",
-      "unit": "s",
-      "min": 0,
-      "max": 10,
-      "step": 0.1,
-      "stage": "strategy",
-      "category": "drill",
-      "operationTypes": "drill",
-      "default": 0
-    },
     "retractHeight": {
       "type": "number",
       "unit": "mm",
@@ -358,10 +355,7 @@
       "default": "none",
       "options": [
         { "value": "none" },
-        { "value": "G81" },
-        { "value": "G82" },
-        { "value": "G83" },
-        { "value": "G73" }
+        { "value": "G81" }
       ]
     },
     "tabs": {
@@ -397,6 +391,11 @@
       "default": 0.5
     },
     "feedRate": {
+      "settingFrom": {
+        "isolation": "machine.cncDefaults.isolationFeedRate",
+        "drill": "machine.cncDefaults.drillFeedRate",
+        "cutout": "machine.cncDefaults.cutoutFeedRate"
+      },
       "type": "number",
       "unit": "mm/min",
       "min": 1,
@@ -406,6 +405,11 @@
       "category": "feeds"
     },
     "plungeRate": {
+      "settingFrom": {
+        "isolation": "machine.cncDefaults.isolationPlungeRate",
+        "drill": "machine.cncDefaults.drillPlungeRate",
+        "cutout": "machine.cncDefaults.cutoutPlungeRate"
+      },
       "type": "number",
       "unit": "mm/min",
       "min": 1,
@@ -415,6 +419,13 @@
       "category": "feeds"
     },
     "spindleSpeed": {
+      "settingFrom": {
+        "isolation": "machine.cncDefaults.spindleSpeed",
+        "clearing": "machine.cncDefaults.spindleSpeed",
+        "cutout": "machine.cncDefaults.spindleSpeed",
+        "drill": "machine.cncDefaults.spindleSpeed",
+        "stencil": "machine.cncDefaults.spindleSpeed"
+      },
       "type": "number",
       "unit": "RPM",
       "min": 100,
@@ -425,6 +436,13 @@
       "category": "feeds"
     },
     "spindleDwell": {
+      "settingFrom": {
+        "isolation": "machine.cncDefaults.spindleDwell",
+        "clearing": "machine.cncDefaults.spindleDwell",
+        "cutout": "machine.cncDefaults.spindleDwell",
+        "drill": "machine.cncDefaults.spindleDwell",
+        "stencil": "machine.cncDefaults.spindleDwell"
+      },
       "type": "number",
       "unit": "s",
       "min": 0,

@@ -72,7 +72,7 @@
   },
   "defaults": {
     "startCode": "",
-    "endCode": "M5\nG0 Z{safeZ}\nG0 X0 Y0\nM30",
+    "endCode": "M30",
     "toolLengthCompMode": "none",
     "rotaryRoute": "a-word",
     "indexDwell": 0,

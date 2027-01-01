@@ -53,7 +53,7 @@
       onClick('apply-stock', () => this.commitOrigin());
       onClick('reset-stock', () => this.revertOrigin());
       onClick('stock-center-btn', () => ctrl.placeOrigin('center'));
-      onClick('stock-bottom-left-btn', () => ctrl.placeOrigin('bottom-left'));
+      onClick('stock-top-right-btn', () => ctrl.placeOrigin('top-right'));
       onClick('stock-fit-btn', () => ctrl.fitStock());
     }
 

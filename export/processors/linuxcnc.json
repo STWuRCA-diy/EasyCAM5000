@@ -51,7 +51,7 @@
   },
   "defaults": {
     "startCode": "G64 P0.01\nG4 P1",
-    "endCode": "M5\nG0 X0Y0\nM2",
+    "endCode": "M2",
     "toolLengthCompMode": "table",
     "rotaryRoute": "a-word",
     "indexDwell": 0,

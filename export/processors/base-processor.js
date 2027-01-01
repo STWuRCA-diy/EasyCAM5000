@@ -332,8 +332,12 @@
     }
 
     generateFooter(options) {
-      const endCode = this.endBlock(options);
+      const endCode = this.stripDefaultOriginPark(this.endBlock(options)).trim();
+      const off = this.config.spindle.off;
+      const running = this.currentSpindle > 0;
       const lines = this.peripheralsOff(options, endCode);
+      // The spindle is commanded off before the park even when it never started.
+      if (!running && !hasWord(endCode, off)) lines.push(this.appendComment(off, 'comments.spindleStop', options));
       // Leave the control with no tool length applied, for the same
       // reason the header cancels: the next program must not inherit it.
       const lengthMode = options.toolLengthCompMode;
@@ -341,8 +345,65 @@
         lines.push(this.appendComment('G49', 'comments.toolLengthCancel', options));
       }
       lines.push(...this.rotaryReturn(options));
-      lines.push(endCode);
+      // Park at the tool-change position: XY first (the last plan already
+      // retracted to safe Z), then up to the tool-change height.
+      const park = this.toolChangePark(options);
+      lines.push(this.parkXY(park, options), this.parkZ(park, options));
+      if (endCode) lines.push('', endCode);
       return lines.join('\n');
+    }
+
+    /**
+     * The operator changes the bit by hand, so the program holds for it. A
+     * post whose control runs the change itself says no.
+     */
+    get operatorSwaps() {
+      return true;
+    }
+
+    /**
+     * Where the machine parks for a tool change and at the end of the program
+     * (Machine Settings > Tool Change). Never lower than the tool stands.
+     */
+    toolChangePark(options) {
+      const finite = (value, fallback) => (Number.isFinite(value) ? value : fallback);
+      return {
+        x: finite(options.toolChangeX, 0),
+        y: finite(options.toolChangeY, 0),
+        z: this.above(finite(options.toolChangeZ, options.safeZ))
+      };
+    }
+
+    /** These G0 lines bypass processCommand, so the trackers are told by hand. */
+    parkXY(park, options) {
+      this.currentPosition.x = park.x;
+      this.currentPosition.y = park.y;
+      this.modalState.motionMode = 'G0';
+      return this.appendComment(
+        `G0 X${this.formatCoordinate(park.x)} Y${this.formatCoordinate(park.y)}`,
+        'comments.parkXY',
+        options
+      );
+    }
+
+    parkZ(park, options) {
+      this.currentPosition.z = park.z;
+      this.modalState.motionMode = 'G0';
+      return this.appendComment(`G0 Z${this.formatZ(park.z)}`, 'comments.parkZ', options);
+    }
+
+    /**
+     * Drops a bare G0 X0 Y0 from an end block: the program has just parked at
+     * the tool-change position and the line would undo it.
+     */
+    stripDefaultOriginPark(endCode) {
+      return endCode
+        .split('\n')
+        .filter(line => {
+          const code = line.split('(')[0].split(';')[0].replace(/\s+/g, '').toUpperCase();
+          return code !== 'G0X0Y0' && code !== 'G00X0Y0';
+        })
+        .join('\n');
     }
 
     /**
@@ -431,7 +492,10 @@
       // A tool without a library record is named by its T word.
       this.pushCommentLine(lines, 'comments.initialTool', options, { name: tool.name ?? `T${n}` });
       this.pushCommentLine(lines, 'comments.toolDiameter', options, { diameter: tool.diameter });
-      if (this.config.useM6 && this.config.supportsToolChange) lines.push(...this.toolChangeSwap(n, options));
+      // Tool fitted by hand before the start: Grbl itself knows no M6, so the
+      // first tool is only named (initialToolUsesM6 false, no length table).
+      const byHand = this.config.toolLengthComp.every(mode => mode === 'none') && !this.config.initialToolUsesM6;
+      if (this.config.useM6 && this.config.supportsToolChange && !byHand) lines.push(...this.toolChangeSwap(n, options));
       else lines.push(this.config.initialToolUsesM6 ? `M6 T${n}` : `T${n}`);
       return lines.join('\n');
     }
@@ -472,9 +536,9 @@
      * @returns {string[]}
      */
     toolChangeRetract(options) {
-      const z = this.above(options.safeZ);
-      const lines = [this.appendComment(`G0 Z${this.formatZ(z)}`, 'comments.retractSafeZ', options)];
-      this.currentPosition.z = z; // NUMBER: currentPosition is compared with Math.abs()
+      // Z first: the tool still stands over the job. Then the park XY.
+      const park = this.toolChangePark(options);
+      const lines = [this.parkZ(park, options), this.parkXY(park, options)];
       const lengthMode = options.toolLengthCompMode;
       if (lengthMode === 'table' || lengthMode === 'table-implicit') lines.push(this.appendComment('G49', 'comments.toolLengthCancel', options));
       return lines;
@@ -527,7 +591,16 @@
       if (coolantOff) lines.push(coolantOff);
       lines.push(...this.toolChangeRetract(options));
       lines.push(...this.toolChangeSwap(n, options));
-      if (this.config.pauseAfterToolChange) lines.push(this.appendComment('M0', 'comments.toolChangePause', options));
+      // The hold for the swap. Mandatory where the control cannot run the
+      // change itself, for a drill job (pauseAfterToolChange), and before the
+      // automatic Z probe: the operator fits the bit and clips the probe on.
+      const probe = this.operatorSwaps && options.probeAfterToolChange === true;
+      const asked = this.operatorSwaps && (probe || options.pauseAfterToolChange === true || !this.config.useM6);
+      if (asked || this.config.pauseAfterToolChange) {
+        lines.push(this.appendComment('M0', probe ? 'comments.toolChangeProbePause' : 'comments.toolChangePause', options));
+      }
+      if (probe) lines.push('', ...this.toolChangeProbe(options));
+      lines.push('');
       const start = this.setSpindle(tool.spindleSpeed || options.spindleSpeed, tool.spindleDwell || 0, options);
       if (start) lines.push(start);
       const coolantOn = this.coolantOn(options);
@@ -539,6 +612,33 @@
       // sender touch-off) runs at its own feed and leaves it modal.
       this.currentFeed = null;
       return lines.join('\n');
+    }
+
+    /**
+     * Z probe of the new tool on the board (GRBL G38.2 + G92), run once the
+     * operator continues past the hold above. Z0 becomes the board's surface
+     * less its thickness setting, as the CNCjs probe widget does it.
+     * @returns {string[]}
+     */
+    toolChangeProbe(options) {
+      const finite = (value, fallback) => (Number.isFinite(value) ? value : fallback);
+      const plate = finite(options.probePlateThickness, 1.4);
+      const lines = [];
+      this.pushCommentLine(lines, 'comments.toolChangeProbe', options);
+      lines.push(this.appendComment('G90', 'comments.absoluteMode', options));
+      lines.push(this.appendComment(
+        `G38.2 Z${this.formatCoordinate(finite(options.probeZ, -5))} F${this.formatFeed(finite(options.probeFeed, 25))}`,
+        'comments.toolChangeProbeCycle',
+        options
+      ));
+      const thickness = this.formatCoordinate(plate);
+      lines.push(this.appendComment(`G92 Z${thickness}`, 'comments.toolChangeProbeSetZ', options, { thickness }));
+      const z = finite(options.toolChangeZ, options.safeZ);
+      lines.push(this.appendComment(`G0 Z${this.formatCoordinate(z)}`, 'comments.toolChangeProbeRetract', options));
+      this.currentPosition.z = z;
+      this.modalState.motionMode = 'G0';
+      lines.push(this.appendComment('M0', 'comments.toolChangeProbeRemovePlate', options));
+      return lines;
     }
 
     /**
@@ -634,7 +734,10 @@
     endBlock(options) {
       return options.endCode
         .replace(/{safeZ}/g, this.formatZ(this.above(options.safeZ)))
-        .replace(/{travelZ}/g, this.formatZ(this.above(options.travelZ)));
+        .replace(/{travelZ}/g, this.formatZ(this.above(options.travelZ)))
+        .replace(/{toolChangeZ}/g, this.formatZ(this.toolChangePark(options).z))
+        .replace(/{toolChangeX}/g, this.formatCoordinate(this.toolChangePark(options).x))
+        .replace(/{toolChangeY}/g, this.formatCoordinate(this.toolChangePark(options).y));
     }
 
     /** The operator's start block, with {toolNumber} filled in. */
@@ -866,7 +969,27 @@
       return code;
     }
 
+    /**
+     * A drill plunge is planned from travel height. After the program start or
+     * a tool change the spindle stands higher, and a bare G1 would feed the
+     * whole way at plunge speed: feed at the cutting rate down to travel Z
+     * first, then the plunge goes on at its own feed.
+     */
+    feedDownToTravel(cmd) {
+      const travelZ = this.drillTravelZ;
+      const feed = this.cuttingFeed;
+      const { x, y, z } = this.currentPosition;
+      if (!Number.isFinite(travelZ) || !Number.isFinite(z) || !(feed > 0) || cmd.z == null) return '';
+      if ((cmd.x != null && Math.abs(cmd.x - x) > PRECISION) || (cmd.y != null && Math.abs(cmd.y - y) > PRECISION)) return '';
+      if (!(z > travelZ + PRECISION && cmd.z <= travelZ + PRECISION)) return '';
+      this.currentPosition.z = travelZ;
+      this.currentFeed = feed;
+      this.modalState.motionMode = 'G1';
+      return `G1 Z${this.formatZ(travelZ)} F${this.formatFeed(feed)}\n`;
+    }
+
     generateLinear(cmd) {
+      const preamble = this.feedDownToTravel(cmd);
       const needsGCode = !this.config.modalCommands || this.modalState.motionMode !== 'G1';
       const { coords, hasMotion } = this._motionCoords(cmd, needsGCode);
       // Feed rate
@@ -884,7 +1007,7 @@
       let code = needsGCode ? 'G1' : '';
       if (coords.length > 0) code += (code ? ' ' : '') + coords.join(' ');
       if (needsGCode) this.modalState.motionMode = 'G1';
-      return code;
+      return preamble + code;
     }
 
     generateDwell(cmd) {
@@ -1099,6 +1222,9 @@
       this.currentPosition = { x: 0, y: 0, z: 0, a: null };
       this.currentFeed = null;
       this.currentSpindle = 0;
+      // Set per plan by GCodeGenerator: feedDownToTravel reads them.
+      this.drillTravelZ = null;
+      this.cuttingFeed = null;
       // null, not 0: 0 is a legal T word on some controls and would
       // suppress the first real selection.
       this.currentToolNumber = null;

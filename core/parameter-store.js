@@ -386,11 +386,42 @@
       const out = {};
       for (const [name, value] of Object.entries(values)) {
         const def = this.parameterDefinitions[name];
-        if (value == null || !def || Object.hasOwn(pinned, name)) continue;
+        if (value == null || !def || Object.hasOwn(pinned, name) || def.settingFrom?.[opType]) continue;
         if (def.operationTypes && !def.operationTypes.includes(opType)) continue;
         out[name] = value;
       }
       return out;
+    }
+
+    /** The parameters of `opType` that start from a machine setting (settingFrom), by name. */
+    settingValues(opType) {
+      const out = {};
+      for (const [name, def] of Object.entries(this.parameterDefinitions)) {
+        const path = def?.settingFrom?.[opType];
+        const value = path ? this.readSetting(path) : undefined;
+        if (value != null) out[name] = value;
+      }
+      return out;
+    }
+
+    /**
+     * Carries a changed machine setting into an operation already loaded, where the operator
+     * has not set the parameter on the operation itself.
+     * @returns {boolean} whether anything changed
+     */
+    followSettings(operation) {
+      const state = this.operationStates.get(operation.id);
+      if (!state) return false;
+      const own = new Set(operation.userOverrides || []);
+      let changed = false;
+      for (const [name, value] of Object.entries(this.settingValues(operation.type))) {
+        const stage = this.parameterDefinitions[name].stage;
+        if (own.has(name) || state[stage]?.[name] === value) continue;
+        (state[stage] ??= {})[name] = value;
+        this.notifyChange(operation.id, stage, name, value);
+        changed = true;
+      }
+      return changed;
     }
 
     getDefaults(operationType, selectedToolId = null) {
@@ -428,6 +459,8 @@
           if (v !== undefined) defaults[name] = def.negate ? -v : v;
         }
       }
+      // The operator's own starting values (Machine Settings > CNC Defaults)
+      Object.assign(defaults, this.settingValues(operationType));
       return defaults;
     }
 

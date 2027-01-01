@@ -67,14 +67,14 @@
       "type": "flat",
       "geometry": { "diameter": 0.6, "flutes": 2, "cuttingLength": 8.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 280, "plungeRate": 90, "spindleSpeed": 10000, "maxDepthPerPass": 0.12, "stepOver": 55 },
-      "operations": ["clearing", "cutout", "drill", "profile", "pocket"]
+      "operations": ["isolation", "clearing", "cutout", "drill", "profile", "pocket"]
     },
     {
       "id": "em_0.8mm_flat",
       "type": "flat",
       "geometry": { "diameter": 0.8, "flutes": 2, "cuttingLength": 10.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 300, "plungeRate": 100, "spindleSpeed": 10000, "maxDepthPerPass": 0.15, "stepOver": 60 },
-      "operations": ["clearing", "cutout", "drill", "profile", "pocket"]
+      "operations": ["isolation", "clearing", "cutout", "drill", "profile", "pocket"]
     },
     {
       "id": "em_1.0mm_flat",
@@ -128,42 +128,42 @@
     {
       "id": "vbit_10deg_0.1mm",
       "type": "vbit",
-      "geometry": { "diameter": 3.175, "tipDiameter": 0.1, "angle": 10, "effectiveDiameter": 0.12, "cuttingLength": 3.0, "shankDiameter": 3.175, "totalLength": 38 },
+      "geometry": { "diameter": 3.175, "tipDiameter": 0.1, "angle": 10, "cuttingLength": 3.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 80, "plungeRate": 20, "spindleSpeed": 18000, "maxDepthPerPass": 0.02, "stepOver": 30 },
       "operations": ["isolation", "engrave", "vcarve"]
     },
     {
       "id": "vbit_20deg_0.1mm",
       "type": "vbit",
-      "geometry": { "diameter": 3.175, "tipDiameter": 0.1, "angle": 20, "effectiveDiameter": 0.14, "cuttingLength": 4.0, "shankDiameter": 3.175, "totalLength": 38 },
+      "geometry": { "diameter": 3.175, "tipDiameter": 0.1, "angle": 20, "cuttingLength": 4.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 90, "plungeRate": 25, "spindleSpeed": 16000, "maxDepthPerPass": 0.03, "stepOver": 35 },
       "operations": ["isolation", "engrave", "vcarve"]
     },
     {
       "id": "vbit_30deg_0.1mm",
       "type": "vbit",
-      "geometry": { "diameter": 3.175, "tipDiameter": 0.1, "angle": 30, "effectiveDiameter": 0.15, "cuttingLength": 5.0, "shankDiameter": 3.175, "totalLength": 38 },
+      "geometry": { "diameter": 3.175, "tipDiameter": 0.1, "angle": 30, "cuttingLength": 5.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 100, "plungeRate": 30, "spindleSpeed": 15000, "maxDepthPerPass": 0.05, "stepOver": 40 },
       "operations": ["isolation", "engrave", "vcarve"]
     },
     {
       "id": "vbit_45deg_0.2mm",
       "type": "vbit",
-      "geometry": { "diameter": 3.175, "tipDiameter": 0.2, "angle": 45, "effectiveDiameter": 0.28, "cuttingLength": 6.0, "shankDiameter": 3.175, "totalLength": 38 },
-      "cutting": { "feedRate": 120, "plungeRate": 40, "spindleSpeed": 14000, "maxDepthPerPass": 0.08, "stepOver": 40 },
+      "geometry": { "diameter": 3.175, "tipDiameter": 0.2, "angle": 45, "cuttingLength": 6.0, "shankDiameter": 3.175, "totalLength": 38 },
+      "cutting": { "feedRate": 350, "plungeRate": 200, "spindleSpeed": 10000, "maxDepthPerPass": 0.08, "stepOver": 40 },
       "operations": ["isolation", "engrave", "vcarve"]
     },
     {
       "id": "vbit_60deg_0.2mm",
       "type": "vbit",
-      "geometry": { "diameter": 3.175, "tipDiameter": 0.2, "angle": 60, "effectiveDiameter": 0.32, "cuttingLength": 8.0, "shankDiameter": 3.175, "totalLength": 38 },
+      "geometry": { "diameter": 3.175, "tipDiameter": 0.2, "angle": 60, "cuttingLength": 8.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 150, "plungeRate": 50, "spindleSpeed": 12000, "maxDepthPerPass": 0.1, "stepOver": 40 },
       "operations": ["isolation", "engrave", "vcarve"]
     },
     {
       "id": "vbit_90deg_0.3mm",
       "type": "vbit",
-      "geometry": { "diameter": 3.175, "tipDiameter": 0.3, "angle": 90, "effectiveDiameter": 0.5, "cuttingLength": 10.0, "shankDiameter": 3.175, "totalLength": 38 },
+      "geometry": { "diameter": 3.175, "tipDiameter": 0.3, "angle": 90, "cuttingLength": 10.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 180, "plungeRate": 60, "spindleSpeed": 10000, "maxDepthPerPass": 0.15, "stepOver": 45 },
       "operations": ["isolation", "clearing", "engrave", "vcarve"]
     },

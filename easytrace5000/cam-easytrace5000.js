@@ -26,6 +26,9 @@
       // Copper drawn in 3D with every cutter removed, keyed by operation
       // id; `inputs` are the arrays it was computed from.
       this.copper3D = { inputs: null, byOp: new Map(), pending: null };
+      this.boardLayout = new BoardLayout(this);
+      this.simulation = new JobSimulation(this);
+      this.notMilled = []; // files of the running batch that are not cut (routeFile)
     }
 
     // ────────────────────────────────────────────────────────────────────
@@ -207,8 +210,41 @@
       }
     }
 
+    /** A dropped folder is a board: it loads in the remembered operation layout (board-layout.js). */
+    takeDrop(dataTransfer) {
+      const directories = BoardLayout.droppedDirectories(dataTransfer);
+      if (directories.length === 0) return false;
+      this.boardLayout.load(() => BoardLayout.readDirectories(directories));
+      return true;
+    }
+
+    bindSharedEvents() {
+      super.bindSharedEvents();
+      const input = document.getElementById('folder-input-hidden');
+      document.getElementById('toolbar-load-board-folder').addEventListener('click', () => {
+        this.closeDropdown();
+        input.click();
+      });
+      input.addEventListener('change', () => {
+        const files = [...input.files];
+        input.value = '';
+        if (files.length > 0) this.boardLayout.load(() => BoardLayout.fromFileList(files));
+      });
+      document.getElementById('simulate-btn').addEventListener('click', () => this.simulation.open());
+      document.getElementById('toolbar-simulate').addEventListener('click', () => {
+        this.closeDropdown();
+        this.simulation.open();
+      });
+      document.getElementById('toolbar-save-board-layout').addEventListener('click', () => {
+        this.closeDropdown();
+        this.boardLayout.saveCurrent();
+      });
+    }
+
+    /** This build is CNC only: it opens on the workspace, without the welcome or the laser choice. */
     onFinalize() {
-      this.modalManager.showStartupModal();
+      if (this.core.settings.pipeline.machineClass !== 'router' || this.core.settings.pipeline.classByType) this.setMachineClass('router');
+      this.modalManager.checkHash();
     }
 
     returnFocusToTree() {
@@ -223,9 +259,40 @@
     // File Processing
     // ────────────────────────────────────────────────────────────────────
 
+    /**
+     * The operation a dropped file loads as. KiCad names every layer .gbr, so the extension alone
+     * would send the board outline to isolation. Order: the Gerber X2 FileFunction attribute, the
+     * usual outline name, then the extension. Layers nobody mills (mask, legend, paste) are named
+     * in the status bar and left out.
+     * @param {File} file
+     * @returns {Promise<?string>}
+     */
+    async routeFile(file) {
+      const byExtension = super.routeFile(file);
+      if (!byExtension || byExtension === 'drill' || /\.svg$/i.test(file.name)) return byExtension;
+      // The attribute sits in the header; X1 output carries it as a G04 comment.
+      const head = await file.slice(0, 4096).text();
+      const fn = head.match(/TF\.FileFunction,([A-Za-z]+)/)?.[1]?.toLowerCase();
+      if (fn === 'copper') return byExtension === 'clearing' ? 'clearing' : 'isolation';
+      if (fn === 'profile') return 'cutout';
+      if (fn) {
+        this.notMilled.push(file.name);
+        return null;
+      }
+      if (/edge[._-]?cuts/i.test(file.name)) return 'cutout';
+      return byExtension;
+    }
+
     clearWorkspace() {
       this.core.clearAll();
       this.ui.navTreePanel.refreshTree();
+    }
+
+    /** A batch that held layers nobody mills says so last, over the summary of what loaded. */
+    async ingestFiles(...args) {
+      this.notMilled = [];
+      await super.ingestFiles(...args);
+      if (this.notMilled.length > 0) this.ui.setStatus(i18n.t('messages.files.notMilled', { files: this.notMilled }), 'warning');
     }
 
     async processFile(file, type) {
@@ -437,7 +504,6 @@
     // ────────────────────────────────────────────────────────────────────
 
     onPipelineSelected(pipelineId) {
-      if (pipelineId === 'laser') return 'laserConfig';
       this.setMachineClass('router');
       return 'quickstart';
     }
@@ -445,7 +511,8 @@
     modalTable() {
       return {
         ...super.modalTable(),
-        laserConfig: { id: 'laser-config-modal', view: LaserConfigView, onDismiss: 'quickstart' }
+        laserConfig: { id: 'laser-config-modal', view: LaserConfigView, onDismiss: 'quickstart' },
+        simulation: { id: 'simulation-modal', view: SimulationView }
       };
     }
 

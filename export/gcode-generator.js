@@ -312,12 +312,9 @@
       this.untransformedPosition = { x: 0, y: 0, z: 0 };
       // Shallow clone
       options = { ...options };
-      // File text is English whatever the interface language. Controls read comments as
-      // ASCII, and folding to it (BasePostProcessor.sanitizeComment) leaves a non-Latin
-      // pack's comments with no words at all; one language also keeps a program reading the
-      // same for whoever opens it later - another operator, a forum, a support request.
-      // Names stay as written, folded.
-      options.text = (key, values = null) => this.lang.english(`output.gcode.${key}`, values);
+      // Comments follow the interface language where its pack words them, else English.
+      // Posts fold them to printable ASCII (BasePostProcessor.sanitizeComment).
+      options.text = (key, values = null) => this.lang.t(`output.gcode.${key}`, values);
       // An indexer (rotary.continuous false) has limited travel: a program that
       // turns it more than once is refused rather than run into its stops.
       if (caps.rotary.routes.length > 0 && !caps.rotary.continuous) {
@@ -488,6 +485,9 @@
           const spindleGcode = this.currentProcessor.setSpindle(spindle, dwell, options);
           if (spindleGcode) output.push(spindleGcode);
         }
+        // Drill plans carry the travel height they plunge from (processPeckMark)
+        this.currentProcessor.drillTravelZ = metadata.drillTravelZ ?? null;
+        this.currentProcessor.cuttingFeed = metadata.feedRate ?? null;
         // Process commands
         for (const cmd of plan.commands) {
           const startPosForTransform = { ...this.untransformedPosition };

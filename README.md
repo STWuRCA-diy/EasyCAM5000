@@ -1,5 +1,26 @@
 # EasyCAM5000 - Browser-Based CAM Tools
 
+> [!IMPORTANT]
+> **This is a modified version of EasyCAM5000, not the original.** It is based on v1.7.9 by [Ricardo Marques (Eltryus)](https://github.com/RicardoJCMarques/EasyCAM5000) and was changed in December 2026 and January 2027 by [STWuRCA-diy](https://github.com/STWuRCA-diy), with the help of Claude (AI). The original author is not involved in it and does not endorse it. Please report problems with this version here, not to the original project.
+>
+> The changes were tested in a browser only, **not on a machine**. Check every G-code file before you run it.
+
+## What is different in this version
+
+- **Isolation fixes:** rounded ends on arcs and a 0.02 mm allowance so passes do not cut into copper, plus a check for gaps between copper areas that are too narrow for the tool.
+- **Saved operation layout:** drop a board folder and its files are matched by name and role to the saved operations.
+- **Operation tiles:** drag files inside a group to change the machining order. Export and simulation follow it.
+- **Simulation:** a Simulate button plays the whole board, or one file, in EasyView5000 without exporting first. Through holes are visible from below, the orientation cube snaps to its sides, and the tool can be hidden.
+- **Drilling goes deeper by default:** the drill tip cone is added to the depth so holes come out at full diameter underneath. Put a spoilboard under the board, or turn the option off in the drilling settings.
+- **Tools panel, ZIP export and PDF tool list:** your own tools, one G-code file per operation, and a G-code check before saving.
+- **Polish interface** and an Electron wrapper for macOS in [`desktop/`](./desktop/README.md). The interface starts in Polish, CNC mode, with the origin at the top right.
+
+The live links below open the original app, not this version. To run this one, use `python3 serve.py` and open `http://127.0.0.1:8000/easytrace5000/`.
+
+The licence is unchanged: AGPL-3.0-or-later. Some example files have their own licences, see [examples/README.md](./examples/README.md).
+
+---
+
 ![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
 ![Status: Active](https://img.shields.io/badge/status-active-success.svg)
 ![Tech: VanillaJS](https://img.shields.io/badge/tech-Vanilla_JS-yellow.svg)

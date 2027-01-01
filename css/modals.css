@@ -1817,3 +1817,14 @@
     font-size: var(--font-size-xs);
   }
 }
+
+/* The G-code check's verdict, above the export warnings */
+.preview-validation-ok {
+  color: var(--color-success, #15803d);
+  font-weight: 600;
+}
+
+.preview-validation-error {
+  color: var(--color-error, #b91c1c);
+  font-weight: 600;
+}

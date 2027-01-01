@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="pl" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="worker-src 'self';">
@@ -346,7 +346,7 @@
             </div>
           </div>
           <div class="origin-buttons">
-            <button class="btn btn--compact btn--secondary" id="stock-bottom-left-btn" data-i18n="params.bottomLeft.label">Bottom-Left</button>
+            <button class="btn btn--compact btn--secondary" id="stock-top-right-btn" data-i18n="params.topRight.label">Top-Right</button>
             <button class="btn btn--compact btn--secondary" id="stock-center-btn" data-i18n="params.center.label">Center</button>
           </div>
           <div class="origin-buttons">
@@ -915,21 +915,21 @@
               <input type="text" id="exporter-filename">
               <p class="exporter-summary" id="exporter-summary"></p>
             </div>
-            <div class="property-field field-group export-option" id="exporter-single-file-field">
+            <div class="property-field field-group export-option hidden" id="exporter-single-file-field">
               <label class="checkbox-label">
                 <input type="checkbox" id="exporter-single-file">
                 <span data-i18n="modals.exporter.singleFile.label">Export as single file</span>
                 <small class="option-reason"></small>
               </label>
             </div>
-            <div class="property-field field-group export-option" id="exporter-split-drills-field">
+            <div class="property-field field-group export-option hidden" id="exporter-split-drills-field">
               <label class="checkbox-label">
                 <input type="checkbox" id="exporter-split-drills">
                 <span data-i18n="modals.exporter.splitDrills.label">Split drill files by bit</span>
                 <small class="option-reason"></small>
               </label>
             </div>
-            <div class="property-field field-group export-option" id="exporter-zip-field">
+            <div class="property-field field-group export-option hidden" id="exporter-zip-field">
               <label class="checkbox-label">
                 <input type="checkbox" id="exporter-zip" checked>
                 <span data-i18n="modals.exporter.zip.label">Bundle files into one .zip</span>
@@ -960,14 +960,14 @@
                 <span id="tool-library-summary" class="is-hidden" data-i18n="modals.exporter.toolLibrary">Tools from the custom library <strong id="tool-library-summary-label" data-i18n-slot="file">tools.json</strong>.</span>
               </p>
             </div>
-            <div class="property-field field-group export-option">
+            <div class="property-field field-group export-option hidden">
               <label class="checkbox-label">
-                <input type="checkbox" id="exporter-tool-changes">
+                <input type="checkbox" id="exporter-tool-changes" checked>
                 <span data-i18n="modals.exporter.toolChanges.label">Insert tool change commands</span>
                 <small class="option-reason"></small>
               </label>
             </div>
-            <div class="property-field field-group export-option" id="exporter-group-by-tool-field">
+            <div class="property-field field-group export-option hidden" id="exporter-group-by-tool-field">
               <label class="checkbox-label">
                 <input type="checkbox" id="exporter-group-by-tool">
                 <span data-i18n="modals.exporter.groupByTool.label">Group operations by tool</span>
@@ -1008,6 +1008,7 @@
       <div class="modal-footer exporter-footer">
         <button class="btn btn--secondary" id="exporter-cancel-btn" data-modal-close aria-label="Cancel and close modal" data-i18n="common.cancel" data-i18n-attr="aria-label:modals.exporter.cancelAria">Cancel</button>
         <div class="exporter-actions">
+          <button class="btn btn--secondary" id="exporter-pdf-tools-btn" type="button" data-i18n="modals.exporter.toolList">PDF - tool list</button>
           <button class="btn btn--secondary" id="exporter-calculate-btn" aria-label="Generate G-code preview" data-i18n="modals.exporter.calculate.label" data-i18n-attr="aria-label:modals.exporter.calculateAria">Calculate Toolpaths</button>
           <button class="btn btn--primary" id="exporter-execute-btn" aria-label="Export selected files" data-i18n="modals.exporter.export" data-i18n-attr="aria-label:modals.exporter.exportAria">Export Files</button>
         </div>
@@ -1144,6 +1145,7 @@
        Don't add them as <script src> or build.js will concatenate ESM into the
        classic bundle. -->
   <script defer src="../tools/tool-library.js"></script>
+  <script defer src="../tools/user-tools.js"></script>
   <script defer src="../ui/ui-tooltip.js"></script>
   <script defer src="../ui/ui-input-renderer.js"></script>
   <script defer src="../ui/ui-status-manager.js"></script>
@@ -1181,6 +1183,8 @@
   <script defer src="../export/processors/fanuc-processor.js"></script>
   <script defer src="../export/processors/winpcnc-processor.js"></script>
   <script defer src="../export/gcode-generator.js"></script>
+  <script defer src="../export/gcode-validator.js"></script>
+  <script defer src="../export/tool-list-pdf.js"></script>
   <script defer src="../export/graphics-exporter.js"></script>
   <script defer src="../utils/zip-archive.js"></script>
   <script defer src="../utils/canvas-exporter.js"></script>
@@ -1190,6 +1194,7 @@
   <script defer src="../core/pipeline-context.js"></script>
   <script defer src="../core/operation-ingest.js"></script>
   <script defer src="../core/settings-store.js"></script>
+  <script defer src="../core/settings-migration.js"></script>
   <script defer src="../core/cam-core.js"></script>
   <script defer src="../core/app-controller.js"></script>
   <script defer src="../core/cam-controller.js"></script>

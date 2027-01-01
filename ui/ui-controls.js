@@ -146,6 +146,16 @@
         const content = targetId ? document.getElementById(targetId) : null;
         const indicator = header.querySelector('.collapse-indicator');
         if (!content || !indicator) return;
+        // data-persist-key: the section comes back as it was left
+        const persistKey = header.dataset.persistKey;
+        if (persistKey) {
+          try {
+            const saved = localStorage.getItem(persistKey);
+            if (saved !== null) content.classList.toggle('collapsed', saved === '1');
+          } catch {
+            // Storage blocked: the markup decides
+          }
+        }
         // Make header focusable
         header.setAttribute('tabindex', '0');
         header.setAttribute('role', 'button');
@@ -157,6 +167,12 @@
           content.classList.toggle('collapsed');
           indicator.classList.toggle('collapsed');
           header.setAttribute('aria-expanded', !content.classList.contains('collapsed'));
+          if (!persistKey) return;
+          try {
+            localStorage.setItem(persistKey, content.classList.contains('collapsed') ? '1' : '0');
+          } catch {
+            // Storage blocked: the choice lasts for this page load only
+          }
         };
         header.addEventListener('click', toggle);
         // Keyboard handler

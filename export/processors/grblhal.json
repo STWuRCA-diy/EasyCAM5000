@@ -36,7 +36,7 @@
     "useM6": true,
     "initialToolUsesM6": false,
     "emitsInitialTool": true,
-    "pauseAfterToolChange": true,
+    "pauseAfterToolChange": false,
     "toolLengthComp": ["none", "table"],
     "supportsAbsoluteZ": false,
     "toolNumberMax": null,
@@ -51,7 +51,7 @@
   },
   "defaults": {
     "startCode": "",
-    "endCode": "M5\nG0 X0 Y0\nM2",
+    "endCode": "M2",
     "toolLengthCompMode": "none",
     "rotaryRoute": "wrapped-linear",
     "indexDwell": 0.3,

@@ -181,6 +181,11 @@
       return [this.appendComment(`G0 Z${this.formatZ(z)}`, 'comments.retractSafeZ', options)];
     }
 
+    /** The control owns the change. */
+    get operatorSwaps() {
+      return false;
+    }
+
     /** No G43: tool lengths live in the control's own tool table. */
     toolChangeSwap(toolNumber, options) {
       return [`T${String(toolNumber).padStart(2, '0')} M6`];

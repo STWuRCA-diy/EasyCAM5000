@@ -53,7 +53,7 @@
   },
   "defaults": {
     "startCode": "G64",
-    "endCode": "M5\nG0 X0 Y0\nM30",
+    "endCode": "M30",
     "toolLengthCompMode": "table",
     "rotaryRoute": "a-word",
     "indexDwell": 0.3,

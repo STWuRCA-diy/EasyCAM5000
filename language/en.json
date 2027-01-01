@@ -158,6 +158,14 @@
       "supportAria": "Opens the Support Project modal",
       "developer": "by ELTRYUS",
       "developerAria": "Eltryus, developer of EasyCAM5000"
+    },
+    "viewCube": {
+      "top": "Top",
+      "bottom": "Bottom",
+      "front": "Front",
+      "back": "Back",
+      "left": "Left",
+      "right": "Right"
     }
   },
   "status": {
@@ -256,7 +264,12 @@
       },
       "hideGenerated": "Hide generated geometry",
       "showGenerated": "Show generated geometry",
-      "generatedVisibilityAria": "Toggle generated geometry visibility"
+      "generatedVisibilityAria": "Toggle generated geometry visibility",
+      "reorder": {
+        "handle": "Drag to change the machining order (Alt+Up, Alt+Down)",
+        "moved": "{file}: now {position} of {count} in the machining order.",
+        "movedKept": "{file}: now {position} of {count} in the machining order. Kept in the remembered layout."
+      }
     },
     "scene": {
       "title": "Imported Objects",
@@ -403,7 +416,15 @@
         "tools": "Tools: {tools}",
         "noTools": "No tool numbers assigned yet.",
         "configureTip": "Assign a strategy, a cutter and a T number per row. Holes and slots of one size get a row each.",
-        "configureDisabledTip": "No hole sizes detected yet - generate once to build the table."
+        "configureDisabledTip": "No hole sizes detected yet - generate once to build the table.",
+        "auto": "Assign automatically",
+        "toolAria": "Tool for {size} mm",
+        "fit": {
+          "exact": "exact",
+          "undersized": "{diff} mm too small",
+          "roundup": "{diff} mm larger",
+          "oversized": "{diff} mm too large"
+        }
       },
       "noDrillOps": "No drill operations loaded. Add a drill file first.",
       "summary": {
@@ -470,7 +491,9 @@
         "paths": "<strong>Paths Generated:</strong> {count}",
         "achievedWidth": "<strong>Achieved Width:</strong> {actual:mm} (target: {target:mm})",
         "clearingDepth": "<strong>Clearing Depth:</strong> {actual:mm}",
-        "noPaths": "0 paths generated. Tool diameter or offset may be too large."
+        "noPaths": "0 paths generated. Tool diameter or offset may be too large.",
+        "toolFit": "<strong>Tool clearance:</strong> ⌀{diameter} mm: fits {fits}, exact {exact}, too narrow {blocked} (narrowest {gap} mm)",
+        "toolFitTip": "A gap gets its isolation path when the copper-to-copper clearance is at least the tool diameter, with a small tolerance."
       },
       "exportSummary": {
         "stencilTitle": "Stencil Export Summary",
@@ -525,6 +548,25 @@
       "pageNext": "Next lines",
       "empty": "Paste a program here, or drop files anywhere on the page",
       "pastedName": "Pasted program"
+    },
+    "tools": {
+      "title": "Tools",
+      "name": "Name",
+      "type": "Type",
+      "diameter": "Diameter / tip ⌀",
+      "angle": "V-bit angle",
+      "feeds": "Feeds (optional)",
+      "add": "Add tool",
+      "listAria": "Tool library",
+      "own": "own",
+      "added": "Added {name}",
+      "removed": "Removed {name}",
+      "deleteAria": "Delete tool {name}",
+      "errors": {
+        "name": "Give the tool a name.",
+        "diameter": "The diameter must be greater than zero.",
+        "angle": "The V-bit angle must be between 0 and 180."
+      }
     }
   },
   "modals": {
@@ -709,7 +751,8 @@
         "listKeys": "Move through the program lines, while the list has focus",
         "openFiles": "Open G-code files",
         "pauseOrDeselect": "Pause, then clear the selected line",
-        "verbose": "Toggle verbose debug"
+        "verbose": "Toggle verbose debug",
+        "originTopRight": "Origin to top-right"
       },
       "a11y": {
         "title": "Accessibility Navigation",
@@ -843,7 +886,8 @@
         "size": "⌀{diameter:mm} ({label})"
       },
       "stencilSeparate": "Exported as a separate file - stencil stock is always different stock/setup.",
-      "releasesPartLast": "Cuts the part free, so it always runs last."
+      "releasesPartLast": "Cuts the part free, so it always runs last.",
+      "toolList": "PDF - tool list"
     },
     "drillTooling": {
       "title": "Drill Tooling",
@@ -1071,7 +1115,11 @@
         "one": "{feature}: {count} feature skipped - no usable tool assigned",
         "other": "{feature}: {count} features skipped - no usable tool assigned"
       },
-      "pointDepth": "Through holes go {depth:mm} deeper for the drill point, so they leave the stock at full size."
+      "pointDepth": "Through holes go {depth:mm} deeper for the drill point, so they leave the stock at full size.",
+      "undersized": {
+        "one": "{hole} mm hole ({count}): no matching bit, the {tool} mm one leaves it too small",
+        "other": "{hole} mm holes ({count}): no matching bit, the {tool} mm one leaves them too small"
+      }
     },
     "quickstart": {
       "willShow": "Quickstart will show on next visit"
@@ -1153,7 +1201,12 @@
       "reasonNoData": "renderer returned no data",
       "pngUnavailable": "PNG export needs OffscreenCanvas or a DOM canvas; neither is available in this browser. Export SVG instead.",
       "pngTooLarge": "Could not allocate a {width} x {height} canvas. Lower the export DPI.",
-      "pngEmpty": "PNG encoding returned no data."
+      "pngEmpty": "PNG encoding returned no data.",
+      "rejected": "The G-code check found errors, export is blocked: {files}",
+      "calculated": {
+        "one": "Toolpath calculated, G-code checked",
+        "other": "{count} files calculated, G-code checked"
+      }
     },
     "view": {
       "canvasEmpty": "Nothing on the canvas to export",
@@ -1227,7 +1280,8 @@
       "programListed": "Added {file} to Files",
       "programClosed": "Closed {file}",
       "pasteRefused": "The clipboard could not be read. Paste with Ctrl+V, or drop the file instead.",
-      "pasteEmpty": "The clipboard holds no text."
+      "pasteEmpty": "The clipboard holds no text.",
+      "notMilled": "Skipped layers that are not milled: {files}"
     },
     "machine": {
       "postSwitched": "Switched to {post}. Recalculate toolpaths to apply changes."
@@ -1371,7 +1425,9 @@
       "originCenter": "Preview: Origin at board center (not saved)",
       "cannotCenter": "Cannot center - no board bounds yet",
       "originBottomLeft": "Preview: Origin at board bottom-left (not saved)",
-      "cannotBottomLeft": "Cannot set bottom-left - no board bounds yet"
+      "cannotBottomLeft": "Cannot set bottom-left - no board bounds yet",
+      "originTopRight": "Preview: Origin at board top-right (not saved)",
+      "cannotTopRight": "Cannot set top-right - no board bounds yet"
     },
     "toolpaths": {
       "needFeeds": "Set {feeds} above zero before calculating toolpaths. Feeds seed from the selected tool - pick one, or type a value.",
@@ -1664,6 +1720,24 @@
       "depthFlattened": "{percent:%} of the grid is deeper than the {depth:mm} depth window and was flattened to a plane at {z:mm}. Raise the depth or set it to 0 (auto).",
       "noCoverage": "No model coverage on the sliced grid - nothing to machine. Check the rotation axis, the model orientation, and that the mesh is closed.",
       "noLength": "The chuck/tail end offsets leave no machinable length (window [{from}..{to}] of {total} stations). A negative offset trims inward from that end - reduce it, or set it to 0. Nothing was generated."
+    },
+    "gcodeCheck": {
+      "arcFixed": "Arc on line {line}: radius error {delta} mm, repaired (GRBL error:33)",
+      "arcRejected": "Line {line}: GRBL rejects the {word} arc (error:33), radius error {delta} mm",
+      "rapidAtDepth": "Line {line}: rapid XY move of {distance} mm at Z={z} (the tool may drag)",
+      "fixes": "arcs repaired: {count}",
+      "errors": "errors: {count}",
+      "warnings": "warnings: {count}",
+      "summary": "G-code check: {parts}",
+      "ok": "G-code OK (GRBL check)",
+      "blocked": "The controller would reject this program ({count} errors)"
+    },
+    "isolation": {
+      "toolBlocked": {
+        "one": "The ⌀{diameter} mm tool does not fit {count} gap between copper (narrowest {gap} mm). That gap stays uncut: use a smaller tool.",
+        "other": "The ⌀{diameter} mm tool does not fit {count} gaps between copper (narrowest {gap} mm). Those gaps stay uncut: use a smaller tool."
+      },
+      "toolTight": "Tight gaps: {count} as wide as the ⌀{diameter} mm tool (narrowest {gap} mm). They are cut."
     }
   },
   "history": {
@@ -1851,7 +1925,9 @@
     "strategy": "Cutting Strategy",
     "cutout": "Cutout Settings",
     "machine": "Machine Configuration",
-    "laser_export": "Export Settings"
+    "laser_export": "Export Settings",
+    "toolchange": "Tool Change & Park",
+    "cnc": "CNC Defaults"
   },
   "params": {
     "applyOrigin": {
@@ -3028,6 +3104,69 @@
         "medium": "Medium",
         "high": "High"
       }
+    },
+    "toolChangeZ": {
+      "label": "Tool Change Z",
+      "help": "Height the machine parks at for a tool change and at the end of the program."
+    },
+    "parkX": {
+      "label": "Park X",
+      "help": "X of the tool change and end-of-program position."
+    },
+    "parkY": {
+      "label": "Park Y",
+      "help": "Y of the tool change and end-of-program position."
+    },
+    "probeAfterChange": {
+      "label": "Probe Z after a tool change",
+      "help": "After a swap in a milling file the program holds (M0), probes the board with G38.2, sets Z with G92 and holds again so the probe can be unclipped. Drill files only hold."
+    },
+    "probeZ": {
+      "label": "Probe Z Limit",
+      "help": "Lowest Z the probe may reach before the controller stops with an alarm."
+    },
+    "probeFeed": {
+      "label": "Probe Feed",
+      "help": "Feed of the probing move."
+    },
+    "isolationCutDepth": {
+      "label": "Isolation Depth"
+    },
+    "isolationFeedRate": {
+      "label": "Isolation Feed"
+    },
+    "isolationPlungeRate": {
+      "label": "Isolation Plunge"
+    },
+    "drillCutDepth": {
+      "label": "Drill Depth"
+    },
+    "drillFeedRate": {
+      "label": "Drill Feed"
+    },
+    "drillPlungeRate": {
+      "label": "Drill Plunge"
+    },
+    "cutoutCutDepth": {
+      "label": "Cutout Depth"
+    },
+    "cutoutFeedRate": {
+      "label": "Cutout Feed"
+    },
+    "cutoutPlungeRate": {
+      "label": "Cutout Plunge"
+    },
+    "roundUpTool": {
+      "label": "Round up to the next drill",
+      "help": "Where no bit matches a hole exactly, take the next larger one instead of the next smaller."
+    },
+    "topRight": {
+      "label": "Top-Right",
+      "help": "Preview the origin at the top-right corner of the board's bounding box."
+    },
+    "hideTool": {
+      "label": "Hide Tool",
+      "help": "Draw the cut stock without the tool over it."
     }
   },
   "units": {
@@ -3158,6 +3297,70 @@
       "solid": "Solid",
       "fused": "Fused",
       "source": "Source"
+    },
+    "gcode": {
+      "comments": {
+        "header": "G-code generated by {app}",
+        "date": "Date: {date}",
+        "processor": "Post-processor: {processor}",
+        "processorCustom": "Post-processor: {processor} (custom)",
+        "separator": "---",
+        "operationCount": "Operations {count}:",
+        "operationEntry": "  - {type}: {file}",
+        "operationEntryTool": "  - {type}: {file} ({tools})",
+        "tool": "T{n}: {diameter}mm",
+        "jobNotes": "Job notes",
+        "initialTool": "Load tool: {name}",
+        "toolDiameter": "Diameter: {diameter}mm",
+        "spindleStart": "Spindle start",
+        "spindleStop": "Spindle stop",
+        "spindleDwell": "Wait for the spindle",
+        "retractSafeZ": "Retract to safe Z",
+        "parkXY": "Move to the tool change position",
+        "parkZ": "Retract to the tool change Z",
+        "toolChange": "Tool change: {name}",
+        "toolChangePause": "Tool change pause - press cycle start",
+        "toolChangeProbePause": "Change the tool, clip the probe to the board, Continue (auto Z probe)",
+        "toolChangeProbe": "Automatic Z probe of the new tool",
+        "absoluteMode": "Absolute mode",
+        "toolChangeProbeCycle": "Probe toward the board (G38.2)",
+        "toolChangeProbeSetZ": "Set Z = board thickness ({thickness}mm)",
+        "toolChangeProbeRetract": "Retract after the probe",
+        "toolChangeProbeRemovePlate": "Unclip the probe, then Continue",
+        "toolLengthComp": "Tool length compensation",
+        "toolLengthCancel": "Cancel tool length compensation",
+        "coolantMist": "Mist coolant on",
+        "coolantFlood": "Flood coolant on",
+        "coolantOff": "Coolant off",
+        "vacuumOn": "Vacuum on",
+        "vacuumOff": "Vacuum off",
+        "parkClearance": "Park at the clearance position",
+        "inverseTimeOn": "Inverse time feed",
+        "inverseTimeOff": "Feed per minute",
+        "rotaryReturn": "Rotary axis back to zero",
+        "rotaryZero": "Rotary axis zero",
+        "rotaryWrapped": "4th axis: wrapped on {word}, {units}",
+        "rotaryWrappedZero": "Z0 = blank surface, radius {radius}mm",
+        "rotaryIndexed": "4th axis: indexed on {word}, {faces} faces",
+        "rotaryIndexedZero": "Z0 = face, {apothem}mm above the axis",
+        "rotaryAbsoluteZero": "Rotation axis {height}mm above machine Z0",
+        "rotaryUnitsArc": "mm of arc",
+        "rotaryUnitsDegrees": "degrees",
+        "fanuc": {
+          "rotaryUnwind": "Unwind the rotary axis"
+        },
+        "makera": {
+          "autoToolChange": "Automatic tool change",
+          "mtcClearance": "Move to the tool change clearance",
+          "mtcRelease": "Paused. Press Play to open the collet.",
+          "mtcInsert": "Paused. Insert the tool and press Play to close.",
+          "mtcCalibState": "Set the calibration state",
+          "mtcCalibRun": "Run the tool length calibration"
+        },
+        "winpcnc": {
+          "zConvention": "Z is negative into the material"
+        }
+      }
     }
   },
   "customFiles": {
@@ -3431,5 +3634,78 @@
         }
       }
     }
+  },
+  "pdf": {
+    "title": "Tool list",
+    "subtitle": "In order of use",
+    "generated": "Created: {date}",
+    "holeDiameter": "Hole ⌀ {size}",
+    "noOps": "Select operations to list their tools.",
+    "saving": "Saving the tool list...",
+    "savedDesktop": "Tool list saved to the Desktop: {file}",
+    "downloaded": "Tool list downloaded: {file}",
+    "saveFailed": "The PDF could not be saved.",
+    "col": {
+      "seq": "No.",
+      "t": "T",
+      "tool": "Tool",
+      "diameter": "Diameter",
+      "operation": "Operation",
+      "file": "File",
+      "note": "Notes"
+    }
+  },
+  "boardLayout": {
+    "menu": {
+      "load": "Load board folder...",
+      "save": "Remember operation layout"
+    },
+    "nothingToSave": "Nothing to remember: load the board files first.",
+    "saved": {
+      "one": "Layout remembered: {count} operation.",
+      "other": "Layout remembered: {count} operations."
+    },
+    "saveSkipped": "Files not recognised and left out: {files}",
+    "starting": "The program is still starting. Drop the folder again in a moment.",
+    "failed": "The folder could not be loaded: {error}",
+    "noMatch": "No files in the folder match the layout (such as B_Cu, PTH, NPTH, Edge_Cuts).",
+    "loading": "Loading board {board}...",
+    "generating": "Generating: {file}",
+    "done": "Loaded {board} in the remembered layout: {loaded} of {total} operations.",
+    "notes": {
+      "missing": "no {layer} file",
+      "noHoles": "{file} has no holes",
+      "otherSide": "{used} instead of {wanted}",
+      "notLoaded": "{file} did not load",
+      "problem": "{file}: {problem}",
+      "sideSkipped": "the other side was left out ({file})",
+      "otherBoards": "the folder holds other boards too: {boards}",
+      "mirror": "B_Cu is the bottom side, turn on mirroring",
+      "openOutline": "the outline is open, close it and generate the path"
+    },
+    "replace": {
+      "title": "Load a new board?",
+      "text": "The current board will be closed, and the origin, rotation and mirroring go back to their starting values.",
+      "board": "New board: <strong>{board}</strong>",
+      "keep": "Remember the current operations and settings as the layout",
+      "confirm": "Load"
+    }
+  },
+  "simulation": {
+    "title": "Machining simulation",
+    "button": "Simulate",
+    "buttonTip": "Play the machining of every operation in the list, in its order",
+    "menu": "Simulate machining",
+    "starting": "Starting the simulation…",
+    "preparing": "Preparing the simulation…",
+    "nothing": "Nothing to simulate: load the board files first.",
+    "notReady": "No toolpaths to simulate. Generate the operations first: {files}",
+    "skipped": "Without toolpaths, left out: {files}",
+    "failed": "The simulation failed: {error}",
+    "wholeBoard": {
+      "one": "Whole board ({count} operation)",
+      "other": "Whole board ({count} operations)"
+    },
+    "oneFile": "{program}: {type}, {file}"
   }
 }

@@ -215,6 +215,24 @@
     }
 
     /**
+     * One T number per cutter over a whole batch, in the order they cut. Files run one at a time
+     * may all call their tool T1; a simulation of them in one program has to tell those apart.
+     * @param {Array} staged - stageToolDescriptors' answer, renumbered in place
+     */
+    renumberTools(staged) {
+      const numbers = new Map();
+      const numberOf = (type, sizes) => {
+        const key = JSON.stringify([type, sizes]);
+        if (!numbers.has(key)) numbers.set(key, numbers.size + 1);
+        return numbers.get(key);
+      };
+      for (const { tool } of staged) {
+        if (tool.cutsWithOwnTool) tool.number = numberOf(tool.type, [tool.id, tool.diameter, tool.geometry ?? null]);
+        for (const entry of Object.values(tool.drillMap || {})) entry.number = numberOf('hole', entry.diameter);
+      }
+    }
+
+    /**
      * Everything the export modal needs to know about tooling.
      * `fileGroups` lists the operation ids written into each output file;
      * without it every operation is its own file. A file that holds more
@@ -481,15 +499,17 @@
      * @returns {number} mm
      */
     drillPointDepth(params, entry) {
-      // TODO(drill-point): multi-tool rows always compensate when pointAngle has a value; give the drill table a per-row switch
+      // One switch for the whole operation, multi-tool rows included: off, a
+      // hole ends exactly at the operation's cut depth.
       const multiTool = DrillHandler.isMultiTool(params);
-      if (!multiTool && !params.drillPointComp) return 0;
+      if (!params.drillPointComp) return 0;
       const thickness = this.core.settings.machine.stock.thickness;
       if (!(thickness > 0) || Math.abs(params.cutDepth) < thickness - EPSILON) return 0;
       const record = entry.tool.id ? this.core.toolLibrary.getTool(entry.tool.id) : null;
       const geometry = { ...(record?.geometry || {}), diameter: entry.toolDiameter };
-      // In single-tool mode, checking Tip Compensation asserts a pointed tool even on a flat/unlisted cutter
-      const type = multiTool ? (record?.type ?? entry.tool.type) : 'drill';
+      // A listed tool's own type decides, so a flat cutter never goes deeper; an unlisted one in
+      // single-tool mode is taken for a drill
+      const type = record?.type ?? (multiTool ? entry.tool.type : 'drill');
       return ToolProfile.pointLength({ type, geometry });
     }
 

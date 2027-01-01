@@ -310,7 +310,7 @@
 
     /** Context pairs → plans → metrics. */
     async computePlans(operationIds, parameterStore, opts = {}) {
-      const pairs = this.buildOperationContextPairs(operationIds, parameterStore, { warnLabel: opts.warnLabel });
+      const pairs = this.buildOperationContextPairs(operationIds, parameterStore, { warnLabel: opts.warnLabel, renumberTools: opts.renumberTools });
       if (pairs.length === 0) return { pairs: [], plans: [], warnings: [], metrics: null };
       const { plans, warnings } = await this.runStages(pairs, {
         optimize: opts.optimize !== false,
@@ -631,9 +631,12 @@
       // treat names that differ only in case as one file.
       const taken = new Set();
       const files = drafts.map(({ parts, ...file }) => {
+        const short = file.format === 'gcode' && !file.splitKey && file.operationIds.length === 1
+          ? this.shortFileName(this.store.getOperation(file.operationIds[0]))
+          : null;
         // A part that repeats the base name is dropped, or the first
         // operation's own file would read board-isolation-board.
-        const stem = [baseName, ...parts.filter(part => part !== baseName)].join('-');
+        const stem = short ?? [baseName, ...parts.filter(part => part !== baseName)].join('-');
         const ext = extension[file.format];
         let filename = stem + ext;
         for (let n = 2; taken.has(filename.toLowerCase()); n++) filename = `${stem}-${n}${ext}`;
@@ -645,6 +648,28 @@
         canCombine: board.length > 1 || raster.length > 1 || vector.length > 1,
         files,
       };
+    }
+
+    /**
+     * The short program names the machine's file list shows for a board:
+     * 1 (isolation), drill, co (cutout), and the bit diameter for unplated
+     * holes. Null where an operation has no short name.
+     * @returns {?string}
+     */
+    shortFileName(operation) {
+      if (this.appProfile?.meta?.app !== 'EasyTrace5000') return null;
+      if (operation?.type === 'isolation') return '1';
+      if (operation?.type === 'cutout') return 'co';
+      if (operation?.type !== 'drill') return null;
+      const name = operation.file?.name ?? '';
+      if (!/npth|non-?plated|unplated/i.test(name)) return 'drill';
+      const token = d => {
+        const v = Math.round(d * 100) / 100;
+        return Math.abs(v * 10 - Math.round(v * 10)) < 1e-6 ? v.toFixed(1) : v.toFixed(2);
+      };
+      const rows = Object.values(operation.drillTable?.rows ?? {}).filter(row => row.strategy !== 'skip' && row.toolDiameter > 0);
+      const sizes = [...new Set(rows.map(row => token(row.toolDiameter)))].sort((a, b) => a - b);
+      return sizes.length > 0 ? sizes.join('-') : 'npth';
     }
 
     /**
@@ -718,7 +743,7 @@
       );
       if (split) intent.splitDrillOpIds = splittable.map(op => op.id);
       const plan = this.planExportFiles(intent);
-      intent.zip = gate('zip', plan.files.length > 1 ? null : why('oneFile'));
+      intent.zip = gate('zip', plan.files.length > 0 ? null : why('oneFile'));
       // Every SVG carries the comment block; G-code only where the post can hold comments.
       const gcodeComments =
         plan.files.length === 0 ||
@@ -790,10 +815,26 @@
         travelZ: machine.heights.travelZ,
         maxSafeDepth: machine.heights.maxSafeDepth,
         maxFeed: machine.speeds.maxFeed,
+        toolChangeZ: machine.heights.toolChangeZ,
+        toolChangeX: machine.toolChange.parkX,
+        toolChangeY: machine.toolChange.parkY,
+        // Probing resets Z where the real board is touched; played to its target it would sink the
+        // rest of the job.
+        probeAfterToolChange: machine.toolChange.probeAfterChange && !intent.simulation,
+        simulation: intent.simulation === true,
+        probeZ: machine.heights.probeZ,
+        probeFeed: machine.speeds.probeFeed,
+        probePlateThickness: machine.stock.thickness,
         coolant: machine.coolant,
         vacuum: machine.vacuum,
         stock: intent.stock ?? null
       };
+      // A drill job holds for each bit and leaves Z to the operator; only
+      // milling files run the automatic Z probe after a swap.
+      const optionsFor = file =>
+        file.operationIds.every(id => this.store.getOperation(id)?.type === 'drill')
+          ? { ...genOptions, probeAfterToolChange: false, pauseAfterToolChange: true }
+          : genOptions;
       const optimize = intent.optimize !== false;
       const results = {};
       for (const file of files) {
@@ -810,13 +851,13 @@
           op.preview = { ...savedPreview, primitives: split.primitives, ready: true };
           op.offsets = [{ ...savedOffsets[0], primitives: split.primitives }];
           try {
-            result = await this.generateGCode([op.id], optimize, genOptions, parameterStore);
+            result = await this.generateGCode([op.id], optimize, optionsFor(file), parameterStore);
           } finally {
             op.preview = savedPreview;
             op.offsets = savedOffsets;
           }
         } else {
-          result = await this.generateGCode(file.operationIds, optimize, genOptions, parameterStore);
+          result = await this.generateGCode(file.operationIds, optimize, optionsFor(file), parameterStore);
         }
         if (result?.gcode) {
           results[file.key] = { ...result, label: file.filename };
@@ -846,6 +887,7 @@
         verboseComments: !!intent.verboseComments,
         toolChanges: !!intent.toolChanges,
         groupByTool: !!intent.groupByTool,
+        simulation: !!intent.simulation,
         stock: intent.stock ?? null
       });
     }
@@ -920,8 +962,14 @@
       if (routerFiles.length > 0) {
         const job = await this.computeExportPrograms(intent, parameterStore);
         for (const file of routerFiles) {
-          const gcode = job.ok ? job.results[file.key]?.gcode : null;
-          if (gcode) {
+          const result = job.ok ? job.results[file.key] : null;
+          const gcode = result?.gcode;
+          if (result?.validation?.ok === false) {
+            failures.push({
+              filename: file.filename,
+              reason: { key: 'messages.gcodeCheck.blocked', values: { count: result.validation.errorCount } },
+            });
+          } else if (gcode) {
             blobs.set(file.filename, new Blob([gcode], { type: 'text/plain' }));
           } else {
             failures.push({
@@ -976,6 +1024,7 @@
         if (op) parameterStore.commitToOperation(op);
       }
       const staged = this.pipelineContext.stageToolDescriptors(operationIds, parameterStore);
+      if (options.renumberTools) this.pipelineContext.renumberTools(staged);
       // Build contexts against the resolved descriptors
       const pairs = [];
       for (const entry of staged) {
@@ -1147,7 +1196,8 @@
       const { pairs, plans, warnings, metrics } = await this.computePlans(operationIds, parameterStore, {
         optimize,
         groupByTool: genOptions?.groupByTool === true && genOptions?.singleFile === true,
-        warnLabel: 'CNC'
+        warnLabel: 'CNC',
+        renumberTools: genOptions?.simulation === true
       });
       if (warnings.length) {
         // runStages collects these (dropped rotary plans, etc.)
@@ -1157,7 +1207,9 @@
       if (pairs.length === 0) return { gcode: null };
       // The job notes describe the batch once; the post writes them (GCodeGenerator.jobNotes)
       const options = genOptions?.includeComments ? { ...genOptions, job: this.describeJob(pairs, plans, genOptions) } : genOptions;
-      const gcode = this.gcodeGenerator.generate(plans, options);
+      let gcode = this.gcodeGenerator.generate(plans, options);
+      const checked = this.checkGCode(gcode, genOptions);
+      gcode = checked.gcode;
       const lineCount = typeof gcode === 'string' && gcode.length > 0 ? gcode.trim().split('\n').length : 0;
       return {
         gcode,
@@ -1167,7 +1219,42 @@
         estimatedTime: metrics.estimatedTime,
         totalDistance: metrics.totalDistance,
         toolChanges: this.gcodeGenerator.lastToolChangeCount || 0,
-        warnings: [...warnings, ...(this.gcodeGenerator.lastWarnings || [])]
+        warnings: [...warnings, ...(this.gcodeGenerator.lastWarnings || []), ...checked.notes],
+        validation: checked.validation
+      };
+    }
+
+    /**
+     * What the controller would reject: arcs outside GRBL's radius gate (error:33) are rewritten,
+     * rapid XY moves at cutting height reported. Errors left after the repair stop the export.
+     * @returns {{gcode: string, notes: Array, validation: ?Object}}
+     */
+    checkGCode(gcode, genOptions) {
+      const post = this.gcodeGenerator.getProcessor(genOptions?.postProcessor);
+      // Millimetre G-code with X/Y/Z/I/J words; the Roland's RML is not that.
+      if (!ROOT.GCodeValidator || typeof gcode !== 'string' || !gcode || genOptions?.units === 'inch' || genOptions?.postProcessor === 'roland') {
+        return { gcode, notes: [], validation: null };
+      }
+      const report = ROOT.GCodeValidator.validate(gcode, {
+        autoFix: true,
+        coordinateDecimals: post?.config?.coordinateDecimals ?? 3,
+        cutZThreshold: Math.min(0.2, genOptions.travelZ > 0 ? genOptions.travelZ * 0.25 : 0.2)
+      });
+      const notes = [
+        ...report.fixes.slice(0, 20),
+        ...report.warnings.slice(0, 10),
+        ...report.errors
+      ].map(entry => entry.message);
+      return {
+        gcode: report.gcode,
+        notes,
+        validation: {
+          ok: report.ok,
+          errorCount: report.errors.length,
+          warningCount: report.warnings.length,
+          fixCount: report.fixes.length,
+          summary: ROOT.GCodeValidator.summary(report)
+        }
       };
     }
 

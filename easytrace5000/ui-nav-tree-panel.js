@@ -43,6 +43,10 @@
       this.treeContainer = document.getElementById('operations-tree');
       this.setupCategories();
       this.setupKeyboardNavigation();
+      this.setupToolForm();
+      this.reorder = new OperationReorder(this.treeContainer, (type, ids, movedId) => this.emit('reorder', { type, ids, movedId }));
+      window.addEventListener('toolschange', () => this.renderToolLibrary());
+      this.renderToolLibrary();
 
       this.initialized = true;
       this.debug('NavTreePanel initialized');
@@ -64,6 +68,86 @@
           });
         }
       });
+    }
+
+    // ────────────────────────────────────────────────────────────────────
+    // Tool library
+    // ────────────────────────────────────────────────────────────────────
+
+    /** The add form above the list: the tool is kept in the browser (tools/user-tools.js). */
+    setupToolForm() {
+      const field = name => document.getElementById(`sidebar-tool-${name}`);
+      const type = field('type');
+      const error = field('add-error');
+      const cnc = this.core.settings.machine.cncDefaults;
+      const sync = () => {
+        field('angle-field').hidden = type.value !== 'vbit';
+        const kind = type.value === 'drill' ? 'drill' : 'isolation'; // cncDefaults field prefix
+        field('feed').placeholder = cnc[`${kind}FeedRate`];
+        field('plunge').placeholder = cnc[`${kind}PlungeRate`];
+        field('spindle').placeholder = cnc.spindleSpeed;
+      };
+      type.addEventListener('change', sync);
+      sync();
+      field('add-btn').addEventListener('click', () => {
+        const number = name => parseFloat(field(name).value);
+        const result = this.core.toolLibrary.createUserTool({
+          name: field('name').value,
+          type: type.value,
+          diameter: number('diameter'),
+          angle: number('angle'),
+          feedRate: number('feed'),
+          plungeRate: number('plunge'),
+          spindleSpeed: number('spindle')
+        }, this.core.settings.machine.cncDefaults);
+        error.hidden = !result.error;
+        error.textContent = result.error ? i18n.format(result.error) : '';
+        if (result.error) return;
+        for (const name of ['name', 'diameter', 'feed', 'plunge', 'spindle']) field(name).value = '';
+        this.ui.setStatus(i18n.t('panels.tools.added', { name: result.tool.name }), 'success');
+      });
+    }
+
+    /** Every tool in the library, grouped by type and sorted by size; the user's own can be deleted. */
+    renderToolLibrary() {
+      const list = document.getElementById('tools-library-tree');
+      const library = this.core.toolLibrary;
+      if (!list || !library) return;
+      document.getElementById('tools-library-count').textContent = library.tools.length;
+      const el = (tag, className, text = '') => Object.assign(document.createElement(tag), { className, textContent: text });
+      const order = ['vbit', 'flat', 'drill', 'corn', 'taperedBall'];
+      const types = [...library.toolsByType.keys()].filter(type => library.getToolsByType(type).length > 0);
+      types.sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
+      const size = tool => tool.geometry.tipDiameter ?? tool.geometry.diameter;
+      list.replaceChildren(...types.map(type => {
+        const tools = [...library.getToolsByType(type)].sort((a, b) => size(a) - size(b));
+        const group = el('div', 'tools-library-group');
+        group.append(el('div', 'tools-library-group-header', `${i18n.t(`tools.types.${type}`)} (${tools.length})`));
+        for (const tool of tools) {
+          const name = i18n.format(ToolLibrary.label(tool));
+          const row = el('div', 'tools-library-item');
+          row.setAttribute('role', 'listitem');
+          row.classList.toggle('is-user-tool', tool.userDefined === true);
+          const angle = tool.geometry.angle ? `${tool.geometry.angle}°` : null;
+          const meta = [angle, `⌀${size(tool).toFixed(size(tool) < 1 ? 2 : 1)} mm`, tool.userDefined ? i18n.t('panels.tools.own') : null];
+          const body = el('div', 'tools-library-item-body');
+          body.append(el('span', 'tools-library-item-name', name), el('span', 'tools-library-item-meta', meta.filter(Boolean).join(' · ')));
+          row.append(body);
+          const { feedRate, plungeRate, spindleSpeed } = tool.cutting;
+          row.title = `${name}\nF${feedRate} / Z${plungeRate} / S${spindleSpeed}`;
+          if (tool.userDefined) {
+            const remove = el('button', 'btn btn--secondary tools-library-item-delete', i18n.t('common.delete'));
+            remove.type = 'button';
+            remove.setAttribute('aria-label', i18n.t('panels.tools.deleteAria', { name }));
+            remove.addEventListener('click', () => {
+              if (library.removeUserTool(tool.id)) this.ui.setStatus(i18n.t('panels.tools.removed', { name }), 'info');
+            });
+            row.append(remove);
+          }
+          group.append(row);
+        }
+        return group;
+      }));
     }
 
     // ────────────────────────────────────────────────────────────────────
@@ -164,6 +248,20 @@
       return fileId;
     }
 
+    /** The tool an operation cuts with, by name; none for a drill, whose bits are a table. */
+    toolName(operation) {
+      if (operation.type === 'drill') return '';
+      const id = this.ui.ctrl.parameterStore.getAllParameters(operation.id)?.tool;
+      const tool = id ? this.core.toolLibrary?.getTool(id) : null;
+      return tool ? i18n.format(ToolLibrary.label(tool)) : '';
+    }
+
+    /** The same file is often cut twice with different tools: the tile says which one it is. */
+    paintTool(operation) {
+      const line = this.getNodeByOperationId(operation.id)?.element.querySelector('.file-tool');
+      if (line) line.textContent = this.toolName(operation);
+    }
+
     updateFileGeometries(fileId, operation) {
       const fileData = this.nodes.get(fileId);
       if (!fileData) return;
@@ -189,6 +287,7 @@
       // Toolpath node - one per operation, however many plans it holds.
       if (this.core.store.getToolpaths(operation.id)?.plans?.length) { this.addGeometryNode(fileId, 'toolpath', i18n.t('artifacts.toolpath.label')); }
       this.paintEyes(fileId);
+      this.paintTool(operation);
       // Update aria-expanded based on populated geometries
       const fileContent = fileData.element.querySelector('.file-node-content');
       if (fileContent) {
@@ -349,6 +448,12 @@
       this.emit('select', { id: geometryId, kind: 'geometry', operation, geometryType, stage });
     }
 
+    /** The node records follow the rows after a reorder: keyboard cycling reads them in order. */
+    syncNodeOrder() {
+      const inOrder = [...this.treeContainer.querySelectorAll('.file-node')].map(el => [el.dataset.fileId, this.nodes.get(el.dataset.fileId)]);
+      this.nodes = new Map(inOrder);
+    }
+
     cycleOperationCategory(opType) {
       const items = [];
       this.nodes.forEach((data) => {
@@ -470,6 +575,7 @@
      * one is selected again by its type.
      */
     relabel() {
+      this.renderToolLibrary();
       const selected = this.selectedNode;
       for (const [fileId, file] of this.nodes) {
         const name = file.operation.file.name;
